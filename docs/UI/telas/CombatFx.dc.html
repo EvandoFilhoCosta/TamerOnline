@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Feedback de combate e drops</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.scene{position:absolute;inset:0;background:radial-gradient(ellipse 230px 140px at 1230px 690px,#3f8fd0 0 58%,#2c6aa8 59% 64%,#d9c48c 65% 69%,transparent 70%),linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5fc46a 0 22%,#2f8a3f 55%,#236b31 100%);box-shadow:18px 22px 0 rgba(10,40,20,.35)}
+.mon{position:absolute;border-radius:50%;box-shadow:9px 10px 0 rgba(10,40,20,.35)}
+.plate{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 12px Barlow,sans-serif;text-shadow:0 1px 3px #000}
+.hb{width:72px;height:4px;border-radius:2px;background:rgba(8,12,26,.7);overflow:hidden}
+.hb i{display:block;height:100%}
+.n{position:absolute;white-space:nowrap;font-family:Teko,sans-serif;font-weight:700;line-height:.9;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 12px rgba(0,0,0,.35);transform-origin:50% 100%}
+.cap{display:block;font:800 11px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.drop{position:absolute;left:50%;white-space:nowrap;transform:translateX(-50%);font:800 17px Barlow,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.4)}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.panel{background:rgba(9,14,30,.86);border:1px solid rgba(255,255,255,.1);border-radius:16px}
+.stc{display:flex;align-items:center;gap:8px;font:600 13px Barlow,sans-serif}
+.stc b{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.on .a1{animation:rise 3s ease-out infinite}
+.on .a2{animation:rise 3s ease-out .5s infinite}
+.on .a3{animation:rise 3s ease-out 1s infinite}
+.on .a4{animation:rise 3s ease-out 1.5s infinite}
+.on .a5{animation:rise 3s ease-out 2s infinite}
+.on .d1{animation:dropup 3.6s ease-out infinite}
+.on .d2{animation:dropup 3.6s ease-out .3s infinite}
+.on .d3{animation:dropup 3.6s ease-out .6s infinite}
+.on .d4{animation:dropup 3.6s ease-out .9s infinite}
+.on .d5{animation:dropup 3.6s ease-out 1.2s infinite}
+.on .shake{animation:shake 3s ease-out infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(8px) scale(.6)}8%{opacity:1;transform:translateY(0) scale(1.18)}16%{transform:translateY(-4px) scale(1)}70%{opacity:1;transform:translateY(-34px) scale(1)}100%{opacity:0;transform:translateY(-52px) scale(.95)}}
+@keyframes dropup{0%{opacity:0;margin-top:10px}10%{opacity:1;margin-top:0}75%{opacity:1;margin-top:-26px}100%{opacity:0;margin-top:-40px}}
+@keyframes shake{0%,100%{transform:translateX(0)}4%{transform:translateX(-5px)}8%{transform:translateX(5px)}12%{transform:translateX(-3px)}16%{transform:translateX(0)}}
+</style>
+</helmet>
+<div class="{{animCls}}" style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div class="tree" style="width: 150px; height: 150px; left: 280px; top: 40px"></div>
+<div class="tree" style="width: 120px; height: 120px; left: 1380px; top: 120px"></div>
+<div class="tree" style="width: 140px; height: 140px; left: 420px; top: 640px"></div>
+
+<div class="mon" style="left: 690px; top: 520px; width: 40px; height: 40px; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55), 9px 10px 0 rgba(10,40,20,.35)"></div>
+<div class="mon shake" style="left: 760px; top: 470px; width: 38px; height: 38px; background: radial-gradient(circle at 40% 35%, #ffb36b, #f26a1b)"></div>
+<div class="n a3" style="left: 752px; top: 418px; font-size: 30px; color: #ff6b6b">−12</div>
+<div class="n a5" style="left: 806px; top: 430px; font-size: 30px; color: #6be08f">+50</div>
+<div class="n a1" style="left: 812px; top: 470px; font-size: 22px; color: #8fc4ff">+5 MP</div>
+
+<div style="position: absolute; left: 700px; top: 380px; width: 0; height: 0">
+<span class="drop d1" style="top: 0; color: #4ee3ff">+120 XP do treinador</span>
+<span class="drop d2" style="top: -28px; color: #ffcf4a">+86 moedas</span>
+<span class="drop d3" style="top: -56px; color: #e7ecf6">Poção ×1</span>
+<span class="drop d4" style="top: -84px; color: #5aa9ff">Pedra do Fogo</span>
+<span class="drop d5" style="top: -114px; color: #c8a8ff; font-size: 21px; text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 16px rgba(181,140,255,.9)">Garra da Brasa Antiga · Épico</span>
+</div>
+
+<div class="mon" style="left: 980px; top: 330px; width: 40px; height: 40px; background: radial-gradient(circle at 40% 35%, #8fe08a, #2f7a3a); box-shadow: 0 0 0 3px #ffcf4a, 0 0 18px 4px rgba(255,207,74,.5), 9px 10px 0 rgba(10,40,20,.35)"></div>
+<div class="plate" style="left: 962px; top: 382px"><span>Criatura 043</span><div class="hb"><i style="width: 32%; background: #ffcf4a"></i></div><span style="display: flex; gap: 3px"><b style="width: 14px; height: 14px; border-radius: 50%; background: #ff8a3d"></b><b style="width: 14px; height: 14px; border-radius: 50%; background: #b874ff"></b></span></div>
+<div class="n a1" style="left: 1010px; top: 252px; font-size: 54px; color: #ffa04a">58!<span class="cap" style="color: #ffd29a">Super eficaz</span></div>
+<div class="n a3" style="left: 930px; top: 262px; font-size: 44px; color: #ffe14a">41<span class="cap" style="color: #fff3a6">Crítico</span></div>
+<div class="n a4" style="left: 1050px; top: 318px; font-size: 20px; color: #ffb36b">Queimado</div>
+
+<div class="mon" style="left: 1130px; top: 520px; width: 42px; height: 42px; background: radial-gradient(circle at 40% 35%, #d9d2c0, #8a7f6a)"></div>
+<div class="plate" style="left: 1115px; top: 572px"><span>Criatura 074</span><div class="hb"><i style="width: 88%; background: #6be08f"></i></div></div>
+<div class="n a2" style="left: 1176px; top: 470px; font-size: 26px; color: #c9cfdb">6<span class="cap" style="color: #b5bcc9">Pouco eficaz</span></div>
+<div class="n a4" style="left: 1100px; top: 476px; font-size: 26px; color: #aab3c5; font-style: italic">Errou</div>
+
+<div class="mon" style="left: 1280px; top: 340px; width: 40px; height: 40px; background: radial-gradient(circle at 40% 35%, #a99bd6, #3a2f66); opacity: .9"></div>
+<div class="plate" style="left: 1266px; top: 390px"><span>Criatura 092</span><div class="hb"><i style="width: 100%; background: #6be08f"></i></div></div>
+<div class="n a2" style="left: 1272px; top: 282px; font-size: 26px; color: #d7d0ff">Imune<span class="cap" style="color: #b9b0ea">Normal não afeta Fantasma</span></div>
+
+<div class="mon" style="left: 560px; top: 300px; width: 34px; height: 34px; background: radial-gradient(circle at 40% 35%, #b9b3c9, #5f5875); opacity: .45"></div>
+<div class="plate" style="left: 542px; top: 342px; color: #ffb3bf"><span>Criatura 019 desmaiou</span></div>
+
+<div class="panel" style="position: absolute; left: 22px; bottom: 22px; width: 430px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px">
+<span class="lbl">Chat · Sistema</span>
+<div style="color: #c7d2ec">Você derrotou Criatura 019 selvagem. +120 XP</div>
+<div style="color: #c7d2ec">Você recebeu: Poção ×1, 86 moedas</div>
+<div style="color: #8fc0ff">Raro! Você recebeu: Pedra do Fogo</div>
+<div style="padding: 4px 8px; margin: 0 -8px; border-radius: 8px; background: rgba(181,140,255,.16); color: #d8c4ff; font-weight: 700">Épico! Você recebeu: Garra da Brasa Antiga</div>
+</div>
+
+<div class="panel" style="position: absolute; right: 22px; top: 22px; width: 300px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">Estados (ícones nas barras de vida)</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{status}}" as="s" hint-placeholder-count="10">
+<div class="stc"><b style="background: {{s.c}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{s.ink}}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></b>{{s.name}}</div>
+</sc-for>
+</div>
+<span class="lbl" style="margin-top: 6px">Raridade dos drops</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{rarity}}" as="r" hint-placeholder-count="5"><span style="padding: 4px 10px; border-radius: 999px; font: 700 12px Barlow, sans-serif; color: {{r.c}}; border: 1px solid {{r.c}}">{{r.name}}</span></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"animate":{"editor":"boolean","default":true,"section":"Prévia"},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var S = [
+      ['Envenenado', '#b874ff', '#fff', 'M8 14a4 4 0 1 0 8 0 4 4 0 1 0-8 0M14 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0'],
+      ['Queimado', '#ff8a3d', '#fff', 'M12 3c1 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.4 2.9C11 8.3 11 5.8 12 3z'],
+      ['Paralisado', '#ffd23f', '#1d1500', 'M13 2 4 14h7l-1 8 9-12h-7z'],
+      ['Dormindo', '#8fa4d6', '#fff', 'M6 6h6l-6 7h6M14 12h5l-5 6h5'],
+      ['Confuso', '#ff7ab8', '#fff', 'M12 12a3 3 0 1 1 3-3M12 12a6 6 0 1 0 6 6'],
+      ['Congelado', '#7fe3f0', '#08303a', 'M12 3v18M4 7.5l16 9M20 7.5l-16 9'],
+      ['Lentidão', '#b38a5c', '#fff', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l-3 2'],
+      ['Cegueira', '#7d869c', '#fff', 'M3 3l18 18M10.6 6.2A10 10 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.6 8.1C4.3 9.8 3 12 3 12s4 6 9 6a8 8 0 0 0 3.4-.8'],
+      ['Dreno', '#6be08f', '#08301a', 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11zM9 14h6'],
+      ['Atributo alterado', '#4ee3ff', '#08303a', 'M8 20V6M4 10l4-4 4 4M16 4v14M12 14l4 4 4-4']
+    ];
+    return {
+      animCls: (this.props.animate ?? true) ? 'on' : '',
+      status: S.map(function (s) { return { name: s[0], c: s[1], ink: s[2], icon: s[3] }; }),
+      rarity: [['Comum', '#e7ecf6'], ['Incomum', '#6be08f'], ['Raro', '#5aa9ff'], ['Épico', '#c8a8ff'], ['Lendário', '#ffb547']].map(function (r) { return { name: r[0], c: r[1] }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+Tamer Online · marca, ícones e brasões
+=======================================
+
+Pastas
+- logo/      (removida na versão aberta: a logo era do nome antigo do projeto)
+- icones/tipos/    os 18 ícones de tipo (PNG 256 px com fundo transparente + SVG)
+- icones/brasoes/  facções, polícia (distintivo e 6 patentes) e missões secretas
+- icones/guilda/   peças do editor de brasão em branco (forma, divisão, símbolo),
+                   para pintar no jogo com a cor que o jogador escolher
+- icones/moedas/   moeda do jogo, diamante, ponto de guilda, ficha de evento e
+                   cristal de masmorra
+- icones/sets/     8 conjuntos de equipamento por tipo (Brasa Antiga = fogo, Maré Profunda = água,
+                   Raiz Viva = planta, Trovão Rúnico = elétrico, Geada Eterna = gelo,
+                   Pedra Ancestral = pedra, Sombra Lunar = sombrio, Vento Celeste = voador).
+                   Cada conjunto tem o selo (<conjunto>-conjunto) e as 5 peças, uma por módulo:
+                   nucleo, garra, escama, cristal, emblema
+- icones/cursores/ cursores do mouse (padrao, espada = dá para atacar, espada-alvo, falar,
+                   pegar, capturar, bloqueado; a ponta do cursor fica no canto de cima à
+                   esquerda), marcador-destino (clique para andar) e marcador-ataque,
+                   e os anéis de chão: anel-ataque (vermelho), anel-foco (amarelo tracejado),
+                   anel-aliado (azul) e anel-branco-para-tingir (use como Decal e mude a cor
+                   no material, um material só para os três)
+
+Sugestão de lugar no PC
+- C:\games\TamerOnline\Art\UI\Marca\   (fontes originais, SVG e PNG)
+- No Unreal: Content/UI/Icons/Tipos, Content/UI/Icons/Brasoes,
+  Content/UI/Icons/Moedas, Content/UI/Icons/Conjuntos, Content/UI/Cursores, Content/UI/Marca
+
+Importar PNG no Unreal (cada textura)
+- Texture Group: UI
+- Compression Settings: UserInterface2D (RGBA)
+- Mip Gen Settings: NoMipmaps
+- sRGB: ligado
+- Never Stream: ligado
+
+Brasão de guilda no jogo
+- Cada camada é uma Image no UMG com a cor escolhida (Color and Opacity):
+  borda (forma inteira) > campo (a mesma forma, 86% do tamanho) > divisão > símbolo.
+- Só os números das peças e das cores viajam pela rede (como no visual do treinador).
+
+Logo animada
+- O MP4 serve para a abertura do jogo (Media Player + File Media Source) e para vídeos.
+- O HTML abre em qualquer navegador (clique para repetir).
+
+Fontes usadas (licença OFL, podem ir para o jogo): Teko, Barlow, JetBrains Mono.
+
+Cursor no Unreal
+- Project Settings > User Interface > Software Cursors: um widget por tipo (Default, Hand,
+  Crosshairs...), com a imagem 64 px. Hotspot: ponta da seta = canto superior esquerdo.
+- Os anéis e o marcador de destino são Decals no chão (o anel gira pelo material, Panner/Rotator).

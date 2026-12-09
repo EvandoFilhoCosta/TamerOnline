@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Missões</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.f{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#c7d2ec;font:600 14px Barlow,sans-serif;cursor:pointer}
+.f.on{color:#fff}
+.f i{width:12px;height:12px;border-radius:4px}
+.q{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px 12px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.07);color:#f1f3f8;cursor:pointer;font-family:Barlow,sans-serif;overflow:hidden;box-sizing:border-box}
+.q .stripe{position:absolute;left:0;top:0;bottom:0;width:6px}
+.q .ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%}
+.obj{display:flex;align-items:center;gap:12px;font:500 16px Barlow,sans-serif}
+.chk{width:22px;height:22px;border-radius:7px;flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.rw{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);font:600 14px Barlow,sans-serif}
+.btn{padding:14px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#f1f3f8;text-decoration:none;font:600 16px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.trk{display:flex;flex-direction:column;gap:5px;padding:10px 12px 10px 14px;border-radius:12px;background:rgba(9,14,30,.9);border-left:4px solid}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 70% 20%, {{sel.glow}}, transparent 55%), #0b0f1a">
+<div style="position: absolute; left: 60px; top: 44px; display: flex; align-items: baseline; gap: 18px">
+<div style="font: 700 54px Teko, sans-serif; text-transform: uppercase; line-height: .8">Missões</div>
+<span class="lbl">{{summary}}</span>
+</div>
+<a href="Start.dc.html" style="position: absolute; right: 60px; top: 50px; text-decoration: none; color: #93a3c7; font: 600 15px Barlow, sans-serif; display: flex; gap: 8px; align-items: center"><span class="key" style="background: #ff6b6b; border-radius: 50%">B</span>Voltar ao menu</a>
+<div style="position: absolute; left: 60px; top: 104px; display: flex; gap: 8px; align-items: center">
+<span class="key">LB</span>
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6"><button type="button" class="{{f.cls}}" onClick="{{f.pick}}" style="border-color: {{f.border}}; background: {{f.bg}}"><i style="background: {{f.c}}"></i>{{f.label}} <span style="font: 700 11px 'JetBrains Mono', monospace; color: #93a3c7">{{f.n}}</span></button></sc-for>
+<span class="key">RB</span>
+</div>
+<div style="position: absolute; left: 60px; top: 160px; width: 500px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{quests}}" as="q" hint-placeholder-count="7">
+<button type="button" class="q" onClick="{{q.pick}}" style="background: {{q.bg}}; border-color: {{q.border}}; box-shadow: {{q.shadow}}">
+<span class="stripe" style="background: {{q.c}}"></span>
+<span class="ico" style="background: {{q.icoBg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{q.c}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{q.icon}}"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="display: flex; justify-content: space-between; gap: 10px"><span class="lbl" style="color: {{q.c}}">{{q.cat}}</span><span class="lbl" style="letter-spacing: .06em">{{q.where}}</span></span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="font: 700 17px Barlow, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{q.title}}</span><span style="display: {{q.trackShow}}; font: 700 10px 'JetBrains Mono', monospace; padding: 2px 6px; border-radius: 5px; background: {{q.c}}; color: #08101f">NO HUD</span></span>
+<span class="bar"><i style="width: {{q.pct}}; background: {{q.c}}"></i></span>
+</span>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; left: 600px; top: 160px; width: 940px; height: 700px; box-sizing: border-box; border-radius: 22px; background: rgba(9,14,30,.84); border: 1px solid {{sel.border}}; overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 24px 32px 20px; background: linear-gradient(90deg, {{sel.band}}, transparent 80%); border-bottom: 1px solid {{sel.border}}; display: flex; gap: 18px; align-items: center">
+<span style="width: 64px; height: 64px; border-radius: 18px; flex: none; display: flex; align-items: center; justify-content: center; background: {{sel.c}}; box-shadow: 0 0 30px {{sel.glow}}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#08101f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{sel.icon}}"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span class="lbl" style="color: {{sel.c}}">{{sel.cat}} · {{sel.where}} · {{sel.lvl}}</span>
+<div style="font: 700 46px Teko, sans-serif; text-transform: uppercase; line-height: .82">{{sel.title}}</div>
+</div>
+</div>
+<div style="padding: 22px 32px 26px; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 28px; flex: 1; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 12px; color: #c7d2ec; font-size: 15px">
+<div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(160deg,#5a6890,#232c48); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd2b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg></div>
+<span>{{sel.giver}}</span>
+</div>
+<div style="font-size: 17px; line-height: 1.6; color: #dbe1ee">{{sel.desc}}</div>
+<span class="lbl" style="margin-top: 4px">Objetivos</span>
+<sc-for list="{{sel.objectives}}" as="o" hint-placeholder-count="3">
+<div class="obj"><span class="chk" style="background: {{o.bg}}; border: 2px solid {{o.border}}"><sc-if value="{{o.done}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#08101f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></sc-if></span><span style="color: {{o.color}}">{{o.text}}</span></div>
+</sc-for>
+<span class="lbl" style="margin-top: 4px">Recompensas</span>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<sc-for list="{{sel.rewards}}" as="r" hint-placeholder-count="3"><div class="rw"><span style="width: 20px; height: 20px; border-radius: 6px; background: {{r.color}}"></span>{{r.text}}</div></sc-for>
+</div>
+<div style="display: flex; gap: 12px; margin-top: auto">
+<button type="button" onClick="{{toggle}}" style="padding: 14px 22px; border-radius: 12px; border: 0; background: {{sel.c}}; color: #08101f; font: 700 16px Barlow, sans-serif; cursor: pointer; display: inline-flex; gap: 8px; align-items: center"><span class="key" style="background: #08101f; color: {{sel.c}}; border-radius: 50%">A</span>{{trackLabel}}</button>
+<a class="btn" href="Map.dc.html"><span class="key" style="background: #4ea4ff; border-radius: 50%">X</span>Abrir no mapa</a>
+<button type="button" class="btn" style="display: {{sel.abandonShow}}">Abandonar</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="lbl">Cores das missões</span>
+<sc-for list="{{legend}}" as="l" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 10px; font: 600 14px Barlow, sans-serif"><span style="width: 28px; height: 28px; border-radius: 9px; background: {{l.c}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#08101f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.icon}}"></path></svg></span><span style="display: flex; flex-direction: column"><span>{{l.label}}</span><span style="font-size: 12px; color: #93a3c7">{{l.note}}</span></span></div></sc-for>
+<span class="lbl" style="margin-top: 10px">No HUD (até 3)</span>
+<sc-for list="{{tracked}}" as="t" hint-placeholder-count="2"><div class="trk" style="border-color: {{t.c}}"><span class="lbl" style="color: {{t.c}}; font-size: 9px">{{t.cat}}</span><span style="font: 700 14px Barlow, sans-serif">{{t.title}}</span><span style="font-size: 12px; color: #c7d2ec">{{t.next}}</span></div></sc-for>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 1, f: 0, track: { 1: true, 3: true } }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var CAT = {
+      main: { label: 'Principal', c: '#ffcf4a', icon: 'M3 8l4 4 5-7 5 7 4-4-2 11H5z', note: 'A história. Marcador dourado no mapa.' },
+      side: { label: 'Secundária', c: '#5aa9ff', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9l-2 5-5 2 2-5z', note: 'Pedidos dos moradores. Azul.' },
+      daily: { label: 'Diária', c: '#6be08f', icon: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', note: 'Renova todo dia às 6h. Verde.' },
+      guild: { label: 'Guilda', c: '#c8a8ff', icon: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', note: 'Dá pontos e XP da guilda. Roxo.' },
+      event: { label: 'Evento', c: '#ff9a4d', icon: 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z', note: 'Só durante o evento. Laranja.' }
+    };
+    function ob(t, d) { return { text: t, done: d, bg: d ? '#6be08f' : 'transparent', border: d ? '#6be08f' : '#93a3c7', color: d ? '#93a3c7' : '#f1f3f8' }; }
+    var Q = [
+      { k: 'main', where: 'Cidade Inicial', lvl: 'nível 1', title: 'O primeiro parceiro', pct: 100, giver: 'Professor do laboratório', desc: 'Escolha a sua primeira criatura no laboratório e solte-a no campo pela primeira vez.', objectives: [ob('Falar com o professor', true), ob('Escolher a criatura parceira', true), ob('Soltar a parceira no campo', true)], rewards: [{ text: '5 bolas de captura', color: '#ff6b6b' }, { text: '500 moedas', color: '#ffcf4a' }], next: 'Concluída' },
+      { k: 'main', where: 'Rota 1', lvl: 'nível 3', title: 'Entrega na Rota 1', pct: 50, giver: 'Lojista da Cidade Inicial', desc: 'O lojista precisa que um pacote chegue ao acampamento no fim da Rota 1. Cuidado com os selvagens no caminho.', objectives: [ob('Pegar o pacote na loja', true), ob('Atravessar a Rota 1', false), ob('Entregar no acampamento', false)], rewards: [{ text: 'Mochila pequena', color: '#d9b07a' }, { text: '800 moedas', color: '#ffcf4a' }, { text: 'XP do treinador', color: '#4ee3ff' }], next: 'Atravesse a Rota 1 · 320 m' },
+      { k: 'side', where: 'Floresta Verde', lvl: 'nível 4', title: 'Selvagens agitados', pct: 60, giver: 'Guarda-florestal', desc: 'Selvagens agressivos estão atacando quem passa pela floresta. Derrote alguns para acalmar a área.', objectives: [ob('Derrotar 5 selvagens agressivos (3/5)', false), ob('Voltar ao guarda-florestal', false)], rewards: [{ text: '3 Super Poções', color: '#e04c8c' }, { text: 'Pedra do Fogo', color: '#e9531a' }], next: 'Derrote selvagens · 3/5' },
+      { k: 'side', where: 'Lago Azul', lvl: 'nível 5', title: 'A vara perdida', pct: 0, giver: 'Pescador do lago', desc: 'O pescador perdeu a vara favorita perto da cachoeira. Ela pode estar com algum selvagem curioso.', objectives: [ob('Procurar perto da cachoeira', false), ob('Devolver a vara', false)], rewards: [{ text: 'Vara simples', color: '#8fd0ff' }, { text: '300 moedas', color: '#ffcf4a' }], next: 'Vá até a cachoeira' },
+      { k: 'daily', where: 'Lago Azul', lvl: 'qualquer nível', title: 'Colheita de bagas', pct: 20, giver: 'Quadro de avisos', desc: 'Junte bagas nos arbustos perto do lago. Renova todo dia.', objectives: [ob('Colher bagas (2/10)', false)], rewards: [{ text: '5 Bagas Oran', color: '#2f9a47' }, { text: '200 moedas', color: '#ffcf4a' }], next: 'Colha bagas · 2/10' },
+      { k: 'guild', where: 'Sede da guilda', lvl: 'semanal', title: 'Fornalha da guilda', pct: 70, giver: 'Mural da guilda Chamas do Norte', desc: 'A guilda precisa de minério para a fornalha. Cada membro ajuda com o que conseguir na semana.', objectives: [ob('Entregar 20 minérios (14/20)', false)], rewards: [{ text: '120 pontos de guilda', color: '#c8a8ff' }, { text: '+60 XP da guilda', color: '#c8a8ff' }], next: 'Entregue minério · 14/20' },
+      { k: 'event', where: 'Praça central', lvl: 'até domingo', title: 'Festival das Lanternas', pct: 33, giver: 'Organizadora do festival', desc: 'Acenda as lanternas espalhadas pela cidade antes do fim do festival.', objectives: [ob('Acender lanternas (3/9)', false)], rewards: [{ text: 'Lanterna para a casa', color: '#ff9a4d' }, { text: 'Ficha de evento ×10', color: '#ff9a4d' }], next: 'Acenda lanternas · 3/9' }
+    ];
+    var FK = ['all', 'main', 'side', 'daily', 'guild', 'event'];
+    var fk = FK[st.f];
+    var vis = Q.map(function (q, i) { return i; }).filter(function (i) { return fk === 'all' || Q[i].k === fk; });
+    var sIdx = vis.indexOf(st.sel) >= 0 ? st.sel : vis[0];
+    var s = Q[sIdx], sc = CAT[s.k];
+    var active = Q.filter(function (q) { return q.pct < 100; }).length;
+    return {
+      summary: active + ' ativas · 1 concluída',
+      filters: FK.map(function (k, i) { var on = i === st.f, c = k === 'all' ? '#f1f3f8' : CAT[k].c;
+        return { label: k === 'all' ? 'Todas' : CAT[k].label, c: c, n: String(k === 'all' ? Q.length : Q.filter(function (q) { return q.k === k; }).length), cls: on ? 'f on' : 'f', border: on ? c : 'rgba(255,255,255,.12)', bg: on ? (k === 'all' ? 'rgba(255,255,255,.1)' : c + '22') : 'rgba(255,255,255,.03)', pick: function () { self.setState({ f: i }); } }; }),
+      quests: vis.map(function (i) { var q = Q[i], c = CAT[q.k], on = i === sIdx;
+        return { cat: c.label, c: c.c, icon: c.icon, where: q.where, title: q.title, pct: q.pct + '%', trackShow: st.track[i] ? 'inline' : 'none', icoBg: c.c + '22',
+          bg: on ? c.c + '1f' : 'rgba(255,255,255,.03)', border: on ? c.c : 'rgba(255,255,255,.07)', shadow: on ? '0 0 0 2px ' + c.c + '33' : 'none', pick: function () { self.setState({ sel: i }); } }; }),
+      sel: { cat: sc.label, c: sc.c, icon: sc.icon, glow: sc.c + '30', band: sc.c + '2e', border: sc.c + '66', where: s.where, lvl: s.lvl, title: s.title, giver: s.giver, desc: s.desc, objectives: s.objectives, rewards: s.rewards, abandonShow: s.k === 'main' || s.pct >= 100 ? 'none' : 'inline-flex' },
+      trackLabel: s.pct >= 100 ? 'Concluída' : st.track[sIdx] ? 'Tirar do HUD' : 'Mostrar no HUD',
+      toggle: function () { if (s.pct >= 100) return; var o = Object.assign({}, st.track); if (o[sIdx]) delete o[sIdx]; else if (Object.keys(o).length < 3) o[sIdx] = true; self.setState({ track: o }); },
+      legend: ['main', 'side', 'daily', 'guild', 'event'].map(function (k) { return { label: CAT[k].label, c: CAT[k].c, icon: CAT[k].icon, note: CAT[k].note }; }),
+      tracked: Object.keys(st.track).map(function (i) { var q = Q[i]; return { cat: CAT[q.k].label, c: CAT[q.k].c, title: q.title, next: q.next }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

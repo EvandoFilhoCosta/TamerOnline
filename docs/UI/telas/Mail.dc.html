@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Correio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.tab{border:0;background:transparent;color:#c7d2ec;font:600 17px Barlow,sans-serif;padding:10px 18px;border-radius:12px;cursor:pointer}
+.tab.on{background:rgba(78,227,255,.14);color:#fff;box-shadow:inset 0 -2px 0 #4ee3ff}
+.ml{display:flex;gap:12px;align-items:flex-start;width:100%;box-sizing:border-box;padding:14px;border-radius:16px;background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.att{position:relative;width:84px;height:84px;box-sizing:border-box;border-radius:16px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center}
+.q{position:absolute;right:6px;bottom:4px;font:700 12px 'JetBrains Mono',monospace;color:#fff;text-shadow:0 1px 2px #000}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#f1f3f8;font:600 15px Barlow,sans-serif;cursor:pointer}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500;font-weight:700}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld input,.fld textarea{box-sizing:border-box;width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#f1f3f8;font:500 15px Barlow,sans-serif}
+.fld textarea{height:150px;resize:none}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 20% 0%, rgba(78,141,255,.14), transparent 50%), #0b0f1a">
+<div style="position: absolute; left: 60px; top: 46px; display: flex; align-items: baseline; gap: 18px"><div style="font: 700 54px Teko, sans-serif; text-transform: uppercase; line-height: .8">Correio</div><span class="lbl">Caixa de correio · Cidade Inicial</span></div>
+<div style="position: absolute; left: 420px; top: 44px; display: flex; gap: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+<a href="Main.dc.html" style="position: absolute; right: 60px; top: 52px; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #c7d2ec; font: 600 15px Barlow, sans-serif"><span class="pad" style="background: #ff6b6b">B</span>Fechar</a>
+
+<sc-if value="{{isInbox}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 60px; top: 124px; width: 480px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{mails}}" as="m" hint-placeholder-count="5">
+<button type="button" class="ml" onClick="{{m.pick}}" style="border: {{m.border}}">
+<div class="av" style="background: {{m.bg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.icon}}"></path></svg></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="font: 700 15px Barlow, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.subject}}</span><span class="lbl" style="letter-spacing: .04em; flex: none">{{m.when}}</span></div>
+<div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #93a3c7"><span>{{m.from}}</span><sc-if value="{{m.hasAtt}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 4px; align-items: center; color: #ffcf4a"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"></path></svg>{{m.attText}}</span></sc-if></div>
+</div>
+<sc-if value="{{m.unread}}" hint-placeholder-val="{{ false }}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4ee3ff; flex: none; margin-top: 6px; box-shadow: 0 0 10px #4ee3ff"></span></sc-if>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; left: 580px; top: 124px; width: 960px; height: 716px; box-sizing: border-box; padding: 28px 30px; border-radius: 24px; background: rgba(9,14,30,.82); border: 1px solid rgba(78,227,255,.3); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 14px; align-items: center">
+<div class="av" style="width: 54px; height: 54px; background: {{cur.bg}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{cur.icon}}"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font: 600 34px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{cur.subject}}</span><span style="font-size: 14px; color: #93a3c7">De {{cur.from}} · {{cur.when}}</span></div>
+</div>
+<div style="font-size: 16px; line-height: 1.6; color: #dbe1ee; white-space: pre-line">{{cur.body}}</div>
+<sc-if value="{{cur.hasAtt}}" hint-placeholder-val="{{ true }}">
+<span class="lbl">Anexos</span>
+<div style="display: flex; gap: 10px">
+<sc-for list="{{cur.att}}" as="a" hint-placeholder-count="3"><div class="att" style="border: 1px solid {{a.c}}; opacity: {{a.op}}"><div style="width: 50px; height: 50px; border-radius: 13px; background: {{a.bg}}; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.icon}}"></path></svg></div><span class="q">{{a.q}}</span></div></sc-for>
+</div>
+<div style="font-size: 14px; color: #93a3c7">{{attNote}}</div>
+</sc-if>
+<div style="margin-top: auto; display: flex; gap: 12px">
+<sc-if value="{{cur.hasAtt}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn main" onClick="{{take}}"><span class="pad" style="background: #1d1500; color: #ffcf4a">A</span>{{takeLabel}}</button></sc-if>
+<button type="button" class="btn"><span class="pad" style="background: #5aa9ff">X</span>Responder</button>
+<button type="button" class="btn"><span class="pad" style="background: #c9d3ea; border-radius: 7px">LT</span>Excluir</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isWrite}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 60px; top: 124px; width: 1480px; height: 716px; box-sizing: border-box; padding: 30px; border-radius: 24px; background: rgba(9,14,30,.82); border: 1px solid rgba(78,227,255,.3); display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 34px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<label class="fld"><span class="lbl">Para</span><input type="text" placeholder="Nome do personagem"></label>
+<label class="fld"><span class="lbl">Assunto</span><input type="text" placeholder="Sobre o que é"></label>
+<label class="fld"><span class="lbl">Mensagem</span><textarea placeholder="Escreva a sua mensagem"></textarea></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span class="lbl">Anexos · até 4</span>
+<div style="display: flex; gap: 10px">
+<div class="att" style="border: 1px solid #5aa9ff"><div style="width: 50px; height: 50px; border-radius: 13px; background: linear-gradient(160deg,#9fe6ff,#2f9ab8)"></div><span class="q">2</span></div>
+<button type="button" class="att" style="border: 1px dashed rgba(255,255,255,.2); color: #93a3c7; cursor: pointer" aria-label="Adicionar item da bolsa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+<div class="att" style="border: 1px dashed rgba(255,255,255,.08)"></div>
+<div class="att" style="border: 1px dashed rgba(255,255,255,.08)"></div>
+</div>
+<label class="fld"><span class="lbl">Moedas</span><input type="text" placeholder="0"></label>
+<div style="padding: 14px 16px; border-radius: 14px; background: rgba(255,207,74,.08); border: 1px solid rgba(255,207,74,.3); font-size: 14px; line-height: 1.5; color: #ffe7a0">Itens presos ao personagem ou à conta não podem ser enviados.</div>
+<button type="button" class="btn main" style="margin-top: auto"><span class="pad" style="background: #1d1500; color: #ffcf4a">A</span>Enviar</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 0, sel: 0, read: [false, false, false, true, true], taken: [false, false, false, false, false] }; }
+  renderVals() {
+    var self = this;
+    var I = { sys: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7', box: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', potion: 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', ball: 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', coin: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5', shield: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', feather: 'M20 4C11 4 6 9 5 19M5 19l5-5M9 9h6M8 13h5' };
+    function A(icon, bg, c, q) { return { icon: icon, bg: bg, c: c, q: q }; }
+    var L = [
+      { from: 'Sistema', subject: 'Itens que não couberam na bolsa', when: 'hoje 14:02', icon: I.box, bg: '#4e8dff', body: 'A sua bolsa estava cheia quando você recebeu estes itens. Eles ficam guardados aqui até você pegar.', att: [A(I.potion, 'linear-gradient(160deg,#ffb0d0,#e04c8c)', '#6be08f', '2'), A(I.feather, 'linear-gradient(160deg,#9aa6c4,#4b5674)', '#c9d1e0', '6'), A(I.shield, 'linear-gradient(160deg,#9fe6ff,#2f9ab8)', '#5aa9ff', '1')] },
+      { from: 'Sistema', subject: 'Recompensa: Selvagens agitados', when: 'hoje 13:40', icon: I.sys, bg: '#d7a21a', body: 'Missão concluída! Obrigado por proteger a Floresta Verde.', att: [A(I.coin, 'linear-gradient(160deg,#ffe58a,#d7a21a)', '#c9d1e0', '300'), A(I.ball, 'linear-gradient(160deg,#8fb6ff,#2f5fd6)', '#6be08f', '3')] },
+      { from: 'Ana', subject: 'Valeu pela ajuda na caverna!', when: 'ontem', icon: I.user, bg: '#2f7fd6', body: 'Toma essa escama que caiu pra mim. Combina mais com o seu Criatura 007.\nBora de novo amanhã?', att: [A(I.shield, 'linear-gradient(160deg,#9fe6ff,#2f9ab8)', '#5aa9ff', '1')] },
+      { from: 'Sistema', subject: 'Bem-vindo ao teste fechado', when: '3 dias', icon: I.sys, bg: '#7c4ce0', body: 'Obrigado por testar o Tamer Online. Os avisos do servidor aparecem no topo da tela.', att: [] },
+      { from: 'Leo', subject: 'Troca amanhã?', when: '4 dias', icon: I.user, bg: '#2f9a47', body: 'Tenho uma Pedra da Água sobrando. Troco por uma Pedra do Trovão.', att: [] }
+    ];
+    var rd = this.state.read, tk = this.state.taken, k = this.state.sel, c = L[k];
+    var unread = rd.filter(function (x) { return !x; }).length;
+    return {
+      tabs: [(unread ? 'Caixa de entrada · ' + unread + ' nova' + (unread > 1 ? 's' : '') : 'Caixa de entrada'), 'Escrever'].map(function (l, i) { return { label: l, cls: i === self.state.tab ? 'tab on' : 'tab', pick: function () { self.setState({ tab: i }); } }; }),
+      isInbox: this.state.tab === 0, isWrite: this.state.tab === 1,
+      mails: L.map(function (m, i) { return { from: m.from, subject: m.subject, when: m.when, icon: m.icon, bg: m.bg, hasAtt: m.att.length > 0 && !tk[i], attText: m.att.length + ' anexo' + (m.att.length > 1 ? 's' : ''), unread: !rd[i], border: i === k ? '2px solid #4ee3ff' : '1px solid rgba(255,255,255,.08)', pick: function () { var r = rd.slice(); r[i] = true; self.setState({ sel: i, read: r }); } }; }),
+      cur: { from: c.from, subject: c.subject, when: c.when, icon: c.icon, bg: c.bg, body: c.body, hasAtt: c.att.length > 0, att: c.att.map(function (a) { return { icon: a.icon, bg: a.bg, c: a.c, q: a.q, op: tk[k] ? .3 : 1 }; }) },
+      attNote: tk[k] ? 'Anexos pegos e colocados na bolsa.' : 'O que não couber na bolsa continua aqui no correio.',
+      takeLabel: tk[k] ? 'Anexos pegos' : 'Pegar tudo',
+      take: function () { var t = tk.slice(); t[k] = true; self.setState({ taken: t }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

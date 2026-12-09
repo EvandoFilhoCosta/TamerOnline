@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Interação, seleção e cursores</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.scene{position:absolute;inset:0;background:linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5fc46a 0 22%,#2f8a3f 55%,#236b31 100%);box-shadow:16px 20px 0 rgba(10,40,20,.3)}
+.seg{border:0;background:transparent;color:#c7d2ec;font:600 12px Barlow,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg.on{background:#ffcf4a;color:#1d1500}
+.out{box-shadow:0 0 0 3px #ffcf4a,0 0 18px rgba(255,207,74,.75)}
+.pr{position:absolute;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;background:rgba(9,14,30,.88);border:1px solid rgba(255,207,74,.6);font:700 13px Barlow,sans-serif;color:#fff;white-space:nowrap;animation:prIn .25s ease-out}
+.pr .k{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+@keyframes prIn{from{opacity:0;transform:translateX(-6px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+.ring{position:absolute}
+.ring svg{display:block}
+.run .rs{animation:spin 6s linear infinite}
+.run .rf{animation:spinr 10s linear infinite}
+@keyframes drop{0%{transform:translateY(-26px);opacity:0}25%{transform:translateY(0);opacity:1}45%{transform:translateY(-8px)}65%,100%{transform:translateY(0)}}
+@keyframes ripple{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.run .ma{animation:drop 1.4s ease-out infinite}
+.run .mr{animation:ripple 1.4s ease-out infinite}
+@keyframes hov{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,3px)}}
+.run .cur{animation:hov 1.2s ease-in-out infinite}
+.mon{position:absolute;border-radius:50%}
+.plate{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;font:700 12px Barlow,sans-serif;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}
+.plate i{display:block;width:70px;height:5px;border-radius:3px;background:rgba(0,0,0,.5);overflow:hidden}
+.plate i b{display:block;height:100%}
+.leg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;font:600 13px Barlow,sans-serif;color:#dbe1ee;line-height:1.35}
+.leg span:first-child{width:44px;height:44px;border-radius:12px;background:#0b0f1a;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div class="{{runCls}}" style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div class="tree" style="width: 150px; height: 150px; left: 80px; top: 40px"></div>
+<div class="tree" style="width: 130px; height: 130px; left: 900px; top: 640px"></div>
+
+<div style="position: absolute; left: 240px; top: 240px; width: 70px; height: 50px; border-radius: 8px; background: linear-gradient(180deg, #c98a3a 0 40%, #8a5a2c 40%); box-shadow: {{chestOut}}"><div style="position: absolute; left: 29px; top: 16px; width: 12px; height: 14px; border-radius: 3px; background: #ffcf4a"></div></div>
+<div class="pr" style="left: 322px; top: 250px"><span class="k" style="background: {{key.bg}}; border-radius: {{key.rad}}">{{key.t}}</span>Abrir</div>
+
+<div style="position: absolute; left: 560px; top: 150px; width: 44px; height: 64px">
+<div style="position: absolute; left: 0; top: 54px; width: 44px; height: 14px; border-radius: 50%; background: rgba(0,0,0,.25)"></div>
+<div class="out" style="position: absolute; left: 4px; top: 24px; width: 36px; height: 40px; border-radius: 14px 14px 8px 8px; background: #2f7fd6"></div>
+<div class="out" style="position: absolute; left: 8px; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #ffd9c2"></div>
+</div>
+<div class="pr" style="left: 614px; top: 168px"><span class="k" style="background: {{key.bg}}; border-radius: {{key.rad}}">{{key.t}}</span>Falar</div>
+<div class="lbl" style="position: absolute; left: 530px; top: 222px; color: #fff; text-shadow: 0 1px 2px #000; letter-spacing: .06em">Lojista</div>
+
+<div style="position: absolute; left: 420px; top: 520px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #ff4d5e 0 45%, #fff 46%); box-shadow: 0 0 0 2px #0b0f1a, 0 0 14px rgba(255,207,74,.8)"></div>
+<div class="pr" style="left: 456px; top: 520px"><span class="k" style="background: {{key.bg}}; border-radius: {{key.rad}}">{{key.t}}</span>Pegar · Capture Orb</div>
+
+<div class="ring" style="left: 1004px; top: 256px; width: 128px; height: 128px; transform: scaleY(.5)"><div class="rs" style="width: 128px; height: 128px"><svg viewBox="0 0 128 128" width="128" height="128"><circle cx="64" cy="64" r="50" fill="none" stroke="#ff3b5c" stroke-width="7"  opacity=".95"/><circle cx="64" cy="64" r="40" fill="none" stroke="#ff3b5c" stroke-width="2" opacity=".5"/><path d="M0 -8 L7 6 L-7 6 Z" transform="translate(122.0 64.0) rotate(-90)" fill="#ff3b5c"/><path d="M0 -8 L7 6 L-7 6 Z" transform="translate(64.0 122.0) rotate(0)" fill="#ff3b5c"/><path d="M0 -8 L7 6 L-7 6 Z" transform="translate(6.0 64.0) rotate(90)" fill="#ff3b5c"/><path d="M0 -8 L7 6 L-7 6 Z" transform="translate(64.0 6.0) rotate(180)" fill="#ff3b5c"/></svg></div></div>
+<div class="mon" style="left: 1040px; top: 270px; width: 56px; height: 56px; background: radial-gradient(circle at 40% 35%, #c9a2ff, #6a4a9a)"></div>
+<div class="plate" style="left: 1068px; top: 236px">Criatura 019 · alvo<i><b style="width: 55%; background: #ff6b6b"></b></i></div>
+
+<div class="ring" style="left: 1236px; top: 488px; width: 128px; height: 128px; transform: scaleY(.5)"><div class="rf" style="width: 128px; height: 128px"><svg viewBox="0 0 128 128" width="128" height="128"><circle cx="64" cy="64" r="50" fill="none" stroke="#ffcf4a" stroke-width="7" stroke-dasharray="18 10" opacity=".95"/><circle cx="64" cy="64" r="40" fill="none" stroke="#ffcf4a" stroke-width="2" opacity=".5"/></svg></div></div>
+<div class="mon" style="left: 1272px; top: 502px; width: 56px; height: 56px; background: radial-gradient(circle at 40% 35%, #d9c48c, #8a6440)"></div>
+<div class="plate" style="left: 1300px; top: 470px">Criatura 016<i><b style="width: 100%; background: #6be08f"></b></i></div>
+<div class="cur" style="position: absolute; left: 1306px; top: 516px; display: {{curShow}}"><svg viewBox="0 0 64 64" width="40" height="40"><defs><linearGradient id="swb40" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d6e2f5"/><stop offset="1" stop-color="#8ea3c8"/></linearGradient><linearGradient id="swg40" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffcf4a"/><stop offset="1" stop-color="#b8820e"/></linearGradient></defs>
+<path d="M42 42 L54 54" stroke="#0b0f1a" stroke-width="12" stroke-linecap="round"/>
+<path d="M42 42 L54 54" stroke="#6b3f1e" stroke-width="7" stroke-linecap="round"/>
+<path d="M44 47 L47 44 M47 50 L50 47 M50 53 L53 50" stroke="#a8693a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M4 4 L14 6 L42 34 L34 42 L6 14 Z" fill="url(#swb40)" stroke="#0b0f1a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M4 4 L38 38 L34 42 L6 14 Z" fill="#7f93b8" opacity=".55"/>
+<path d="M9 9 L35 35" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M25 47 Q33 37 47 25 L51 29 Q41 41 29 51 Z" fill="url(#swg40)" stroke="#0b0f1a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="38" cy="38" r="4.2" fill="#ff4d6d" stroke="#0b0f1a" stroke-width="2"/><circle cx="37" cy="37" r="1.3" fill="#fff"/>
+<circle cx="56" cy="56" r="5.5" fill="url(#swg40)" stroke="#0b0f1a" stroke-width="3"/>
+<path d="M9 2 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2z" fill="#fff" opacity=".95"/></svg></div>
+
+<div style="position: absolute; left: 760px; top: 430px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55)"></div>
+<div class="ring" style="left: 790px; top: 384px"><div style="width: 96px; height: 96px; transform: scaleY(.5) scale(.75); transform-origin: 48px 48px"><svg viewBox="0 0 128 128" width="96" height="96"><circle cx="64" cy="64" r="50" fill="none" stroke="#4ee3ff" stroke-width="7"  opacity=".95"/><circle cx="64" cy="64" r="40" fill="none" stroke="#4ee3ff" stroke-width="2" opacity=".5"/></svg></div></div>
+<div class="mon" style="left: 818px; top: 392px; width: 40px; height: 40px; background: radial-gradient(circle at 40% 35%, #ffb36b, #f26a1b)"></div>
+
+<svg width="1600" height="900" style="position: absolute; inset: 0; pointer-events: none; display: {{moveShow}}"><path d="M780 470 C760 560 720 640 640 700" fill="none" stroke="rgba(78,227,255,.7)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"></path></svg>
+<div style="position: absolute; left: 608px; top: 676px; width: 64px; height: 64px; display: {{moveShow}}">
+<div class="mr" style="position: absolute; left: 4px; top: 36px; width: 56px; height: 22px; border-radius: 50%; border: 3px solid #4ee3ff"></div>
+<div class="ma" style="position: absolute; inset: 0"><svg viewBox="0 0 64 64" width="64" height="64"><ellipse cx="32" cy="50" rx="24" ry="9" fill="none" stroke="#4ee3ff" stroke-width="3"/><ellipse cx="32" cy="50" rx="13" ry="5" fill="rgba(78,227,255,.35)" stroke="#4ee3ff" stroke-width="2"/><path d="M20 10 h24 l-12 22 z" fill="#4ee3ff" stroke="#0b0f1a" stroke-width="3" stroke-linejoin="round"/><path d="M26 14 h8" stroke="#c9f8ff" stroke-width="3" stroke-linecap="round"/></svg></div>
+</div>
+
+<div style="position: absolute; right: 22px; top: 70px; width: 330px; padding: 16px; border-radius: 18px; background: rgba(9,14,30,.9); border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">O que cada coisa é</span>
+<div class="leg"><span><span style="width: 22px; height: 22px; border-radius: 6px; background: #c98a3a; box-shadow: 0 0 0 3px #ffcf4a"></span></span><span>Contorno amarelo: o que o A (ou E) vai usar agora. Só um por vez, o mais perto e na frente.</span></div>
+<div class="leg"><span><span class="pr" style="position: static; animation: none; padding-right: 6px"><span class="k" style="background: #6be08f">A</span></span></span><span>Botãozinho ao lado: a ação em português (Abrir, Falar, Pegar). Troca a letra pelo dispositivo.</span></div>
+<div class="leg"><span><svg viewBox="0 0 128 128" width="34" height="34"><circle cx="64" cy="64" r="50" fill="none" stroke="#ff3b5c" stroke-width="7"  opacity=".95"/><circle cx="64" cy="64" r="40" fill="none" stroke="#ff3b5c" stroke-width="2" opacity=".5"/><path d="M0 -8 L7 6 L-7 6 Z" transform="translate(122.0 64.0) rotate(-90)" fill="#ff3b5c"/><path d="M0 -8 L7 6 L-7 6 Z" transform="translate(64.0 122.0) rotate(0)" fill="#ff3b5c"/><path d="M0 -8 L7 6 L-7 6 Z" transform="translate(6.0 64.0) rotate(90)" fill="#ff3b5c"/><path d="M0 -8 L7 6 L-7 6 Z" transform="translate(64.0 6.0) rotate(180)" fill="#ff3b5c"/></svg></span><span>Anel vermelho girando: a criatura que você está atacando.</span></div>
+<div class="leg"><span><svg viewBox="0 0 128 128" width="34" height="34"><circle cx="64" cy="64" r="50" fill="none" stroke="#ffcf4a" stroke-width="7" stroke-dasharray="18 10" opacity=".95"/><circle cx="64" cy="64" r="40" fill="none" stroke="#ffcf4a" stroke-width="2" opacity=".5"/></svg></span><span>Anel amarelo tracejado: o foco do controle (próximo alvo ao apertar o gatilho).</span></div>
+<div class="leg"><span><svg viewBox="0 0 128 128" width="34" height="34"><circle cx="64" cy="64" r="50" fill="none" stroke="#4ee3ff" stroke-width="7"  opacity=".95"/><circle cx="64" cy="64" r="40" fill="none" stroke="#4ee3ff" stroke-width="2" opacity=".5"/></svg></span><span>Anel azul: sua criatura em campo.</span></div>
+<div class="leg"><span><svg viewBox="0 0 64 64" width="30" height="30"><defs><linearGradient id="swb30" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d6e2f5"/><stop offset="1" stop-color="#8ea3c8"/></linearGradient><linearGradient id="swg30" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffcf4a"/><stop offset="1" stop-color="#b8820e"/></linearGradient></defs>
+<path d="M42 42 L54 54" stroke="#0b0f1a" stroke-width="12" stroke-linecap="round"/>
+<path d="M42 42 L54 54" stroke="#6b3f1e" stroke-width="7" stroke-linecap="round"/>
+<path d="M44 47 L47 44 M47 50 L50 47 M50 53 L53 50" stroke="#a8693a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M4 4 L14 6 L42 34 L34 42 L6 14 Z" fill="url(#swb30)" stroke="#0b0f1a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M4 4 L38 38 L34 42 L6 14 Z" fill="#7f93b8" opacity=".55"/>
+<path d="M9 9 L35 35" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M25 47 Q33 37 47 25 L51 29 Q41 41 29 51 Z" fill="url(#swg30)" stroke="#0b0f1a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="38" cy="38" r="4.2" fill="#ff4d6d" stroke="#0b0f1a" stroke-width="2"/><circle cx="37" cy="37" r="1.3" fill="#fff"/>
+<circle cx="56" cy="56" r="5.5" fill="url(#swg30)" stroke="#0b0f1a" stroke-width="3"/>
+<path d="M9 2 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2z" fill="#fff" opacity=".95"/></svg></span><span>Espada: o mouse em cima de algo que dá para atacar. Só no teclado e mouse.</span></div>
+<div class="leg"><span><svg viewBox="0 0 64 64" width="34" height="34"><ellipse cx="32" cy="50" rx="24" ry="9" fill="none" stroke="#4ee3ff" stroke-width="3"/><ellipse cx="32" cy="50" rx="13" ry="5" fill="rgba(78,227,255,.35)" stroke="#4ee3ff" stroke-width="2"/><path d="M20 10 h24 l-12 22 z" fill="#4ee3ff" stroke="#0b0f1a" stroke-width="3" stroke-linejoin="round"/><path d="M26 14 h8" stroke="#c9f8ff" stroke-width="3" stroke-linecap="round"/></svg></span><span>Seta caindo + onda: o lugar onde você clicou para andar. Some ao chegar.</span></div>
+</div>
+
+<div style="position: absolute; left: 22px; top: 14px; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(9,14,30,.82); border: 1px solid rgba(255,255,255,.12)">
+<span class="lbl" style="padding: 0 6px 0 10px">Jogando com</span>
+<sc-for list="{{devs}}" as="d" hint-placeholder-count="3"><button type="button" class="{{d.cls}}" onClick="{{d.pick}}">{{d.label}}</button></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"animate":{"editor":"boolean","default":true,"section":"Prévia"},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { dev: 0 }; }
+  renderVals() {
+    var self = this, d = this.state.dev;
+    var K = [{ t: 'A', bg: '#6be08f', rad: '50%' }, { t: 'E', bg: '#c9d3ea', rad: '6px' }, { t: '◉', bg: '#ffcf4a', rad: '50%' }];
+    return {
+      runCls: (this.props.animate ?? true) ? 'run' : '',
+      devs: ['Controle', 'Teclado e mouse', 'Toque'].map(function (l, i) { return { label: l, cls: i === d ? 'seg on' : 'seg', pick: function () { self.setState({ dev: i }); } }; }),
+      key: K[d], chestOut: '0 0 0 3px #ffcf4a, 0 0 18px rgba(255,207,74,.75)',
+      curShow: d === 1 ? 'block' : 'none', moveShow: d === 1 ? 'block' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

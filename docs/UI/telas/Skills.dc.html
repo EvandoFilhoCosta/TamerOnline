@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Golpes e melhorias</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.cb{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#c7d2ec;font:600 15px Barlow,sans-serif;cursor:pointer}
+.cb.on{border-color:#ffcf4a;background:rgba(255,207,74,.12);color:#fff}
+.cb .av{width:42px;height:42px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.eq{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#141d38,#0c1328);color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif;box-sizing:border-box;min-height:132px}
+.eq.on{border-color:#ffcf4a;box-shadow:0 0 0 3px rgba(255,207,74,.22)}
+.eq .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.eq .kk{position:absolute;right:12px;top:12px}
+.pool{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;font:600 14px Barlow,sans-serif;text-align:left;box-sizing:border-box}
+.pool.on{border-color:#4ee3ff;background:rgba(78,227,255,.1)}
+.pool b{width:8px;height:24px;border-radius:4px;flex:none}
+.pip{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px}
+.fact{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04)}
+.fact b{font:600 26px Teko,sans-serif;line-height:.9}
+.rk{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;min-width:0}
+.node{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 24px Teko,sans-serif;box-sizing:border-box}
+.ch{display:flex;flex-direction:column;gap:4px;width:100%;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#f1f3f8;font:600 12px Barlow,sans-serif;cursor:pointer;text-align:center;box-sizing:border-box}
+.ch.on{border-color:#ffcf4a;background:rgba(255,207,74,.12)}
+.btn{padding:14px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f1f3f8;font:600 16px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500;font-weight:700}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 75% 30%, {{glow}}, transparent 55%), #0b0f1a">
+<div style="position: absolute; left: 60px; top: 40px; right: 60px; display: flex; align-items: center; gap: 22px">
+<div style="font: 700 54px Teko, sans-serif; text-transform: uppercase; line-height: .8">Golpes</div>
+<div style="display: flex; gap: 8px; align-items: center"><span class="key">LT</span>
+<sc-for list="{{mons}}" as="m" hint-placeholder-count="6"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}"><span class="av" style="background: {{m.bg}}"><svg width="46" height="46" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></span>{{m.name}}</button></sc-for>
+<span class="key">RT</span></div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; background: rgba(255,207,74,.12); border: 1px solid rgba(255,207,74,.4)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffcf4a"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"></path></svg><span style="font: 700 22px Teko, sans-serif; line-height: 1">{{points}}</span><span class="lbl" style="color: #ffcf4a">pontos de melhoria</span></div>
+</div>
+
+<div style="position: absolute; left: 60px; top: 120px; width: 640px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between"><span class="lbl">Equipados · as teclas 1 a 6 do HUD</span><span class="lbl" style="letter-spacing: .06em">clique para ver</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{eq}}" as="e" hint-placeholder-count="6">
+<button type="button" class="{{e.cls}}" onClick="{{e.pick}}">
+<span class="key kk">{{e.k}}</span>
+<span class="ic" style="background: {{e.bg}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{e.icon}}"></path></svg></span>
+<span style="font: 700 16px Barlow, sans-serif">{{e.name}}</span>
+<span style="display: flex; justify-content: space-between; align-items: center"><span class="lbl" style="letter-spacing: .04em; color: #8fc4ff">{{e.mp}}</span><span><sc-for list="{{e.pips}}" as="p" hint-placeholder-count="5"><i class="pip" style="background: {{p.c}}"></i></sc-for></span></span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 8px"><span class="lbl">Todos os golpes desta criatura · {{poolCount}}</span><span class="lbl" style="letter-spacing: .06em">crescem com a evolução</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{pool}}" as="p" hint-placeholder-count="10">
+<button type="button" class="{{p.cls}}" onClick="{{p.pick}}" style="opacity: {{p.op}}"><b style="background: {{p.color}}"></b><span style="flex: 1">{{p.name}}</span><span class="lbl" style="letter-spacing: .04em; color: {{p.tagColor}}">{{p.tag}}</span></button>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; left: 740px; top: 120px; width: 800px; height: 740px; box-sizing: border-box; padding: 28px 30px; border-radius: 24px; background: rgba(9,14,30,.84); border: 1px solid rgba(78,227,255,.3); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 18px; align-items: center">
+<div style="width: 76px; height: 76px; border-radius: 20px; flex: none; background: {{mv.bg}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px {{mv.glow}}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{mv.icon}}"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span style="font: 700 50px Teko, sans-serif; text-transform: uppercase; line-height: .8">{{mv.name}}</span>
+<div style="display: flex; gap: 8px; align-items: center"><span style="font: 700 11px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 999px; color: #08101f; background: {{mv.color}}">{{mv.type}}</span><span class="lbl">{{mv.cat}}</span><span class="lbl" style="color: {{mv.stateColor}}">· {{mv.state}}</span></div>
+</div>
+</div>
+<div style="font-size: 16px; line-height: 1.55; color: #dbe1ee">{{mv.desc}}</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{mv.facts}}" as="f" hint-placeholder-count="5"><div class="fact"><span class="lbl" style="letter-spacing: .08em">{{f.k}}</span><b>{{f.v}}</b><span style="font: 700 11px 'JetBrains Mono', monospace; color: #6be08f">{{f.up}}</span></div></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px"><span class="lbl" style="color: #ffcf4a">Melhorias · {{mv.rank}} de 5</span><span class="lbl" style="letter-spacing: .06em">nas melhorias 3 e 5 você escolhe um caminho</span></div>
+<div style="position: relative; display: flex; gap: 10px; align-items: flex-start">
+<div style="position: absolute; left: 60px; right: 60px; top: 27px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.1)"><div style="width: {{mv.trackPct}}; height: 100%; border-radius: 2px; background: #ffcf4a"></div></div>
+<sc-for list="{{mv.ranks}}" as="r" hint-placeholder-count="5">
+<div class="rk">
+<div class="node" style="background: {{r.bg}}; border: 2px solid {{r.border}}; color: {{r.fg}}; box-shadow: {{r.shadow}}">{{r.n}}</div>
+<span style="font: 600 13px Barlow, sans-serif; text-align: center; color: {{r.tc}}; min-height: 34px">{{r.text}}</span>
+<sc-if value="{{r.choice}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{r.opts}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}"><span style="color: {{o.c}}">{{o.label}}</span></button></sc-for>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 12px; margin-top: auto; align-items: center">
+<button type="button" class="btn main" onClick="{{up}}" style="opacity: {{upOp}}"><span class="key" style="background: #1d1500; color: #ffcf4a; border-radius: 50%">A</span>{{upLabel}}</button>
+<button type="button" class="btn" onClick="{{equip}}" style="display: {{equipShow}}"><span class="key" style="background: #4ea4ff; border-radius: 50%">X</span>{{equipLabel}}</button>
+<button type="button" class="btn" onClick="{{reset}}">Devolver pontos</button>
+<a href="Start.dc.html" style="margin-left: auto; color: #93a3c7; text-decoration: none; font: 600 15px Barlow, sans-serif">Voltar</a>
+</div>
+<div style="font-size: 13px; color: #93a3c7">Pontos vêm do nível do treinador e de missões. Devolver custa moedas e só fora de combate. As melhorias ficam na criatura, também numa troca.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { m: 0, sel: 1, poolSel: -1, rk: {}, ch: {}, eq: {}, spent: 0 }; }
+  renderVals() {
+    var self = this, st = this.state;
+
+    var PARTS = ['biped', 'quad', 'bird', 'flame', 'curl', 'zig', 'shell', 'ears', 'cheeks', 'bulb', 'bigEars', 'ratTail', 'teeth', 'spots', 'scarfB', 'scarfQ'];
+    function cr(body, parts, pal, scarf) {
+      var on = {}; on[body] = 1; parts.forEach(function (p) { on[p] = 1; });
+      if (scarf) on[body === 'quad' ? 'scarfQ' : 'scarfB'] = 1;
+      var d = {}; PARTS.forEach(function (p) { d[p] = on[p] ? 'inline' : 'none'; });
+      return { d: d, main: pal[0], dark: pal[1], belly: pal[2], accent: pal[3] || pal[1] };
+    }
+
+    var TY = { fire: ['Fogo', '#ff8a3d'], grass: ['Planta', '#6be08f'], poison: ['Venenoso', '#c98bff'], water: ['Água', '#5aa9ff'], electric: ['Elétrico', '#ffd23f'], normal: ['Normal', '#d6c8a8'], flying: ['Voador', '#b9c8ff'], dragon: ['Dragão', '#a99bff'] };
+    var GR = { fire: 'linear-gradient(160deg,#ffb36b,#e9531a)', grass: 'linear-gradient(160deg,#8fe08a,#2f9a47)', poison: 'linear-gradient(160deg,#d9a8ff,#8a4ad6)', water: 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', electric: 'linear-gradient(160deg,#ffe78a,#e0a800)', normal: 'linear-gradient(160deg,#cfc4a8,#7d7258)', flying: 'linear-gradient(160deg,#c8d6ff,#6f86d6)', dragon: 'linear-gradient(160deg,#c8b8ff,#6a4ad6)' };
+    var IC = { fire: 'M12 3c1 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.4 2.9C11 8.3 11 5.8 12 3z', claw: 'M6 18 14 6M10 20l8-12M14 21l6-9', smoke: 'M4 15a4 4 0 0 1 4-4 5 5 0 0 1 9.5-1A3.5 3.5 0 0 1 20 17H6a2 2 0 0 1-2-2z', fang: 'M5 6h14l-3 6-2-3-2 6-2-6-2 3z', wave: 'M2 12c3-4 5-4 8 0s5 4 8 0 3-2 4-1M2 18c3-4 5-4 8 0s5 4 8 0', leaf: 'M5 19C5 10 11 5 20 4c-1 9-6 15-15 15zM5 19l8-8', bolt: 'M13 2 4 14h7l-1 8 9-12h-7z', wind: 'M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7', drop: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z', shield: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', sun: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2' };
+    function mv(n, t, cat, ic, pw, mp, cd, rg, desc, lock) { return { name: n, t: t, cat: cat, icon: IC[ic], pw: pw, mp: mp, cd: cd, rg: rg, desc: desc, lock: lock || '' }; }
+    var C = [
+      { name: 'Criatura 004', body: 'biped', parts: ['flame', 'curl'], pal: ['#ff8a3d', '#c9531f', '#ffd59a', '#ffcf4a'], t: 'fire', base: { 0: 2, 1: 3, 3: 1, 5: 1 },
+        moves: [mv('Arranhão', 'normal', 'Físico', 'claw', 40, 0, 1, '2 m', 'Golpe rápido corpo a corpo. Não gasta energia: é o golpe de sempre quando a energia acaba.'),
+          mv('Brasa', 'fire', 'Especial', 'fire', 55, 8, 3, '12 m', 'Uma bola de fogo em linha reta. 10% de chance de deixar o alvo queimado.'),
+          mv('Cortina de Fumaça', 'normal', 'Estado', 'smoke', 0, 6, 12, '6 m', 'Uma nuvem em volta da criatura. Inimigos dentro dela erram mais por 5 s.'),
+          mv('Presa de Fogo', 'fire', 'Físico', 'fang', 65, 12, 6, '2 m', 'Mordida em chamas. Pode queimar ou atordoar por 1 s.'),
+          mv('Sopro do Dragão', 'dragon', 'Especial', 'wind', 60, 15, 8, 'cone 8 m', 'Um sopro em cone na frente. 30% de chance de paralisar.'),
+          mv('Lança-Chamas', 'fire', 'Especial', 'fire', 90, 24, 14, '10 m', 'Jato de fogo contínuo por 1,5 s. Forte, caro e lento para recarregar.'),
+          mv('Rosnado', 'normal', 'Estado', 'smoke', 0, 4, 10, '8 m', 'Baixa o ataque dos inimigos perto por 6 s.'),
+          mv('Giro de Fogo', 'fire', 'Especial', 'fire', 35, 10, 9, '4 m', 'Prende o alvo num redemoinho de fogo que dá dano por 4 s.'),
+          mv('Garra de Dragão', 'dragon', 'Físico', 'claw', 80, 18, 9, '2 m', 'Libera quando evoluir para Criatura 005.', 'Criatura 005'),
+          mv('Fogo Infernal', 'fire', 'Especial', 'fire', 100, 30, 20, 'área 6 m', 'Libera quando evoluir para Criatura 006.', 'Criatura 006')] },
+      { name: 'Criatura 007', body: 'biped', parts: ['shell', 'curl'], pal: ['#7cc6ff', '#a0673a', '#ffe2a8', '#5aa9ff'], t: 'water', base: { 1: 2, 2: 1 },
+        moves: [mv('Investida', 'normal', 'Físico', 'claw', 40, 0, 1, '2 m', 'Corre e bate com o corpo.'), mv('Revólver d’Água', 'water', 'Especial', 'drop', 55, 8, 3, '12 m', 'Um jato de água em linha reta.'), mv('Recolher', 'water', 'Estado', 'shield', 0, 6, 14, 'si', 'Entra no casco: recebe 40% menos dano por 3 s.'), mv('Bolhas', 'water', 'Especial', 'wave', 45, 10, 5, 'cone 6 m', 'Bolhas em cone que deixam os alvos mais lentos.'), mv('Mordida', 'normal', 'Físico', 'fang', 60, 12, 6, '2 m', 'Pode atordoar por 1 s.'), mv('Hidro Bomba', 'water', 'Especial', 'wave', 110, 28, 18, '10 m', 'O golpe mais forte de Água desta forma.'), mv('Rabo Chicote', 'normal', 'Estado', 'claw', 0, 4, 10, '4 m', 'Baixa a defesa dos inimigos perto.'), mv('Giro Rápido', 'normal', 'Físico', 'wind', 50, 8, 6, '3 m', 'Gira e tira efeitos que prendem.'), mv('Aqua Cauda', 'water', 'Físico', 'wave', 90, 20, 10, '3 m', 'Libera quando evoluir para Criatura 008.', 'Criatura 008'), mv('Canhão de Água', 'water', 'Especial', 'drop', 120, 32, 22, '14 m', 'Libera quando evoluir para Criatura 009.', 'Criatura 009')] },
+      { name: 'Criatura 025', body: 'biped', parts: ['ears', 'cheeks', 'zig'], pal: ['#ffd84a', '#c99a00', '#ffe98a', '#ff5c5c'], t: 'electric', base: { 0: 3, 1: 4, 2: 1, 3: 2, 5: 1 },
+        moves: [mv('Ataque Rápido', 'normal', 'Físico', 'wind', 40, 0, 1, '6 m', 'Avança rápido até o alvo.'), mv('Choque do Trovão', 'electric', 'Especial', 'bolt', 55, 8, 3, '12 m', 'Um raio no alvo. 10% de chance de paralisar.'), mv('Onda de Trovão', 'electric', 'Estado', 'bolt', 0, 10, 14, '10 m', 'Paralisa o alvo por 3 s.'), mv('Faísca', 'electric', 'Físico', 'bolt', 65, 12, 6, '2 m', 'Bate carregado de eletricidade.'), mv('Cauda de Ferro', 'normal', 'Físico', 'claw', 85, 16, 8, '2 m', 'Pode baixar a defesa do alvo.'), mv('Trovão', 'electric', 'Especial', 'bolt', 110, 28, 18, 'área 4 m', 'Um raio enorme do céu numa área.'), mv('Rosnado', 'normal', 'Estado', 'smoke', 0, 4, 10, '8 m', 'Baixa o ataque dos inimigos perto.'), mv('Bola Elétrica', 'electric', 'Especial', 'bolt', 70, 14, 7, '12 m', 'Mais dano quanto mais lento for o alvo.'), mv('Ataque de Trovão', 'electric', 'Físico', 'bolt', 120, 30, 20, '4 m', 'Libera quando evoluir para Criatura 026.', 'Criatura 026'), mv('Desvio', 'normal', 'Estado', 'wind', 0, 6, 12, 'si', 'Fica mais difícil de acertar por 3 s.')] }
+    ];
+    var c = C[st.m], cur = st.sel, keyOf = function (j) { return st.m + ':' + j; };
+    function rankOf(j) { var k = keyOf(j); return st.rk[k] !== undefined ? st.rk[k] : (c.base[j] || 0); }
+    var eqIdx = st.eq[st.m] || [0, 1, 2, 3, 4, 5];
+    var ptsLeft = 3 - st.spent;
+    var selIdx = st.poolSel >= 0 ? st.poolSel : eqIdx[cur], m = c.moves[selIdx], rank = rankOf(selIdx), locked = !!m.lock, equipped = eqIdx.indexOf(selIdx) >= 0;
+    function pips(r) { var a = []; for (var q = 0; q < 5; q++) a.push({ c: q < r ? '#ffcf4a' : 'rgba(255,255,255,.12)' }); return a; }
+    var RT = ['+10% de poder', '−1 de energia', '', '+10% de poder', ''];
+    var CH = { 2: [['Mais forte', '+15% de poder', '#ff9a5a'], ['Mais rápido', '−20% de recarga', '#4ee3ff']], 4: [['Efeito', '+20% de chance de efeito', '#c98bff'], ['Área', '+30% de alcance ou área', '#6be08f']] };
+    var chosen = st.ch[keyOf(selIdx)] || {};
+    var ranks = [0, 1, 2, 3, 4].map(function (q) {
+      var done = q < rank, next = q === rank && !locked, isCh = !!CH[q];
+      var pick = isCh ? (chosen[q] !== undefined ? chosen[q] : 0) : -1;
+      return { n: String(q + 1), choice: isCh, text: isCh ? 'Escolha um' : RT[q],
+        tc: done ? '#f1f3f8' : '#93a3c7', bg: done ? '#ffcf4a' : next ? 'rgba(255,207,74,.12)' : 'rgba(255,255,255,.04)', border: done || next ? '#ffcf4a' : 'rgba(255,255,255,.14)', fg: done ? '#1d1500' : next ? '#ffcf4a' : '#6f7ea6',
+        shadow: next ? '0 0 0 5px rgba(255,207,74,.15), 0 0 24px rgba(255,207,74,.35)' : 'none',
+        opts: isCh ? CH[q].map(function (o, oi) { return { label: o[0] + ' · ' + o[1], c: oi === pick ? o[2] : '#c7d2ec', cls: oi === pick ? 'ch on' : 'ch', pick: function () { var all = Object.assign({}, st.ch), mine = Object.assign({}, all[keyOf(selIdx)] || {}); mine[q] = oi; all[keyOf(selIdx)] = mine; self.setState({ ch: all }); } }; }) : [] };
+    });
+    var pw = m.pw ? Math.round(m.pw * (1 + 0.1 * Math.min(rank, 1) + 0.1 * (rank >= 4 ? 1 : 0) + (rank >= 3 && (chosen[2] || 0) === 0 ? 0.15 : 0))) : 0;
+    var mp = Math.max(0, m.mp - (rank >= 2 ? 1 : 0));
+    var cd = rank >= 3 && chosen[2] === 1 ? Math.round(m.cd * 8) / 10 : m.cd;
+    return {
+      glow: TY[c.t][1] + '22',
+      points: String(ptsLeft),
+      mons: C.map(function (x, i) { return { name: x.name, cls: i === st.m ? 'cb on' : 'cb', bg: GR[x.t], cr: cr(x.body, x.parts, x.pal, false), pick: function () { self.setState({ m: i, sel: 1, poolSel: -1 }); } }; }),
+      eq: eqIdx.map(function (j, i) { var x = c.moves[j]; return { k: String(i + 1), name: x.name, icon: x.icon, bg: GR[x.t], mp: x.mp ? x.mp + ' MP · ' + x.cd + ' s' : 'grátis · ' + x.cd + ' s', pips: pips(rankOf(j)), cls: st.poolSel < 0 && i === cur ? 'eq on' : 'eq', pick: function () { self.setState({ sel: i, poolSel: -1 }); } }; }),
+      poolCount: String(c.moves.length),
+      pool: c.moves.map(function (x, j) { var e = eqIdx.indexOf(j); return { name: x.name, color: TY[x.t][1], op: x.lock ? .55 : 1, tag: x.lock ? 'ao evoluir' : e >= 0 ? 'tecla ' + (e + 1) : 'livre', tagColor: x.lock ? '#93a3c7' : e >= 0 ? '#ffcf4a' : '#6be08f', cls: st.poolSel === j ? 'pool on' : 'pool', pick: function () { self.setState({ poolSel: j }); } }; }),
+      mv: { name: m.name, type: TY[m.t][0], color: TY[m.t][1], cat: m.cat, icon: m.icon, bg: GR[m.t], glow: TY[m.t][1] + '66', desc: m.desc, rank: String(rank),
+        state: locked ? 'Bloqueado · evolua para ' + m.lock : equipped ? 'Equipado na tecla ' + (eqIdx.indexOf(selIdx) + 1) : 'Aprendido, fora da barra', stateColor: locked ? '#ff8f8f' : equipped ? '#ffcf4a' : '#6be08f',
+        facts: [{ k: 'Poder', v: m.pw ? String(pw) : '—', up: m.pw && pw > m.pw ? '+' + (pw - m.pw) : '' }, { k: 'Energia', v: String(mp), up: mp < m.mp ? '−' + (m.mp - mp) : '' }, { k: 'Recarga', v: cd + ' s', up: cd < m.cd ? '−' + Math.round((m.cd - cd) * 10) / 10 + ' s' : '' }, { k: 'Alcance', v: m.rg, up: '' }, { k: 'Tipo', v: m.cat, up: '' }],
+        ranks: ranks, trackPct: Math.min(100, rank * 25) + '%' },
+      up: function () { if (locked || rank >= 5 || ptsLeft <= 0) return; var o = Object.assign({}, st.rk); o[keyOf(selIdx)] = rank + 1; self.setState({ rk: o, spent: st.spent + 1 }); },
+      upOp: locked || rank >= 5 || ptsLeft <= 0 ? .4 : 1,
+      upLabel: locked ? 'Bloqueado' : rank >= 5 ? 'No máximo' : ptsLeft <= 0 ? 'Sem pontos' : 'Melhorar · 1 ponto',
+      equipShow: st.poolSel >= 0 && !locked && !equipped ? 'inline-flex' : 'none',
+      equipLabel: 'Colocar na tecla ' + (cur + 1),
+      equip: function () { var a = eqIdx.slice(); a[cur] = selIdx; var o = Object.assign({}, st.eq); o[st.m] = a; self.setState({ eq: o, poolSel: -1 }); },
+      reset: function () { self.setState({ rk: {}, ch: {}, spent: 0 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

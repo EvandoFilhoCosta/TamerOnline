@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rodas: itens rápidos e emotes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.scene{position:absolute;inset:0;background:radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49);filter:blur(4px) saturate(.8)}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.wheel{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,transparent 0 31%,rgba(9,14,30,.86) 31.5% 100%);border:1px solid rgba(78,227,255,.3);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.hl{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 0 31.5%,#000 32% 99%);mask:radial-gradient(circle,transparent 0 31.5%,#000 32% 99%)}
+.ent{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:0;padding:0;cursor:pointer;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#f1f3f8;font:600 13px Barlow,sans-serif}
+.face{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 10px rgba(0,0,0,.3)}
+.mid{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:rgba(9,14,30,.92);border:1px solid rgba(255,255,255,.14)}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#0b1224;border:1px solid #3c4b74;border-bottom-width:3px;font:700 11px 'JetBrains Mono',monospace;color:#e8eefc}
+.pad{border-radius:7px;background:#c9d3ea;border:0;color:#08101f}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #2c6a3a">
+<div class="scene"></div>
+<div style="position: absolute; inset: 0; background: rgba(6,10,22,.45)"></div>
+
+<div style="position: absolute; left: 140px; top: 60px; width: 520px; display: flex; justify-content: space-between; align-items: baseline"><span style="font: 700 44px Teko, sans-serif; text-transform: uppercase; line-height: .8">Itens rápidos</span><span style="display: flex; gap: 6px; align-items: center" class="lbl"><span class="key pad">▶</span>segure · controle</span></div>
+<div class="wheel" style="left: 140px; top: 170px">
+<div class="hl" style="background: {{monHl}}"></div>
+<sc-for list="{{mons}}" as="m" hint-placeholder-count="5">
+<button type="button" class="ent" onMouseEnter="{{m.hover}}" onClick="{{m.hover}}" aria-label="{{m.aria}}" style="left: {{m.x}}; top: {{m.y}}; opacity: {{m.op}}">
+<div class="face" style="background: {{m.grad}}; box-shadow: {{m.ring}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.icon}}"></path></svg></div>
+<span>{{m.name}}</span>
+</button>
+</sc-for>
+<div class="mid"><span class="lbl" style="color: #ffcf4a">{{monTop}}</span><span style="font: 600 26px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{monName}}</span><span style="font: 700 11px 'JetBrains Mono', monospace; color: {{monHpColor}}">{{monHp}}</span></div>
+</div>
+<div style="position: absolute; left: 140px; top: 712px; width: 520px; font-size: 14px; color: #dbe1ee; text-align: center; line-height: 1.5">Só no controle (segurar ▶). Aponte com o analógico e solte: usa o item na criatura em campo. A troca de criatura saiu da roda: agora é ↑ ↓ no direcional, direto na barra da equipe.</div>
+
+<div style="position: absolute; left: 940px; top: 60px; width: 520px; display: flex; justify-content: space-between; align-items: baseline"><span style="font: 700 44px Teko, sans-serif; text-transform: uppercase; line-height: .8">Emotes</span><span style="display: flex; gap: 6px; align-items: center" class="lbl"><span class="key">T</span><span class="key pad">RB</span>segure</span></div>
+<div class="wheel" style="left: 940px; top: 170px">
+<div class="hl" style="background: {{emoHl}}"></div>
+<sc-for list="{{emotes}}" as="e" hint-placeholder-count="6">
+<button type="button" class="ent" onMouseEnter="{{e.hover}}" onClick="{{e.hover}}" aria-label="{{e.name}}" style="left: {{e.x}}; top: {{e.y}}">
+<div class="face" style="background: {{e.bg}}; box-shadow: {{e.ring}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{e.icon}}"></path></svg></div>
+<span>{{e.name}}</span>
+</button>
+</sc-for>
+<button type="button" class="mid" onClick="{{flip}}" style="cursor: pointer; color: #f1f3f8; font-family: Barlow, sans-serif"><span class="lbl" style="color: #4ee3ff">{{pageName}}</span><span style="font: 600 24px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{emoName}}</span><span style="font-size: 12px; color: #93a3c7">clique para trocar a página</span></button>
+</div>
+<div style="position: absolute; left: 940px; top: 712px; width: 520px; font-size: 14px; color: #dbe1ee; text-align: center; line-height: 1.5">Duas páginas: a do treinador e a da criatura em campo. Um toque rápido no botão faz o emote rápido. Andar fecha a roda.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mon: 0, emo: 0, page: 1 }; }
+  renderVals() {
+    var self = this;
+    function pos(i, n, r) { var a = (-90 + i * 360 / n) * Math.PI / 180; return { x: Math.round(260 + Math.cos(a) * r) + 'px', y: Math.round(260 + Math.sin(a) * r) + 'px' }; }
+    function hl(i, n) { var w = 360 / n, from = i * w - w / 2; return 'conic-gradient(from ' + from + 'deg, rgba(255,207,74,.28) 0 ' + w + 'deg, transparent ' + w + 'deg 360deg)'; }
+    var M = [
+      ['Poção', 'linear-gradient(160deg,#c7a6ff,#7c4ce0)', 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', '×5 · +50 de vida', '#6be08f'],
+      ['Super Poção', 'linear-gradient(160deg,#ffb0d0,#e04c8c)', 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', '×2 · +120 de vida', '#6be08f'],
+      ['Éter', 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', '×3 · +30 de energia', '#5aa9ff'],
+      ['Reviver', 'linear-gradient(160deg,#ffe58a,#d7a21a)', 'M12 3l2 5h5l-4 3.5 1.5 5.5L12 14l-4.5 3 1.5-5.5L5 8h5z', '×2 · recarga 60 s', '#ffcf4a'],
+      ['Antídoto', 'linear-gradient(160deg,#c3f08a,#5f9a2f)', 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', 'Nada para curar', '#93a3c7', true]
+    ];
+    var EM = {
+      0: [['Comemorar', 'linear-gradient(160deg,#ffd68a,#d7841a)', 'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z']],
+      1: [['Acenar', 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', 'M7 11V6a1.5 1.5 0 0 1 3 0v5M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-12 5l-3-4a1.5 1.5 0 0 1 2.5-1.8L7 14'], ['Feliz', 'linear-gradient(160deg,#ffd68a,#d7841a)', 'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'], ['Sentar', 'linear-gradient(160deg,#c8d6ff,#6f86d6)', 'M7 4v9h9v7M7 13H4M16 13l3 7'], ['Pular', 'linear-gradient(160deg,#8fe08a,#2f9a47)', 'M12 3v10M7 8l5-5 5 5M5 21h14'], ['Abanar o rabo', 'linear-gradient(160deg,#ffb36b,#e9531a)', 'M4 18c6 0 9-3 10-8l2-6 3 3-2 3c-1 6-6 9-13 8z'], ['Sacudir', 'linear-gradient(160deg,#ff9ac9,#d6489c)', 'M5 8l3 4-3 4M19 8l-3 4 3 4M10 6h4v12h-4z']]
+    };
+    var mi = this.state.mon, ei = this.state.emo, pg = this.state.page, E = EM[pg];
+    if (ei >= E.length) ei = 0;
+    var mm = M[mi];
+    return {
+      mons: M.map(function (m, i) { var p = pos(i, 5, 186), on = i === mi; return { name: m[0], grad: m[1], icon: m[2], x: p.x, y: p.y, op: m[5] ? .45 : 1, aria: m[0] + (m[5] ? ', sem efeito' : ''), ring: on ? '0 0 0 4px #ffcf4a, 0 0 24px rgba(255,207,74,.5)' : 'none', hover: function () { self.setState({ mon: i }); } }; }),
+      monHl: hl(mi, 5), monTop: mm[5] ? 'Sem efeito agora' : 'Usar', monName: mm[0], monHp: mm[3], monHpColor: mm[4],
+      emotes: E.map(function (e, i) { var p = pos(i, Math.max(E.length, 6), 186), on = i === ei; return { name: e[0], bg: e[1], icon: e[2], x: p.x, y: p.y, ring: on ? '0 0 0 4px #4ee3ff, 0 0 24px rgba(78,227,255,.5)' : 'none', hover: function () { self.setState({ emo: i }); } }; }),
+      emoHl: hl(ei, Math.max(E.length, 6)).replace(/255,207,74/g, '78,227,255'),
+      pageName: pg === 0 ? 'Página do treinador' : 'Página da criatura', emoName: E[ei][0],
+      flip: function () { self.setState({ page: 1 - pg, emo: 0 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

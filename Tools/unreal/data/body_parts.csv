@@ -1,0 +1,2 @@
+type,part_id,name_key,body_id,mesh,rigid_mesh,bone,offset_x,offset_y,offset_z,pitch,yaw,roll,scale,material
+Hair,1,TestHair,0,,/Engine/BasicShapes/Cone,head,14,0,0,-90,0,0,0.26,/Game/TamerOnline/Materials/Characters/M_PT_PartTint

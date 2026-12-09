@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Chat, amigos, grupo e guilda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.scene{position:absolute;inset:0;background:radial-gradient(ellipse 230px 140px at 1230px 690px,#3f8fd0 0 58%,#2c6aa8 59% 64%,#d9c48c 65% 69%,transparent 70%),linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5fc46a 0 22%,#2f8a3f 55%,#236b31 100%);box-shadow:18px 22px 0 rgba(10,40,20,.35)}
+.win{background:rgba(9,14,30,.92);border:1px solid rgba(78,227,255,.3);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.ch{border:0;background:transparent;color:#93a3c7;font:600 12.5px Barlow,sans-serif;padding:6px 9px;border-radius:8px;cursor:pointer}
+.ch.on{background:rgba(255,255,255,.1);color:#fff}
+.tab{border:0;background:transparent;color:#c7d2ec;font:600 16px Barlow,sans-serif;padding:9px 16px;border-radius:12px;cursor:pointer}
+.tab.on{background:rgba(78,227,255,.14);color:#fff;box-shadow:inset 0 -2px 0 #4ee3ff}
+.fr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.03)}
+.av{width:40px;height:40px;border-radius:50%;flex:none;position:relative}
+.av i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;border:2px solid #0d1328}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#c7d2ec;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.seg{border:0;background:transparent;color:#c7d2ec;font:600 13px Barlow,sans-serif;padding:8px 12px;border-radius:999px;cursor:pointer}
+.seg.on{background:#ffcf4a;color:#1d1500}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#f1f3f8;font:600 14px Barlow,sans-serif;cursor:pointer}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500;font-weight:700}
+.rk{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.07);font:600 14px Barlow,sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div class="tree" style="width: 150px; height: 150px; left: 300px; top: 30px"></div>
+<div class="tree" style="width: 140px; height: 140px; left: 620px; top: 300px"></div>
+<div style="position: absolute; left: 700px; top: 440px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55)"></div>
+
+<div class="win" style="position: absolute; left: 22px; bottom: 22px; width: 540px; height: 320px; border-radius: 16px; display: flex; flex-direction: column">
+<div style="display: flex; gap: 2px; padding: 8px 8px 0; flex-wrap: wrap">
+<sc-for list="{{channels}}" as="c" hint-placeholder-count="7"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="color: {{c.color}}">{{c.label}}</button></sc-for>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; padding: 8px 14px; font-size: 13.5px; line-height: 1.4; overflow: hidden">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="6"><div><span style="color: #6b7a9e; font: 600 11px 'JetBrains Mono', monospace">{{m.t}} </span><span style="color: {{m.c}}; font-weight: 700">{{m.who}}</span><span style="color: {{m.tc}}"> {{m.text}}</span></div></sc-for>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; padding: 8px; border-top: 1px solid rgba(255,255,255,.08)">
+<span style="padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.08); font: 700 11px 'JetBrains Mono', monospace; color: {{chColor}}">{{chName}}</span>
+<label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Mensagem</span><input type="text" placeholder="Enter para escrever · /p Nome para privado" style="flex: 1; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: #f1f3f8; font: 500 13.5px Barlow, sans-serif"></label>
+</div>
+</div>
+
+<div class="win" style="position: absolute; right: 22px; top: 22px; width: 560px; height: 856px; box-sizing: border-box; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 700 40px Teko, sans-serif; text-transform: uppercase; line-height: .8">Social</span><a href="Start.dc.html" style="font: 600 13px Barlow, sans-serif; text-decoration: none; color: #93a3c7">fechar</a></div>
+<div style="display: flex; gap: 6px; border-bottom: 1px solid rgba(255,255,255,.08); padding-bottom: 10px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+
+<sc-if value="{{isFriends}}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; gap: 8px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Adicionar amigo</span><input type="text" placeholder="Adicionar pelo nome do personagem" style="flex: 1; box-sizing: border-box; padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #f1f3f8; font: 500 14px Barlow, sans-serif"><button type="button" class="btn main">Adicionar</button></label>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<span class="lbl" style="margin-top: 4px">{{g.title}}</span>
+<sc-for list="{{g.list}}" as="f" hint-placeholder-count="3">
+<div class="fr" style="opacity: {{f.op}}">
+<div class="av" style="background: {{f.grad}}"><i style="background: {{f.dot}}"></i></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font: 700 15px Barlow, sans-serif">{{f.name}} <span style="font: 600 12px 'JetBrains Mono', monospace; color: #93a3c7">Nv {{f.lvl}}</span></span><span style="font-size: 13px; color: #93a3c7">{{f.where}}</span></div>
+<button type="button" class="ib" aria-label="Mandar mensagem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg></button>
+<button type="button" class="ib" aria-label="Convidar para o grupo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M19 8v6M16 11h6"></path></svg></button>
+<button type="button" class="ib" aria-label="Mais opções: ignorar ou denunciar"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"></path></svg></button>
+</div>
+</sc-for>
+</sc-for>
+<div style="margin-top: auto; font-size: 13px; color: #93a3c7">A lista vale para todos os mundos. Ignorados não mandam mensagem nem convite. Denúncias vão para a equipe do jogo.</div>
+</sc-if>
+
+<sc-if value="{{isGroup}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 600 24px Teko, sans-serif; text-transform: uppercase">Grupo · 4 de 4</span><span class="lbl" style="color: #ffcf4a">Você é o líder</span></div>
+<sc-for list="{{party}}" as="p" hint-placeholder-count="4">
+<div class="fr"><div class="av" style="background: {{p.grad}}"><i style="background: #6be08f"></i></div><div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font: 700 15px Barlow, sans-serif">{{p.name}}</span><div style="height: 4px; border-radius: 2px; background: rgba(255,255,255,.1)"><div style="width: {{p.hp}}; height: 100%; border-radius: 2px; background: #6be08f"></div></div></div><span class="lbl" style="letter-spacing: .06em">{{p.where}}</span></div>
+</sc-for>
+<span class="lbl" style="margin-top: 6px">Loot</span>
+<div style="display: flex; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.12); align-self: flex-start">
+<sc-for list="{{lootModes}}" as="m" hint-placeholder-count="2"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for>
+</div>
+<div style="font-size: 14px; color: #c7d2ec; line-height: 1.5">A XP é dividida entre os membros que estão perto. Quem está longe não ganha a parte dele.</div>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><button type="button" class="btn main">Convidar</button><button type="button" class="btn">Passar a liderança</button><button type="button" class="btn">Chat do grupo</button><button type="button" class="btn" style="color: #ffb3bf">Sair do grupo</button></div>
+</sc-if>
+
+<sc-if value="{{isGuild}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 18px; align-items: center">
+<svg width="96" height="110" viewBox="0 0 200 230" aria-label="Brasão da guilda Chamas do Norte"><path d="M100 6 186 34v76c0 58-40 96-86 114C54 206 14 168 14 110V34z" fill="#7a1f1a" stroke="#ffcf4a" stroke-width="8"></path><path d="M100 30 164 52v58c0 44-28 74-64 88-36-14-64-44-64-88V52z" fill="#c2401f"></path><path d="M100 52c8 26 40 42 40 80a40 40 0 0 1-80 0c0-18 8-30 16-38 3 14 10 22 20 24-5-26-4-46 4-66z" fill="#ffcf4a"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 700 40px Teko, sans-serif; text-transform: uppercase; line-height: .8">Chamas do Norte</span><span class="lbl">18 de 50 membros · você é Oficial</span><span style="font-size: 13.5px; color: #c7d2ec">Mensagem do líder: caçada de chefe toda sexta às 21h.</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="padding: 12px; border-radius: 14px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; gap: 4px"><span class="lbl">Baú</span><span style="font: 600 22px Teko, sans-serif">42 itens</span></div>
+<div style="padding: 12px; border-radius: 14px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; gap: 4px"><span class="lbl">Chefe do dia</span><span style="font: 600 22px Teko, sans-serif; color: #6be08f">Disponível</span></div>
+<div style="padding: 12px; border-radius: 14px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; gap: 4px"><span class="lbl">Ranking semanal</span><span style="font: 600 22px Teko, sans-serif">7º lugar</span></div>
+</div>
+<span class="lbl">Cargos</span>
+<div>
+<div class="rk"><span style="color: #ffcf4a">Líder</span><span style="color: #93a3c7">1 · Rafa</span></div>
+<div class="rk"><span style="color: #c8a8ff">Oficial</span><span style="color: #93a3c7">3 · você, Ana, Bia</span></div>
+<div class="rk"><span>Membro</span><span style="color: #93a3c7">11</span></div>
+<div class="rk"><span style="color: #93a3c7">Recruta</span><span style="color: #93a3c7">3</span></div>
+</div>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><a href="Guild.dc.html" class="btn main" style="text-decoration: none">Abrir a guilda</a><a href="Guild.dc.html" class="btn" style="text-decoration: none">Membros e doação</a><a href="GuildCrest.dc.html" class="btn" style="text-decoration: none">Editar brasão</a><button type="button" class="btn">Chat da guilda</button></div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ch: 0, tab: 0, loot: 0 }; }
+  renderVals() {
+    var self = this;
+    var CH = [['Local', '#f1f3f8'], ['Sistema', '#ffcf4a'], ['Vendas', '#6be08f'], ['Global', '#4ee3ff'], ['Grupo', '#8fe0a6'], ['Guilda', '#c8a8ff'], ['Privado', '#ff9ac9']];
+    var M = {
+      0: [['14:20', 'Duda:', 'alguém viu o Criatura 016 brilhante na rota 1?'], ['14:21', 'Rafa:', 'vi perto do lago agora há pouco'], ['14:22', 'Você:', 'valeu! indo lá']],
+      1: [['14:02', 'Sistema:', 'Você recebeu: Poção ×1, 86 moedas'], ['14:03', 'Sistema:', 'Raro! Você recebeu: Pedra do Fogo'], ['14:05', 'Sistema:', 'Ana entrou no jogo.'], ['14:10', 'Sistema:', 'O servidor reinicia às 06:00.']],
+      2: [['13:58', 'Leo:', 'vendo Pedra da Água, chama no privado'], ['14:12', 'Bia:', 'compro Escama brilhante, pago bem']],
+      3: [['14:00', 'Rafa:', 'alguém pra Caverna de Cristal no difícil?'], ['14:01', 'Duda:', 'eu! nível 17']],
+      4: [['14:15', 'Ana:', 'bora pra caverna em 5 min'], ['14:16', 'Leo:', 'só vou curar no centro']],
+      5: [['12:00', 'Rafa:', 'chefe da guilda hoje à noite, não esqueçam'], ['13:30', 'Bia:', 'deixei 10 poções no baú']],
+      6: [['14:18', 'Ana:', 'você tem Great Orb sobrando?'], ['14:19', 'Você:', 'tenho 4, te mando no correio']]
+    };
+    var c = this.state.ch, col = CH[c][1];
+    var msgs = M[c].map(function (m) { return { t: m[0], who: m[1], text: m[2], c: m[1] === 'Você:' ? '#ffcf4a' : col, tc: c === 1 ? '#ffe7a0' : '#dbe1ee' }; });
+    if (c === 1) msgs[1].tc = '#8fc0ff';
+    var G = function (n, l, w, g, on) { return { name: n, lvl: String(l), where: w, grad: g, dot: on ? '#6be08f' : '#56648a', op: on ? 1 : .6 }; };
+    return {
+      channels: CH.map(function (x, i) { return { label: x[0], color: i === c ? '#fff' : x[1], cls: i === c ? 'ch on' : 'ch', pick: function () { self.setState({ ch: i }); } }; }),
+      msgs: msgs, chName: CH[c][0], chColor: col,
+      tabs: ['Amigos', 'Grupo', 'Guilda'].map(function (l, i) { return { label: l, cls: i === self.state.tab ? 'tab on' : 'tab', pick: function () { self.setState({ tab: i }); } }; }),
+      isFriends: this.state.tab === 0, isGroup: this.state.tab === 1, isGuild: this.state.tab === 2,
+      groups: [
+        { title: 'Online · 2', list: [G('Ana', 18, 'Mundo Brasil · Cidade Inicial', 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', true), G('Leo', 15, 'Mundo Brasil · Caverna de Cristal', 'linear-gradient(160deg,#8fe08a,#2f9a47)', true)] },
+        { title: 'Offline · 3', list: [G('Bia', 17, 'visto há 2 horas', 'linear-gradient(160deg,#ffb0d0,#e04c8c)', false), G('Duda', 17, 'visto ontem', 'linear-gradient(160deg,#ffe78a,#e0a800)', false), G('Rafa', 22, 'visto há 5 dias', 'linear-gradient(160deg,#ffb36b,#e9531a)', false)] }
+      ],
+      party: [['Você', 'linear-gradient(160deg,#5a6890,#232c48)', '80%', 'aqui'], ['Ana', 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', '100%', 'perto'], ['Leo', 'linear-gradient(160deg,#8fe08a,#2f9a47)', '64%', 'perto'], ['Bia', 'linear-gradient(160deg,#ffb0d0,#e04c8c)', '92%', 'longe']].map(function (p) { return { name: p[0], grad: p[1], hp: p[2], where: p[3] }; }),
+      lootModes: ['Compartilhado', 'Cada um o seu'].map(function (l, i) { return { label: l, cls: i === self.state.loot ? 'seg on' : 'seg', pick: function () { self.setState({ loot: i }); } }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

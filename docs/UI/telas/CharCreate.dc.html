@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Servidor e criação de personagem</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.step{display:flex;align-items:center;gap:10px;font:600 16px Barlow,sans-serif;color:#6f7ea6}
+.step b{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 16px Teko,sans-serif;border:2px solid #2a3557}
+.step.on{color:#fff}.step.on b{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500}
+.step.done{color:#c7d2ec}.step.done b{background:#6be08f;border-color:#6be08f;color:#08301a}
+.srv{display:grid;grid-template-columns:40px minmax(0,1fr) 150px 90px 110px;gap:14px;align-items:center;width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#f1f3f8;font:600 15px Barlow,sans-serif;cursor:pointer;text-align:left;box-sizing:border-box}
+.srv.on{border-color:#ffcf4a;background:rgba(255,207,74,.09)}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar b{display:block;height:100%}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:420px;padding:16px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#141d38,#0c1328);color:#f1f3f8;cursor:pointer;font-family:Barlow,sans-serif;box-sizing:border-box;overflow:hidden}
+.slot.on{border-color:#ffcf4a;box-shadow:0 0 0 3px rgba(255,207,74,.25)}
+.slot.empty{border-style:dashed;justify-content:center}
+.opt{display:flex;flex-direction:column;gap:8px}
+.sw{width:40px;height:40px;border-radius:12px;border:2px solid transparent;cursor:pointer;padding:0}
+.sw.on{border-color:#fff;box-shadow:0 0 0 3px #ffcf4a}
+.ch{padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#c7d2ec;font:600 14px Barlow,sans-serif;cursor:pointer}
+.ch.on{border-color:#ffcf4a;background:rgba(255,207,74,.12);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f1f3f8;font:600 16px Barlow,sans-serif;cursor:pointer}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500;font-weight:700}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 50% 20%, #1a2a4a, #0b0f1a 70%)">
+<div style="position: absolute; left: 60px; top: 34px; right: 60px; display: flex; align-items: center; gap: 30px">
+<span style="font: 700 36px Teko, sans-serif; letter-spacing: .04em; line-height: .9">TAMER <span style="color: #ffcf4a">ONLINE</span></span>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><button type="button" class="{{s.cls}}" onClick="{{s.pick}}" style="border: 0; background: transparent; cursor: pointer"><b>{{s.n}}</b>{{s.label}}</button></sc-for>
+<span class="lbl" style="margin-left: auto">conta: evando@… · sair</span>
+</div>
+
+<sc-if value="{{isSrv}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 60px; top: 120px; width: 980px; display: flex; flex-direction: column; gap: 10px">
+<span style="font: 700 52px Teko, sans-serif; text-transform: uppercase; line-height: .85">Escolha o servidor</span>
+<span style="font-size: 15px; color: #c7d2ec; margin-bottom: 8px">Cada servidor é um mundo separado: personagens, guildas e mercado não se misturam. A mochila da conta é a mesma em todos.</span>
+<div class="srv" style="cursor: default; background: transparent; border-color: transparent; padding-top: 0; padding-bottom: 0"><span></span><span class="lbl">Mundo</span><span class="lbl">Lotação</span><span class="lbl">Ping</span><span class="lbl">Seus personagens</span></div>
+<sc-for list="{{servers}}" as="v" hint-placeholder-count="5"><button type="button" class="{{v.cls}}" onClick="{{v.pick}}"><span style="width: 36px; height: 36px; border-radius: 10px; background: {{v.c}}; display: flex; align-items: center; justify-content: center; font: 700 18px Teko, sans-serif; color: #08101f">{{v.ab}}</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font: 700 17px Barlow, sans-serif">{{v.name}}</span><span style="font-size: 12px; color: #93a3c7">{{v.tag}}</span></span><span style="display: flex; flex-direction: column; gap: 4px"><span class="bar"><b style="width: {{v.pop}}; background: {{v.pc}}"></b></span><span style="font: 700 11px 'JetBrains Mono', monospace; color: {{v.pc}}">{{v.popL}}</span></span><span style="font: 700 13px 'JetBrains Mono', monospace; color: {{v.pingC}}">{{v.ping}}</span><span style="font: 700 13px 'JetBrains Mono', monospace">{{v.chars}}</span></button></sc-for>
+</div>
+<div style="position: absolute; right: 60px; top: 190px; width: 440px; padding: 22px; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 10px">
+<span class="lbl" style="color: #ffcf4a">{{srvSel.name}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #dbe1ee">{{srvSel.desc}}</span>
+<button type="button" class="btn main" onClick="{{toChars}}" style="align-self: flex-start; margin-top: 8px"><span class="key" style="background: #1d1500; color: #ffcf4a; border-radius: 50%">A</span>Entrar neste mundo</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isChars}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 60px; top: 120px; display: flex; align-items: baseline; gap: 16px"><span style="font: 700 52px Teko, sans-serif; text-transform: uppercase; line-height: .85">Personagens</span><span class="lbl">{{srvSel.name}} · {{used}} de 5</span></div>
+<div style="position: absolute; left: 60px; right: 60px; top: 200px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{chars}}" as="c" hint-placeholder-count="5">
+<button type="button" class="{{c.cls}}" onClick="{{c.pick}}">
+<sc-if value="{{c.has}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 50%; top: 20px; transform: translateX(-50%)"><svg width="200" height="280" viewBox="0 0 300 420" style="" aria-hidden="true">
+<ellipse cx="150" cy="404" rx="86" ry="12" fill="rgba(0,0,0,.28)"></ellipse>
+<g display="{{c.tr.d.bag}}"><rect x="186" y="150" width="56" height="88" rx="16" fill="{{c.tr.acc}}"></rect><rect x="194" y="166" width="40" height="22" rx="7" fill="rgba(0,0,0,.18)"></rect></g>
+<path d="M112 270 L104 380 L140 380 L148 290 Z" fill="{{c.tr.bottom}}"></path><path d="M188 270 L196 380 L160 380 L152 290 Z" fill="{{c.tr.bottom}}"></path>
+<path d="M96 372 h48 a6 6 0 0 1 6 6 v10 h-60 v-8 a8 8 0 0 1 6 -8z" fill="{{c.tr.shoes}}"></path><path d="M204 372 h-48 a6 6 0 0 0 -6 6 v10 h60 v-8 a8 8 0 0 0 -6 -8z" fill="{{c.tr.shoes}}"></path>
+<path d="M98 150 C98 132 116 124 150 124 C184 124 202 132 202 150 L208 280 L92 280 Z" fill="{{c.tr.top}}"></path>
+<path d="M136 124 L150 170 L164 124 Z" fill="{{c.tr.top2}}"></path>
+<rect x="92" y="262" width="116" height="16" rx="6" fill="{{c.tr.top2}}"></rect>
+<path d="M98 150 C80 160 70 200 72 248" fill="none" stroke="{{c.tr.top}}" stroke-width="26" stroke-linecap="round"></path><path d="M202 150 C220 160 230 200 228 248" fill="none" stroke="{{c.tr.top}}" stroke-width="26" stroke-linecap="round"></path>
+<circle cx="72" cy="256" r="13" fill="{{c.tr.skin}}"></circle><circle cx="228" cy="256" r="13" fill="{{c.tr.skin}}"></circle>
+<rect x="138" y="104" width="24" height="24" rx="8" fill="{{c.tr.skin}}"></rect>
+<circle cx="150" cy="74" r="46" fill="{{c.tr.skin}}"></circle>
+<path d="M104 74 C102 40 124 22 150 22 C178 22 198 40 196 72 C186 56 170 50 150 52 C130 52 112 60 104 74Z" fill="{{c.tr.hair}}"></path>
+<path d="M104 70 C100 88 102 104 110 116 L114 84Z M196 70 C200 88 198 104 190 116 L186 84Z" fill="{{c.tr.hair}}"></path>
+<g display="{{c.tr.d.cap}}"><path d="M102 60 C102 30 124 16 150 16 C176 16 198 30 198 60 Z" fill="{{c.tr.hat}}"></path><path d="M150 54 C178 52 214 56 222 66 C206 70 176 66 150 64Z" fill="{{c.tr.hat}}"></path><circle cx="150" cy="38" r="9" fill="#fff" opacity=".9"></circle></g>
+<g display="{{c.tr.d.hat}}"><ellipse cx="150" cy="44" rx="74" ry="14" fill="{{c.tr.hat}}"></ellipse><path d="M114 44 C114 12 186 12 186 44Z" fill="{{c.tr.hat}}"></path><rect x="114" y="34" width="72" height="8" fill="rgba(0,0,0,.2)"></rect></g>
+<ellipse cx="134" cy="80" rx="6" ry="8" fill="#10131c"></ellipse><ellipse cx="166" cy="80" rx="6" ry="8" fill="#10131c"></ellipse><circle cx="136" cy="77" r="2" fill="#fff"></circle><circle cx="168" cy="77" r="2" fill="#fff"></circle>
+<path d="M140 100 Q150 107 160 100" fill="none" stroke="#10131c" stroke-width="3" stroke-linecap="round"></path>
+</svg></div>
+<span style="position: relative; font: 700 30px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{c.name}}</span>
+<span class="lbl" style="position: relative; color: #ffcf4a">Nível {{c.lvl}} · {{c.where}}</span>
+<span style="position: relative; font-size: 12px; color: #93a3c7">jogou {{c.last}}</span>
+</sc-if>
+<sc-if value="{{c.empty}}" hint-placeholder-val="{{ false }}">
+<span style="width: 70px; height: 70px; border-radius: 50%; border: 2px dashed rgba(255,207,74,.5); display: flex; align-items: center; justify-content: center; font: 600 44px Teko, sans-serif; color: #ffcf4a">+</span>
+<span style="font: 700 22px Teko, sans-serif; text-transform: uppercase">Criar personagem</span>
+<span style="font-size: 12px; color: #93a3c7">espaço livre</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; left: 60px; right: 60px; bottom: 50px; display: flex; gap: 12px; align-items: center">
+<button type="button" class="btn main" onClick="{{play}}"><span class="key" style="background: #1d1500; color: #ffcf4a; border-radius: 50%">A</span>{{playLabel}}</button>
+<button type="button" class="btn" onClick="{{toSrv}}"><span class="key" style="background: #ff6b6b; border-radius: 50%">B</span>Trocar de mundo</button>
+<span style="margin-left: auto; font-size: 13px; color: #93a3c7">Apagar personagem: segure Y por 3 s e digite o nome (fica 7 dias na lixeira).</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isNew}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 520px; top: 640px; width: 420px; height: 70px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,255,255,.14), transparent 70%); box-shadow: 0 0 0 2px rgba(255,207,74,.35)"></div>
+<div style="position: absolute; left: 540px; top: 150px"><svg width="380" height="532" viewBox="0 0 300 420" style="" aria-hidden="true">
+<ellipse cx="150" cy="404" rx="86" ry="12" fill="rgba(0,0,0,.28)"></ellipse>
+<g display="{{tr.d.bag}}"><rect x="186" y="150" width="56" height="88" rx="16" fill="{{tr.acc}}"></rect><rect x="194" y="166" width="40" height="22" rx="7" fill="rgba(0,0,0,.18)"></rect></g>
+<path d="M112 270 L104 380 L140 380 L148 290 Z" fill="{{tr.bottom}}"></path><path d="M188 270 L196 380 L160 380 L152 290 Z" fill="{{tr.bottom}}"></path>
+<path d="M96 372 h48 a6 6 0 0 1 6 6 v10 h-60 v-8 a8 8 0 0 1 6 -8z" fill="{{tr.shoes}}"></path><path d="M204 372 h-48 a6 6 0 0 0 -6 6 v10 h60 v-8 a8 8 0 0 0 -6 -8z" fill="{{tr.shoes}}"></path>
+<path d="M98 150 C98 132 116 124 150 124 C184 124 202 132 202 150 L208 280 L92 280 Z" fill="{{tr.top}}"></path>
+<path d="M136 124 L150 170 L164 124 Z" fill="{{tr.top2}}"></path>
+<rect x="92" y="262" width="116" height="16" rx="6" fill="{{tr.top2}}"></rect>
+<path d="M98 150 C80 160 70 200 72 248" fill="none" stroke="{{tr.top}}" stroke-width="26" stroke-linecap="round"></path><path d="M202 150 C220 160 230 200 228 248" fill="none" stroke="{{tr.top}}" stroke-width="26" stroke-linecap="round"></path>
+<circle cx="72" cy="256" r="13" fill="{{tr.skin}}"></circle><circle cx="228" cy="256" r="13" fill="{{tr.skin}}"></circle>
+<rect x="138" y="104" width="24" height="24" rx="8" fill="{{tr.skin}}"></rect>
+<circle cx="150" cy="74" r="46" fill="{{tr.skin}}"></circle>
+<path d="M104 74 C102 40 124 22 150 22 C178 22 198 40 196 72 C186 56 170 50 150 52 C130 52 112 60 104 74Z" fill="{{tr.hair}}"></path>
+<path d="M104 70 C100 88 102 104 110 116 L114 84Z M196 70 C200 88 198 104 190 116 L186 84Z" fill="{{tr.hair}}"></path>
+<g display="{{tr.d.cap}}"><path d="M102 60 C102 30 124 16 150 16 C176 16 198 30 198 60 Z" fill="{{tr.hat}}"></path><path d="M150 54 C178 52 214 56 222 66 C206 70 176 66 150 64Z" fill="{{tr.hat}}"></path><circle cx="150" cy="38" r="9" fill="#fff" opacity=".9"></circle></g>
+<g display="{{tr.d.hat}}"><ellipse cx="150" cy="44" rx="74" ry="14" fill="{{tr.hat}}"></ellipse><path d="M114 44 C114 12 186 12 186 44Z" fill="{{tr.hat}}"></path><rect x="114" y="34" width="72" height="8" fill="rgba(0,0,0,.2)"></rect></g>
+<ellipse cx="134" cy="80" rx="6" ry="8" fill="#10131c"></ellipse><ellipse cx="166" cy="80" rx="6" ry="8" fill="#10131c"></ellipse><circle cx="136" cy="77" r="2" fill="#fff"></circle><circle cx="168" cy="77" r="2" fill="#fff"></circle>
+<path d="M140 100 Q150 107 160 100" fill="none" stroke="#10131c" stroke-width="3" stroke-linecap="round"></path>
+</svg></div>
+<div style="position: absolute; left: 60px; top: 130px; width: 420px; display: flex; flex-direction: column; gap: 18px">
+<span style="font: 700 52px Teko, sans-serif; text-transform: uppercase; line-height: .85">Novo treinador</span>
+<div class="opt"><span class="lbl">Nome</span>
+<div style="display: flex; gap: 8px"><div style="flex: 1; height: 50px; border-radius: 12px; background: rgba(0,0,0,.35); border: 2px solid {{name.bc}}; display: flex; align-items: center; padding: 0 14px; font: 600 20px Barlow, sans-serif">{{name.v}}<span style="width: 2px; height: 22px; background: #ffcf4a; margin-left: 2px"></span></div><button type="button" class="ch" onClick="{{rollName}}">Sortear</button></div>
+<span style="font: 600 13px Barlow, sans-serif; color: {{name.bc}}">{{name.msg}}</span>
+<span style="font-size: 12px; color: #93a3c7">3 a 14 letras, sem números no começo e sem nomes ofensivos. O nome é único no mundo.</span>
+</div>
+<div class="opt"><span class="lbl">Corpo</span><div style="display: flex; gap: 8px"><sc-for list="{{bodies}}" as="b" hint-placeholder-count="2"><button type="button" class="{{b.cls}}" onClick="{{b.pick}}">{{b.label}}</button></sc-for></div></div>
+<div class="opt"><span class="lbl">Tom de pele</span><div style="display: flex; gap: 8px"><sc-for list="{{skins}}" as="s" hint-placeholder-count="6"><button type="button" class="{{s.cls}}" onClick="{{s.pick}}" style="background: {{s.c}}" aria-label="Tom de pele"></button></sc-for></div></div>
+<div class="opt"><span class="lbl">Cabelo</span><div style="display: flex; gap: 8px"><sc-for list="{{hairs}}" as="s" hint-placeholder-count="6"><button type="button" class="{{s.cls}}" onClick="{{s.pick}}" style="background: {{s.c}}" aria-label="Cor do cabelo"></button></sc-for></div></div>
+</div>
+<div style="position: absolute; right: 60px; top: 150px; width: 380px; display: flex; flex-direction: column; gap: 18px">
+<div class="opt"><span class="lbl">Roupa inicial</span><sc-for list="{{outfits}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 12px; text-align: left"><span style="width: 30px; height: 30px; border-radius: 8px; background: {{o.c}}"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 700; color: #f1f3f8">{{o.label}}</span><span style="font-size: 12px; color: #93a3c7">{{o.sub}}</span></span></button></sc-for></div>
+<div class="opt"><span class="lbl">Na cabeça</span><div style="display: flex; gap: 8px"><sc-for list="{{heads}}" as="h" hint-placeholder-count="3"><button type="button" class="{{h.cls}}" onClick="{{h.pick}}">{{h.label}}</button></sc-for></div></div>
+<div style="padding: 14px; border-radius: 14px; background: rgba(255,255,255,.04); font-size: 13px; line-height: 1.5; color: #c7d2ec">Tudo isso muda depois no espelho da cidade. A primeira criatura você escolhe no laboratório, já dentro do jogo.</div>
+</div>
+<div style="position: absolute; left: 60px; right: 60px; bottom: 44px; display: flex; gap: 12px; align-items: center; justify-content: flex-end">
+<button type="button" class="btn" onClick="{{toChars}}"><span class="key" style="background: #ff6b6b; border-radius: 50%">B</span>Voltar</button>
+<button type="button" class="btn main" onClick="{{create}}" style="opacity: {{createOp}}"><span class="key" style="background: #1d1500; color: #ffcf4a; border-radius: 50%">A</span>Criar e entrar</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 2, srv: 0, slot: 2, body: 0, skin: 1, hair: 0, outfit: 0, head: 0, nm: 0 }; }
+  renderVals() {
+    var self = this, st = this.state;
+
+    function tr(p, head) { var d = { cap: head === 'cap' ? 'inline' : 'none', hat: head === 'hat' ? 'inline' : 'none', bag: p.bag ? 'inline' : 'none' };
+      return { d: d, skin: p.skin, hair: p.hair, hat: p.hat || '#ff4d6d', top: p.top, top2: p.top2, bottom: p.bottom, shoes: p.shoes, acc: p.acc || '#c98a3a' }; }
+
+    var SV = [['Brasil 1', 'BR', '#6be08f', 'Recomendado para você · português', 78, 24, 2], ['Brasil 2', 'B2', '#4ee3ff', 'Novo · bônus de XP na primeira semana', 34, 26, 0], ['Américas', 'AM', '#ffcf4a', 'Inglês e espanhol', 61, 118, 0], ['Europa', 'EU', '#c8a8ff', 'Inglês', 92, 210, 0], ['Teste (PTR)', 'T', '#ff9a4d', 'Novidades antes de todo mundo · progresso não vale', 12, 26, 1]];
+    var SD = ['O mundo principal do Brasil. Mais gente, mais grupos e o mercado mais cheio.', 'Mundo novo: todos começam juntos, com XP extra nos primeiros 7 dias.', 'Bom ping para quem joga do Brasil, com gente de outros países.', 'Ping alto daqui. Bom para jogar com amigos de lá.', 'Servidor de testes: o que você faz aqui some a cada atualização.'];
+    var SK = ['#ffe3cf', '#ffd9c2', '#e0aa82', '#c68a5e', '#8d5a3a', '#5a3a26'], HR = ['#3a2418', '#111317', '#d9a441', '#c4462e', '#e8e2d6', '#4e7fd1'];
+    var OF = [['Explorador', 'jaqueta azul e calça escura', '#2f7fd6', '#fff', '#2a3557', '#ff4d6d'], ['Mateiro', 'camisa verde e calça marrom', '#6be08f', '#2f6a3a', '#6b4a2a', '#3a2418'], ['Urbano', 'moletom roxo e tênis branco', '#8a5ad6', '#ffcf4a', '#22283a', '#f1f3f8']];
+    var NM = [['Evando', true], ['Ana', false], ['Brasa_Rubra', true], ['1Leo', false]];
+    var o = OF[st.outfit], head = ['cap', 'hat', 'none'][st.head], n = NM[st.nm % NM.length];
+    var chars = [{ name: 'Evando', lvl: 14, where: 'Rota 1', last: 'hoje', p: { skin: '#ffd9c2', hair: '#3a2418', top: '#2f7fd6', top2: '#fff', bottom: '#2a3557', shoes: '#ff4d6d', bag: 1 }, head: 'cap' }, { name: 'Brasinha', lvl: 6, where: 'Vila Musgo', last: 'há 3 dias', p: { skin: '#c68a5e', hair: '#c4462e', top: '#ff8a3d', top2: '#2a1a10', bottom: '#2a3557', shoes: '#3a2418', bag: 0 }, head: 'none' }];
+    return {
+      steps: ['Servidor', 'Personagem', 'Criar'].map(function (l, i) { return { n: String(i + 1), label: l, cls: i === st.step ? 'step on' : i < st.step ? 'step done' : 'step', pick: function () { self.setState({ step: i }); } }; }),
+      isSrv: st.step === 0, isChars: st.step === 1, isNew: st.step === 2,
+      servers: SV.map(function (s, i) { return { name: s[0], ab: s[1], c: s[2], tag: s[3], pop: s[4] + '%', popL: s[4] > 85 ? 'cheio' : s[4] > 55 ? 'movimentado' : 'tranquilo', pc: s[4] > 85 ? '#ff8f8f' : s[4] > 55 ? '#ffcf4a' : '#6be08f', ping: s[5] + ' ms', pingC: s[5] > 150 ? '#ff8f8f' : s[5] > 80 ? '#ffcf4a' : '#6be08f', chars: s[6] ? s[6] + ' de 5' : '—', cls: i === st.srv ? 'srv on' : 'srv', pick: function () { self.setState({ srv: i }); } }; }),
+      srvSel: { name: SV[st.srv][0], desc: SD[st.srv] },
+      toChars: function () { self.setState({ step: 1 }); }, toSrv: function () { self.setState({ step: 0 }); },
+      used: '2',
+      chars: [0, 1, 2, 3, 4].map(function (i) { var c = chars[i]; return { has: !!c, empty: !c, name: c ? c.name : '', lvl: c ? String(c.lvl) : '', where: c ? c.where : '', last: c ? c.last : '', cls: 'slot' + (c ? '' : ' empty') + (i === st.slot ? ' on' : ''), tr: c ? tr(c.p, c.head) : tr({ skin: '#000', hair: '#000', top: '#000', top2: '#000', bottom: '#000', shoes: '#000' }, 'none'), pick: function () { self.setState({ slot: i }); } }; }),
+      play: function () { if (st.slot >= 2) self.setState({ step: 2 }); }, playLabel: st.slot >= 2 ? 'Criar neste espaço' : 'Jogar com ' + chars[st.slot].name,
+      tr: tr({ skin: SK[st.skin], hair: HR[st.hair], top: o[2], top2: o[3], bottom: o[4], shoes: o[5], bag: 1, hat: st.head === 1 ? '#d9b07a' : '#ff4d6d' }, head),
+      name: { v: n[0], bc: n[1] ? '#6be08f' : '#ff8f8f', msg: n[1] ? 'Disponível neste mundo' : n[0] === 'Ana' ? 'Já existe neste mundo' : 'Não pode começar com número' },
+      rollName: function () { self.setState({ nm: st.nm + 1 }); },
+      bodies: ['Corpo A', 'Corpo B'].map(function (l, i) { return { label: l, cls: i === st.body ? 'ch on' : 'ch', pick: function () { self.setState({ body: i }); } }; }),
+      skins: SK.map(function (c, i) { return { c: c, cls: i === st.skin ? 'sw on' : 'sw', pick: function () { self.setState({ skin: i }); } }; }),
+      hairs: HR.map(function (c, i) { return { c: c, cls: i === st.hair ? 'sw on' : 'sw', pick: function () { self.setState({ hair: i }); } }; }),
+      outfits: OF.map(function (x, i) { return { label: x[0], sub: x[1], c: x[2], cls: i === st.outfit ? 'ch on' : 'ch', pick: function () { self.setState({ outfit: i }); } }; }),
+      heads: ['Boné', 'Chapéu', 'Nada'].map(function (l, i) { return { label: l, cls: i === st.head ? 'ch on' : 'ch', pick: function () { self.setState({ head: i }); } }; }),
+      create: function () { if (n[1]) self.setState({ step: 1 }); }, createOp: n[1] ? 1 : .4
+    };
+  }
+}
+</script>
+</body>
+</html>

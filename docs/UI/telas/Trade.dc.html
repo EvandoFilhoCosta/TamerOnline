@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Troca entre jogadores</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.scene{position:absolute;inset:0;background:radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49);filter:blur(5px) saturate(.75);transform:scale(1.03)}
+.win{background:rgba(9,14,30,.95);border:1px solid rgba(78,227,255,.32);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.side{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:20px;background:rgba(255,255,255,.03)}
+.slot{position:relative;width:96px;height:96px;box-sizing:border-box;border-radius:18px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.q{position:absolute;right:7px;bottom:5px;font:700 12px 'JetBrains Mono',monospace;color:#fff;text-shadow:0 1px 2px #000}
+.small{position:relative;width:60px;height:60px;box-sizing:border-box;border-radius:12px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.money{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font:600 22px Teko,sans-serif}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 18px;border-radius:14px;border:0;font:700 16px Barlow,sans-serif;cursor:pointer}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.state{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #2c6a3a">
+<div class="scene"></div>
+<div style="position: absolute; inset: 0; background: rgba(6,10,22,.55)"></div>
+<div class="win" style="position: absolute; left: 50%; top: 50px; width: 1240px; transform: translateX(-50%); box-sizing: border-box; padding: 26px; border-radius: 26px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font: 700 48px Teko, sans-serif; text-transform: uppercase; line-height: .8">Troca com Leo</span><span class="lbl">vocês precisam ficar perto até o fim</span></div>
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #c7d2ec; font: 600 15px Barlow, sans-serif"><span class="pad" style="background: #ff6b6b">B</span>Cancelar a troca</a>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr); gap: 10px; align-items: stretch">
+<div class="side" style="border: 1px solid {{meBorder}}">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 600 26px Teko, sans-serif; text-transform: uppercase">Você oferece</span><span class="state" style="background: {{meStateBg}}; color: {{meStateColor}}">{{meState}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, 96px); gap: 12px">
+<sc-for list="{{mine}}" as="s" hint-placeholder-count="6"><button type="button" class="slot" onClick="{{s.pick}}" aria-label="{{s.name}}" style="border: {{s.border}}"><sc-if value="{{s.has}}" hint-placeholder-val="{{ true }}"><div style="width: 58px; height: 58px; border-radius: 15px; background: {{s.bg}}; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></div><span class="q">{{s.q}}</span></sc-if></button></sc-for>
+</div>
+<div class="money"><div style="width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffe58a, #e0a800); box-shadow: inset 0 0 0 3px #b98a00"></div>500 moedas</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ffcf4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"></path></svg></div>
+<div class="side" style="border: 1px solid {{himBorder}}">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 600 26px Teko, sans-serif; text-transform: uppercase">Leo oferece</span><span class="state" style="background: {{himStateBg}}; color: {{himStateColor}}">{{himState}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, 96px); gap: 12px">
+<sc-for list="{{his}}" as="s" hint-placeholder-count="6"><div class="slot" style="border: {{s.border}}; cursor: default"><sc-if value="{{s.has}}" hint-placeholder-val="{{ true }}"><div style="width: 58px; height: 58px; border-radius: 15px; background: {{s.bg}}; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></div><span class="q">{{s.q}}</span></sc-if></div></sc-for>
+</div>
+<div class="money" style="color: #93a3c7">0 moedas</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 24px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">Sua bolsa · clique para pôr ou tirar da troca</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{bag}}" as="b" hint-placeholder-count="8"><button type="button" class="small" onClick="{{b.pick}}" aria-label="{{b.name}}" style="border: {{b.border}}; opacity: {{b.op}}"><div style="width: 38px; height: 38px; border-radius: 10px; background: {{b.bg}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.icon}}"></path></svg></div><sc-if value="{{b.bound}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0b0f1a" stroke="#ffcf4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 3px; top: 3px"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if></button></sc-for>
+</div>
+<span style="font-size: 13.5px; color: #93a3c7">Itens com cadeado estão presos ao personagem ou à conta e não podem ser trocados.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; color: {{noteColor}}; line-height: 1.45">{{note}}</div>
+<button type="button" class="btn" onClick="{{act}}" style="background: {{actBg}}; color: {{actColor}}"><span class="pad" style="background: #6be08f">A</span>{{actLabel}}</button>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { offer: [0, 3], step: 0, changed: false }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var I = { stone: 'M12 3l7 6-3 11H8L5 9z', ball: 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', potion: 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', crystal: 'M12 2l5 6-5 14-5-14zM7 8h10', claw: 'M6 18 14 6M10 20l8-12M14 21l6-9', map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z' };
+    var BAG = [
+      { name: 'Pedra da Água', icon: I.stone, bg: 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', c: '#5aa9ff', q: '' },
+      { name: 'Pedra do Fogo (presa)', icon: I.stone, bg: 'linear-gradient(160deg,#ffb36b,#e9531a)', c: '#5aa9ff', q: '', bound: true },
+      { name: 'Great Orb ×4', icon: I.ball, bg: 'linear-gradient(160deg,#8fb6ff,#2f5fd6)', c: '#6be08f', q: '4' },
+      { name: 'Escama brilhante ×2', icon: I.crystal, bg: 'linear-gradient(160deg,#9fe6ff,#2f9ab8)', c: '#5aa9ff', q: '2' },
+      { name: 'Poção ×5', icon: I.potion, bg: 'linear-gradient(160deg,#c7a6ff,#7c4ce0)', c: '#c9d1e0', q: '5' },
+      { name: 'Garra da Brasa Antiga', icon: I.claw, bg: 'linear-gradient(160deg,#cdb2ff,#7442d6)', c: '#b58cff', q: '' },
+      { name: 'Mapa da Região (preso)', icon: I.map, bg: 'linear-gradient(160deg,#9fe6ff,#2f9ab8)', c: '#6be08f', q: '', bound: true },
+      { name: 'Fragmento de cristal ×9', icon: I.crystal, bg: 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', c: '#6be08f', q: '9' }
+    ];
+    var offer = st.offer, locked = st.step >= 1, done = st.step >= 3;
+    function slots(list, mine) {
+      var out = [];
+      for (var i = 0; i < 6; i++) {
+        (function (k) {
+          var it = list[k];
+          out.push({ has: !!it, name: it ? it.name : 'Espaço vazio', icon: it ? it.icon : '', bg: it ? it.bg : '', q: it ? it.q : '', border: it ? '1px solid ' + it.c : '1px dashed rgba(255,255,255,.12)',
+            pick: function () { if (mine && it && !locked) self.setState({ offer: offer.filter(function (x) { return BAG[x] !== it; }) }); } });
+        })(i);
+      }
+      return out;
+    }
+    var mineList = offer.map(function (i) { return BAG[i]; });
+    var hisList = [{ name: 'Pedra do Trovão', icon: I.stone, bg: 'linear-gradient(160deg,#ffe78a,#e0a800)', c: '#5aa9ff', q: '' }, { name: 'Ultra Orb ×2', icon: I.ball, bg: 'linear-gradient(160deg,#ffe78a,#3a3a48)', c: '#5aa9ff', q: '2' }];
+    var hisLocked = st.step >= 2;
+    var labels = ['Travar a minha oferta', 'Esperando Leo travar', 'Confirmar a troca', 'Troca feita!'];
+    var notes = ['Coloque os itens e trave. Depois de travar, nada muda sem destravar os dois lados.', 'Oferta travada. Quando Leo travar, os dois confirmam.', 'Os dois travaram. Confira tudo e confirme. A troca acontece no servidor, de uma vez só.', 'Itens trocados. Tudo foi registrado no histórico.'];
+    return {
+      mine: slots(mineList, true), his: slots(hisList, false),
+      bag: BAG.map(function (b, i) { var inOffer = offer.indexOf(i) >= 0; return { name: b.name, icon: b.icon, bg: b.bg, bound: !!b.bound, op: b.bound ? .45 : inOffer ? .35 : 1, border: inOffer ? '2px solid #ffcf4a' : '1px solid rgba(255,255,255,.12)',
+        pick: function () { if (b.bound || locked) return; if (inOffer) self.setState({ offer: offer.filter(function (x) { return x !== i; }) }); else if (offer.length < 6) self.setState({ offer: offer.concat([i]) }); } }; }),
+      meState: done ? 'Feito' : locked ? 'Travado' : 'Montando', meStateBg: locked ? 'rgba(107,224,143,.18)' : 'rgba(255,255,255,.08)', meStateColor: locked ? '#b8f5c9' : '#c7d2ec', meBorder: locked ? 'rgba(107,224,143,.5)' : 'rgba(255,255,255,.1)',
+      himState: done ? 'Feito' : hisLocked ? 'Travado' : 'Montando', himStateBg: hisLocked ? 'rgba(107,224,143,.18)' : 'rgba(255,255,255,.08)', himStateColor: hisLocked ? '#b8f5c9' : '#c7d2ec', himBorder: hisLocked ? 'rgba(107,224,143,.5)' : 'rgba(255,255,255,.1)',
+      actLabel: labels[st.step], note: notes[st.step], noteColor: st.step === 3 ? '#b8f5c9' : '#c7d2ec',
+      actBg: st.step === 1 ? 'rgba(255,207,74,.25)' : st.step === 3 ? 'rgba(107,224,143,.25)' : '#ffcf4a', actColor: st.step === 1 || st.step === 3 ? '#ffe7a0' : '#1d1500',
+      act: function () { self.setState({ step: (st.step + 1) % 4, offer: st.step === 3 ? [0, 3] : offer }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

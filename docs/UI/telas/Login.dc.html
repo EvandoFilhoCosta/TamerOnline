@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Entrada: login, mundo e personagem</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.seg{border:0;background:transparent;color:#c7d2ec;font:600 13px Barlow,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg.on{background:#ffcf4a;color:#1d1500}
+.card{background:rgba(9,14,30,.86);border:1px solid rgba(78,227,255,.3);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld input{box-sizing:border-box;width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#f1f3f8;font:500 16px Barlow,sans-serif}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#f1f3f8;font:700 16px Barlow,sans-serif;cursor:pointer}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500}
+.wd{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:330px;box-sizing:border-box;border-radius:20px;background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;font-family:Barlow,sans-serif;padding:16px}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.stars{position:absolute;inset:0;background:radial-gradient(circle,rgba(220,235,255,.6) 0 1px,transparent 1.5px) 0 0/90px 90px,radial-gradient(circle,rgba(220,235,255,.35) 0 1px,transparent 1.5px) 45px 30px/130px 130px}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse 60% 55% at 28% 40%, rgba(78,227,255,.18), transparent 70%), radial-gradient(ellipse 50% 40% at 80% 100%, rgba(255,111,166,.12), transparent 70%), linear-gradient(180deg, #0d1430, #0b0f1a)">
+<div class="stars"></div>
+<div style="position: absolute; left: 50%; top: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(9,14,30,.78); border: 1px solid rgba(255,255,255,.12)">
+<span class="lbl" style="padding: 0 6px 0 10px">Passo</span>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><button type="button" class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for>
+</div>
+<div style="position: absolute; left: 90px; top: 150px; width: 560px; display: flex; flex-direction: column; gap: 26px">
+<svg viewBox="0 0 520 197" width="520" height="197" role="img" aria-label="Tamer Online"><defs><linearGradient id="tm-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs><text x="0" y="118" font-family="Teko, sans-serif" font-weight="700" font-size="138" letter-spacing="4" fill="url(#tm-g)" stroke="#1d1500" stroke-width="3" paint-order="stroke">TAMER</text><text x="6" y="176" font-family="Barlow, sans-serif" font-weight="700" font-size="40" letter-spacing="22" fill="#4ee3ff">ONLINE</text></svg>
+<div style="font-size: 19px; line-height: 1.5; color: #dbe1ee">Capture criaturas, monte a sua equipe e explore um mundo online com milhares de treinadores.</div>
+<div class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; border-radius: 20px">
+<span class="lbl" style="color: #ffcf4a">Novidades</span>
+<div style="font: 600 15px Barlow, sans-serif">Inventário com mochilas e carteira</div>
+<div style="font: 600 15px Barlow, sans-serif; color: #c7d2ec">Criaturas selvagens que vagam e defendem o território</div>
+</div>
+</div>
+
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="position: absolute; left: 860px; top: 150px; width: 560px; box-sizing: border-box; padding: 34px; display: flex; flex-direction: column; gap: 18px">
+<span style="font: 700 48px Teko, sans-serif; text-transform: uppercase; line-height: .8">Entrar</span>
+<label class="fld"><span class="lbl">E-mail ou usuário</span><input type="text" placeholder="voce@exemplo.com"></label>
+<label class="fld"><span class="lbl">Senha</span><input type="password" placeholder="Sua senha"></label>
+<label style="display: flex; gap: 10px; align-items: center; font: 600 15px Barlow, sans-serif; color: #c7d2ec"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #ffcf4a">Entrar automático neste computador</label>
+<button type="button" class="btn main" onClick="{{toWorld}}"><span class="pad" style="background: #1d1500; color: #ffcf4a">A</span>Entrar</button>
+<div style="display: flex; gap: 12px"><button type="button" class="btn" style="flex: 1">Criar conta</button><button type="button" class="btn" style="flex: 1">Esqueci a senha</button></div>
+<span style="font-size: 13px; color: #93a3c7">A equipe do jogo nunca pede a sua senha.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isWorld}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="position: absolute; left: 860px; top: 150px; width: 600px; box-sizing: border-box; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 700 48px Teko, sans-serif; text-transform: uppercase; line-height: .8">Escolha o mundo</span>
+<sc-for list="{{worlds}}" as="w" hint-placeholder-count="4">
+<button type="button" class="wd" onClick="{{w.pick}}" style="border: {{w.border}}; opacity: {{w.op}}">
+<span class="dot" style="background: {{w.dot}}"></span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font: 700 17px Barlow, sans-serif">{{w.name}}</span><span style="font-size: 13.5px; color: #93a3c7">{{w.sub}}</span></div>
+<span class="lbl" style="letter-spacing: .06em">{{w.chars}}</span>
+</button>
+</sc-for>
+<span style="font-size: 13px; color: #93a3c7">Até 5 personagens por mundo. Quando um mundo lota, abrem canais extras.</span>
+<button type="button" class="btn main" onClick="{{toChar}}" style="margin-top: 6px"><span class="pad" style="background: #1d1500; color: #ffcf4a">A</span>Entrar em {{worldName}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isChar}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="position: absolute; left: 700px; top: 120px; width: 840px; box-sizing: border-box; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font: 700 48px Teko, sans-serif; text-transform: uppercase; line-height: .8">Personagens</span><span class="lbl">{{worldName}} · 2 de 5</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{chars}}" as="c" hint-placeholder-count="5">
+<button type="button" class="ch" onClick="{{c.pick}}" style="border: {{c.border}}">
+<sc-if value="{{c.has}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; width: 80px; height: 160px">
+<div style="position: absolute; left: 22px; top: 0; width: 36px; height: 36px; border-radius: 50%; background: {{c.skin}}"></div>
+<div style="position: absolute; left: 18px; top: -4px; width: 44px; height: 18px; border-radius: 20px 20px 6px 6px; background: {{c.hat}}"></div>
+<div style="position: absolute; left: 12px; top: 40px; width: 56px; height: 64px; border-radius: 16px 16px 8px 8px; background: {{c.top}}"></div>
+<div style="position: absolute; left: 18px; top: 104px; width: 20px; height: 46px; border-radius: 6px; background: {{c.legs}}"></div>
+<div style="position: absolute; left: 42px; top: 104px; width: 20px; height: 46px; border-radius: 6px; background: {{c.legs}}"></div>
+</div>
+<span style="font: 700 18px Barlow, sans-serif">{{c.name}}</span>
+<span style="font-size: 13px; color: #93a3c7; text-align: center">{{c.sub}}</span>
+</sc-if>
+<sc-if value="{{c.empty}}" hint-placeholder-val="{{ false }}">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#56648a" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+<span style="font: 600 15px Barlow, sans-serif; color: #93a3c7">Criar personagem</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 12px">
+<a href="Main.dc.html" class="btn main" style="flex: 2; text-decoration: none"><span class="pad" style="background: #1d1500; color: #ffcf4a">A</span>Jogar com {{charName}}</a>
+<button type="button" class="btn" style="flex: 1" onClick="{{toWorld}}"><span class="pad" style="background: #ff6b6b">B</span>Trocar de mundo</button>
+<button type="button" class="btn" style="flex: 1"><span class="pad" style="background: #c9d3ea; border-radius: 7px">LT</span>Excluir</button>
+</div>
+<span style="font-size: 13px; color: #93a3c7">Nomes são únicos em cada mundo. O nome de um personagem excluído fica reservado por um tempo.</span>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 0, world: 0, ch: 0 }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var W = [['Brasil', 'Online · população alta · 38 ms', '#6be08f', '2 personagens'], ['Brasil 2', 'Online · população média · 41 ms', '#6be08f', '0'], ['América do Norte', 'Online · população baixa · 120 ms', '#ffcf4a', '0'], ['Mundo de teste', 'Em manutenção até 04:00', '#ff6b6b', '0', true]];
+    var C = [
+      { name: 'Kai', sub: 'Nível 16 · Rota 1', skin: '#e0a77c', hat: '#d43c46', top: '#2f7fd6', legs: '#3a4566' },
+      { name: 'Lia', sub: 'Nível 4 · Cidade Inicial', skin: '#f5c9a3', hat: '#2f9a47', top: '#ffcf4a', legs: '#6b2a07' },
+      null, null, null
+    ];
+    return {
+      steps: ['Entrar', 'Mundo', 'Personagem'].map(function (l, i) { return { label: l, cls: i === st.step ? 'seg on' : 'seg', pick: function () { self.setState({ step: i }); } }; }),
+      isLogin: st.step === 0, isWorld: st.step === 1, isChar: st.step === 2,
+      toWorld: function () { self.setState({ step: 1 }); }, toChar: function () { self.setState({ step: 2 }); },
+      worlds: W.map(function (w, i) { return { name: w[0], sub: w[1], dot: w[2], chars: w[3], op: w[4] ? .5 : 1, border: i === st.world ? '2px solid #4ee3ff' : '1px solid rgba(255,255,255,.08)', pick: function () { if (!w[4]) self.setState({ world: i }); } }; }),
+      worldName: W[st.world][0],
+      chars: C.map(function (c, i) { var on = i === st.ch; return c ? { has: true, empty: false, name: c.name, sub: c.sub, skin: c.skin, hat: c.hat, top: c.top, legs: c.legs, border: on ? '2px solid #ffcf4a' : '1px solid rgba(255,255,255,.08)', pick: function () { self.setState({ ch: i }); } } : { has: false, empty: true, name: '', sub: '', skin: '', hat: '', top: '', legs: '', border: on ? '2px dashed #ffcf4a' : '1px dashed rgba(255,255,255,.14)', pick: function () { self.setState({ ch: i }); } }; }),
+      charName: C[st.ch] ? C[st.ch].name : 'um novo personagem'
+    };
+  }
+}
+</script>
+</body>
+</html>

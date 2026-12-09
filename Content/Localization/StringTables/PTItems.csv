@@ -1,0 +1,134 @@
+Key,SourceString
+Item.Potion,Potion
+Item.SuperPotion,Super Potion
+Item.Revive,Revive
+Item.MaxRevive,Max Revive
+Item.Megaphone,Megaphone
+Item.RegionMegaphone,Region Megaphone
+Item.GoldMegaphone,Gold Megaphone
+Item.Ether,Ether
+Item.capture-orb,CaptureOrb
+Item.GreatOrb,Great Orb
+Item.UltraOrb,Ultra Orb
+Item.FireStone,Fire Stone
+Item.SmallBackpack,Small Backpack
+Item.LargeBackpack,Large Backpack
+Item.TestRelic,Test Relic
+Item.OldRod,Old Rod
+Item.FlameScale,Flame Scale
+Item.WaterStone,Water Stone
+Item.LeafStone,Leaf Stone
+Item.LeafFiber,Leaf Fiber
+Item.AquaShell,Aqua Shell
+Item.SoftFeather,Soft Feather
+Item.StaticFur,Static Fur
+Item.OranBerry,Oran Berry
+Item.BugThread,Bug Thread
+Item.FairyDust,Fairy Dust
+Item.ToughFur,Tough Fur
+Item.PsiShard,Psi Shard
+Item.RockFragment,Rock Fragment
+Item.Ectoplasm,Ectoplasm
+Item.StonePlate,Stone Plate
+Item.ToxicResidue,Toxic Residue
+Item.HornFragment,Horn Fragment
+Item.FrostHair,Frost Hair
+Item.SoftFur,Soft Fur
+Item.DragonScale,Dragon Scale
+Item.NormalBasicCube,Basic Normal Cube
+Item.NormalMediumCube,Medium Normal Cube
+Item.NormalUltraCube,Ultra Normal Cube
+Item.NormalMegaCube,Mega Normal Cube
+Item.FireBasicCube,Basic Fire Cube
+Item.FireMediumCube,Medium Fire Cube
+Item.FireUltraCube,Ultra Fire Cube
+Item.FireMegaCube,Mega Fire Cube
+Item.WaterBasicCube,Basic Water Cube
+Item.WaterMediumCube,Medium Water Cube
+Item.WaterUltraCube,Ultra Water Cube
+Item.WaterMegaCube,Mega Water Cube
+Item.GrassBasicCube,Basic Grass Cube
+Item.GrassMediumCube,Medium Grass Cube
+Item.GrassUltraCube,Ultra Grass Cube
+Item.GrassMegaCube,Mega Grass Cube
+Item.ElectricBasicCube,Basic Electric Cube
+Item.ElectricMediumCube,Medium Electric Cube
+Item.ElectricUltraCube,Ultra Electric Cube
+Item.ElectricMegaCube,Mega Electric Cube
+Item.IceBasicCube,Basic Ice Cube
+Item.IceMediumCube,Medium Ice Cube
+Item.IceUltraCube,Ultra Ice Cube
+Item.IceMegaCube,Mega Ice Cube
+Item.FightingBasicCube,Basic Fighting Cube
+Item.FightingMediumCube,Medium Fighting Cube
+Item.FightingUltraCube,Ultra Fighting Cube
+Item.FightingMegaCube,Mega Fighting Cube
+Item.PoisonBasicCube,Basic Poison Cube
+Item.PoisonMediumCube,Medium Poison Cube
+Item.PoisonUltraCube,Ultra Poison Cube
+Item.PoisonMegaCube,Mega Poison Cube
+Item.GroundBasicCube,Basic Ground Cube
+Item.GroundMediumCube,Medium Ground Cube
+Item.GroundUltraCube,Ultra Ground Cube
+Item.GroundMegaCube,Mega Ground Cube
+Item.PsychicBasicCube,Basic Psychic Cube
+Item.PsychicMediumCube,Medium Psychic Cube
+Item.PsychicUltraCube,Ultra Psychic Cube
+Item.PsychicMegaCube,Mega Psychic Cube
+Item.BugBasicCube,Basic Bug Cube
+Item.BugMediumCube,Medium Bug Cube
+Item.BugUltraCube,Ultra Bug Cube
+Item.BugMegaCube,Mega Bug Cube
+Item.RockBasicCube,Basic Rock Cube
+Item.RockMediumCube,Medium Rock Cube
+Item.RockUltraCube,Ultra Rock Cube
+Item.RockMegaCube,Mega Rock Cube
+Item.GhostBasicCube,Basic Ghost Cube
+Item.GhostMediumCube,Medium Ghost Cube
+Item.GhostUltraCube,Ultra Ghost Cube
+Item.GhostMegaCube,Mega Ghost Cube
+Item.DragonBasicCube,Basic Dragon Cube
+Item.DragonMediumCube,Medium Dragon Cube
+Item.DragonUltraCube,Ultra Dragon Cube
+Item.DragonMegaCube,Mega Dragon Cube
+Item.FairyBasicCube,Basic Fairy Cube
+Item.FairyMediumCube,Medium Fairy Cube
+Item.FairyUltraCube,Ultra Fairy Cube
+Item.FairyMegaCube,Mega Fairy Cube
+Item.Potion.Desc,"A spray of medicine that closes small wounds. Restores some health to the active creature."
+Item.SuperPotion.Desc,"A stronger mix for harder fights. Restores a good part of the active creature's health."
+Item.Revive.Desc,"A crystal that wakes a fainted creature in its ball with half of its health."
+Item.MaxRevive.Desc,"A bright crystal that wakes a fainted creature in its ball with all of its health."
+Item.Megaphone.Desc,"Your line in everyone's chat, highlighted (60 letters). In the bag: Announce... (or /shout in the chat)."
+Item.RegionMegaphone.Desc,"A ribbon on top of the screen for everyone in this region for 8 seconds (90 letters). In the bag: Announce... (or /announce in the chat)."
+Item.GoldMegaphone.Desc,"A gold ribbon for the whole server for 12 seconds (120 letters). In the bag: Announce... (or /gold in the chat)."
+Item.Ether.Desc,"A bitter drink that clears the mind. Gives back energy for the active creature's moves."
+Item.OranBerry.Desc,"A round blue berry from the route's bushes. Sweet and a little sour; it heals a little."
+Item.capture-orb.Desc,"The ball every trainer carries. Thrown at a fainted wild creature, it may keep it."
+Item.GreatOrb.Desc,"A better ball with a blue shell. It holds on more often than the common one."
+Item.UltraOrb.Desc,"A rare ball with yellow bands. Few creatures get out of it."
+Item.FireStone.Desc,"A warm orange stone with a flame inside. Some creatures change when they touch it."
+Item.WaterStone.Desc,"A clear blue stone that always feels wet. Some creatures change when they touch it."
+Item.LeafStone.Desc,"A green stone with a leaf pattern. Some creatures change when they touch it."
+Item.SmallBackpack.Desc,"A small pack for the bag. More room for what you collect."
+Item.LargeBackpack.Desc,"A big pack with many pockets. Much more room in the bag."
+Item.TestRelic.Desc,"An old object kept for a reason. It can't be sold or thrown away."
+Item.OldRod.Desc,"Interact at a fishing spot to cast the line; press again when something bites."
+Item.FlameScale.Desc,"A scale still warm from a fire creature. Craftsmen and shops want it."
+Item.LeafFiber.Desc,"Tough green fibers from a plant creature. Good for weaving."
+Item.AquaShell.Desc,"A smooth shell that smells of the lake. Shops buy it."
+Item.SoftFeather.Desc,"A light feather that floats down slowly. Shops buy it."
+Item.StaticFur.Desc,"A tuft of fur that crackles when touched. Shops buy it."
+Item.BugThread.Desc,"A strong silk thread from a bug creature. Shops buy it."
+Item.FairyDust.Desc,"A pinch of dust that shines in the dark. Shops buy it."
+Item.ToughFur.Desc,"Thick, rough fur from a fighter. Shops buy it."
+Item.PsiShard.Desc,"A violet shard that hums faintly. Shops buy it."
+Item.RockFragment.Desc,"A heavy piece of living rock. Shops buy it."
+Item.Ectoplasm.Desc,"A cold, sticky trace left by a ghost. Shops buy it."
+Item.StonePlate.Desc,"A flat plate of stone, hard as metal. Shops buy it."
+Item.ToxicResidue.Desc,"A purple residue. Better with gloves. Shops buy it."
+Item.HornFragment.Desc,"A piece of horn, sharp at one end. Shops buy it."
+Item.FrostHair.Desc,"A white hair that never melts. Shops buy it."
+Item.SoftFur.Desc,"A soft, clean tuft of fur. Shops buy it."
+Item.DragonScale.Desc,"A hard scale with a dragon's shine. Rare and valuable."
+Item.Cube.Desc,"A growth cube: feeds the growth of a creature of its element. Higher tiers count for more."

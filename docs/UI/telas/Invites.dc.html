@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Convites, pedidos e confirmações</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.scene{position:absolute;inset:0;background:radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49);filter:blur(5px) saturate(.75)}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.card{display:flex;flex-direction:column;gap:12px;box-sizing:border-box;padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(16,24,46,.94),rgba(8,12,26,.95));border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.top{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.ring{position:relative;width:40px;height:40px;flex:none}
+.btn{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f1f3f8;font:700 14px Barlow,sans-serif;cursor:pointer}
+.btn.ok{background:#6be08f;border-color:#6be08f;color:#08301a}
+.btn.warn{background:#ff6b6b;border-color:#ff6b6b;color:#2a0606}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:50%;font:700 10px 'JetBrains Mono',monospace}
+.res{font:700 13px Barlow,sans-serif;padding:8px 12px;border-radius:10px}
+.h{font:600 30px Teko,sans-serif;text-transform:uppercase;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 1000px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #2c6a3a">
+<div class="scene"></div>
+<div style="position: absolute; inset: 0; background: rgba(6,10,22,.5)"></div>
+<div style="position: absolute; left: 50px; top: 34px; right: 50px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+<span class="h" style="grid-column: 1 / 4">Convites e pedidos <span class="lbl" style="font-size: 11px">aparecem no canto e somem sozinhos se ninguém responder</span></span>
+<sc-for list="{{invites}}" as="v" hint-placeholder-count="6">
+<div class="card" style="border-color: {{v.border}}">
+<div class="top">
+<div class="av" style="background: {{v.bg}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{v.icon}}"></path></svg></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span class="lbl" style="color: {{v.kc}}">{{v.kind}}</span><span style="font: 700 16px Barlow, sans-serif">{{v.title}}</span><span style="font-size: 13px; color: #c7d2ec">{{v.sub}}</span></div>
+<div class="ring"><svg width="40" height="40" viewBox="0 0 44 44" style="position: absolute; inset: 0"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"></circle><circle cx="22" cy="22" r="19" fill="none" stroke="{{v.kc}}" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="{{v.dash}}" transform="rotate(-90 22 22)"></circle></svg><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 12px 'JetBrains Mono', monospace">{{v.secs}}</span></div>
+</div>
+<sc-if value="{{v.open}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px"><button type="button" class="btn ok" onClick="{{v.yes}}"><span class="pad" style="background: #08301a; color: #6be08f">A</span>{{v.yesLabel}}</button><button type="button" class="btn" onClick="{{v.no}}"><span class="pad" style="background: #ff6b6b; color: #08101f">B</span>Recusar</button><sc-if value="{{v.hasBlock}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{v.no}}" style="margin-left: auto; color: #93a3c7">Ignorar pessoa</button></sc-if></div></sc-if>
+<sc-if value="{{v.done}}" hint-placeholder-val="{{ false }}"><div class="res" style="background: {{v.resBg}}; color: {{v.resC}}">{{v.result}}</div></sc-if>
+</div>
+</sc-for>
+
+<span class="h" style="grid-column: 1 / 4; margin-top: 8px">Confirmações <span class="lbl" style="font-size: 11px">para ações que não têm volta</span></span>
+<sc-for list="{{confirms}}" as="c" hint-placeholder-count="3">
+<div class="card" style="border-color: {{c.border}}">
+<div class="top"><div class="av" style="background: {{c.bg}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.icon}}"></path></svg></div><div style="display: flex; flex-direction: column; gap: 3px"><span style="font: 700 16px Barlow, sans-serif">{{c.title}}</span><span style="font-size: 13px; color: #c7d2ec; line-height: 1.4">{{c.sub}}</span></div></div>
+<sc-if value="{{c.open}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px"><button type="button" class="btn warn" onClick="{{c.yes}}"><span class="pad" style="background: #2a0606; color: #ff6b6b">X</span>{{c.yesLabel}}</button><button type="button" class="btn" onClick="{{c.no}}"><span class="pad" style="background: #ff6b6b; color: #08101f">B</span>Cancelar</button></div></sc-if>
+<sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><div class="res" style="background: rgba(255,255,255,.06); color: #c7d2ec">{{c.result}}</div></sc-if>
+</div>
+</sc-for>
+</div>
+<div class="card" style="position: absolute; left: 50%; bottom: 30px; width: 520px; transform: translateX(-50%); flex-direction: row; align-items: center; border-color: rgba(255,207,74,.5)">
+<div class="ring" style="width: 36px; height: 36px"><svg width="36" height="36" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="none" stroke="rgba(255,207,74,.2)" stroke-width="5"></circle><path d="M22 5a17 17 0 0 1 17 17" fill="none" stroke="#ffcf4a" stroke-width="5" stroke-linecap="round"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 3px"><span style="font: 700 16px Barlow, sans-serif">Conexão perdida. Reconectando…</span><span style="font-size: 13px; color: #c7d2ec">Tentativa 2 de 5. O seu personagem fica parado e protegido por alguns segundos.</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ans: {} }; }
+  renderVals() {
+    var self = this, ans = this.state.ans;
+    function set(k, v) { return function () { var a = Object.assign({}, ans); a[k] = v; self.setState({ ans: a }); }; }
+    var I = { party: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M19 8v6M16 11h6', guild: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', friend: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7', trade: 'M4 8h14l-4-4M20 16H6l4 4', duel: 'M5 19 19 5M14 5h5v5M5 5l6 6M13 13l6 6', ready: 'M5 12l5 5 9-10', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', ball: 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', door: 'M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10' };
+    var V = [
+      ['party', 'Grupo', '#6be08f', 'Ana convidou você para o grupo', 'Nível 18 · loot compartilhado · 2 de 4', I.party, '#2f9a47', 'Entrar no grupo', 'Você entrou no grupo de Ana.', 64, true],
+      ['join', 'Grupo', '#6be08f', 'Mel quer entrar no seu grupo', 'Nível 9 · da sua guilda', I.party, '#2f9a47', 'Aceitar', 'Mel entrou no grupo.', 80, false],
+      ['guild', 'Guilda', '#b58cff', 'Chamas do Norte convidou você', 'Guilda nível 7 · 18 de 30 membros · convite de Rafa', I.guild, '#c2302a', 'Entrar na guilda', 'Bem-vindo à Chamas do Norte! Você entrou como Recruta.', 40, true],
+      ['friend', 'Amizade', '#4ee3ff', 'Duda quer ser sua amiga', 'Nível 17 · Mundo Brasil', I.friend, '#1594c9', 'Aceitar amizade', 'Duda agora está na sua lista de amigos.', 90, true],
+      ['trade', 'Troca', '#ffcf4a', 'Leo quer trocar com você', 'Vocês precisam estar perto até o fim', I.trade, '#d7a21a', 'Abrir a troca', 'Abrindo a janela de troca…', 50, true],
+      ['ready', 'Masmorra', '#ff9a5a', 'O grupo vai entrar na Caverna de Cristal', 'Difícil · todos precisam confirmar', I.ready, '#e9531a', 'Estou pronto', 'Pronto! Esperando os outros 2.', 30, false]
+    ];
+    var C = [
+      ['leave', 'Sair da guilda?', 'Você perde o cargo e os pontos de guilda não usados. Só pode entrar em outra guilda depois de 24 h.', I.door, '#c2302a', 'Sair', 'Você saiu da guilda.'],
+      ['release', 'Soltar o Criatura 019?', 'Ele volta para a natureza e não pode ser recuperado. Os módulos dele voltam para a sua bolsa.', I.ball, '#c2302a', 'Soltar', 'Criatura 019 foi solto.'],
+      ['discard', 'Descartar Garra da Brasa Antiga?', 'Item épico. Ele some para sempre. Digite DESCARTAR no PC; no controle, segure X.', I.trash, '#c2302a', 'Descartar', 'Item descartado.']
+    ];
+    return {
+      invites: V.map(function (v) { var a = ans[v[0]]; return { kind: v[1], kc: v[2], title: v[3], sub: v[4], icon: v[5], bg: v[6], yesLabel: v[7], secs: String(Math.round(v[9] * .3)), dash: v[9] + ' 100', hasBlock: v[10], border: a === 'yes' ? 'rgba(107,224,143,.6)' : a === 'no' ? 'rgba(255,255,255,.08)' : v[2] + '88',
+        open: !a, done: !!a, result: a === 'yes' ? v[8] : 'Recusado.', resBg: a === 'yes' ? 'rgba(107,224,143,.15)' : 'rgba(255,255,255,.06)', resC: a === 'yes' ? '#b8f5c9' : '#93a3c7', yes: set(v[0], 'yes'), no: set(v[0], 'no') }; }),
+      confirms: C.map(function (c) { var a = ans[c[0]]; return { title: c[1], sub: c[2], icon: c[3], bg: c[4], yesLabel: c[5], border: 'rgba(255,107,107,.45)', open: !a, done: !!a, result: a === 'yes' ? c[6] : 'Cancelado. Nada mudou.', yes: set(c[0], 'yes'), no: set(c[0], 'no') }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

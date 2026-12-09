@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Entrada da masmorra</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.info{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(9,14,30,.7);border:1px solid rgba(255,255,255,.12);font:600 14px Barlow,sans-serif}
+.diff{flex:1;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f1f3f8;text-align:left;cursor:pointer;font-family:Barlow,sans-serif}
+.diff.on{border-color:#ffcf4a;background:rgba(255,207,74,.12);box-shadow:0 0 0 3px rgba(255,207,74,.18)}
+.diff.lock{opacity:.45;cursor:default}
+.loot{position:relative;width:64px;height:64px;box-sizing:border-box;border-radius:14px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center}
+.mem{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.rd{border:0;border-radius:999px;padding:7px 12px;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.seg{border:0;background:transparent;color:#c7d2ec;font:600 14px Barlow,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer}
+.seg.on{background:#ffcf4a;color:#1d1500}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:14px;border:0;font:700 18px Barlow,sans-serif;cursor:pointer}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.cr{position:absolute;background:linear-gradient(160deg,#c9f3ff,#5fb8ff 55%,#2d4fb8);box-shadow:0 0 30px rgba(95,184,255,.6)}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 30% 40%, #1b2a5c, #0a0d1d 70%)">
+<div style="position: absolute; left: 60px; top: 60px; width: 700px; height: 330px; border-radius: 26px; overflow: hidden; border: 1px solid rgba(143,179,255,.35); background: radial-gradient(ellipse 260px 200px at 50% 105%, #05060f 0 60%, transparent 61%), radial-gradient(ellipse at 50% 80%, rgba(95,184,255,.35), transparent 60%), linear-gradient(180deg, #2b3a74, #141a38)">
+<div class="cr" style="left: 120px; top: 150px; width: 34px; height: 90px; transform: rotate(-18deg); clip-path: polygon(50% 0, 100% 30%, 80% 100%, 20% 100%, 0 30%)"></div>
+<div class="cr" style="left: 160px; top: 190px; width: 22px; height: 60px; transform: rotate(12deg); clip-path: polygon(50% 0, 100% 30%, 80% 100%, 20% 100%, 0 30%)"></div>
+<div class="cr" style="left: 520px; top: 130px; width: 40px; height: 110px; transform: rotate(16deg); clip-path: polygon(50% 0, 100% 30%, 80% 100%, 20% 100%, 0 30%)"></div>
+<div class="cr" style="left: 572px; top: 200px; width: 24px; height: 56px; transform: rotate(-10deg); clip-path: polygon(50% 0, 100% 30%, 80% 100%, 20% 100%, 0 30%)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(180deg, rgba(5,6,15,.8), transparent)"></div>
+<div style="position: absolute; left: 30px; top: 26px; display: flex; flex-direction: column; gap: 6px">
+<span class="lbl" style="color: #8fb3ff">Masmorra · Rota 3</span>
+<span style="font: 700 58px Teko, sans-serif; text-transform: uppercase; line-height: .8; text-shadow: 0 0 30px rgba(95,184,255,.6)">Caverna de Cristal</span>
+</div>
+</div>
+<div style="position: absolute; left: 60px; top: 410px; width: 700px; display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 16px; line-height: 1.5; color: #c7d2ec">Túneis escuros cheios de cristais. No fim, o Guardião de Cristal protege o baú final.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<span class="info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffcf4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>Treinador nível 15+</span>
+<span class="info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ee3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a2.5 2.5 0 1 0 0-5M18 14c2 .6 3 2.6 3 5"></path></svg>1 a 4 jogadores</span>
+<span class="info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c7d2ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"></path></svg>Até 20 minutos</span>
+<span class="info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff8f8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 15l4-7h5l5 7M4 4l16 16"></path></svg>Sem bike ou montaria</span>
+</div>
+<span class="lbl">Dificuldade</span>
+<div style="display: flex; gap: 10px">
+<sc-for list="{{diffs}}" as="d" hint-placeholder-count="3">
+<button type="button" class="{{d.cls}}" onClick="{{d.pick}}"><span style="font: 600 26px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{d.name}}</span><span style="font-size: 13px; color: #c7d2ec">{{d.sub}}</span></button>
+</sc-for>
+</div>
+<span class="lbl">Pode cair</span>
+<div style="display: flex; gap: 10px; align-items: center">
+<sc-for list="{{loot}}" as="l" hint-placeholder-count="6">
+<div class="loot" style="border: 1px solid {{l.c}}"><div style="width: 40px; height: 40px; border-radius: 11px; background: {{l.bg}}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.icon}}"></path></svg></div></div>
+</sc-for>
+<span style="font-size: 14px; color: #c7d2ec; margin-left: 6px; max-width: 220px">{{lootNote}}</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 820px; top: 60px; width: 720px; height: 780px; box-sizing: border-box; padding: 26px; border-radius: 26px; background: rgba(9,14,30,.85); border: 1px solid rgba(78,227,255,.3); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font: 600 36px Teko, sans-serif; text-transform: uppercase; line-height: 1">Grupo · {{readyCount}}</span>
+<div style="display: flex; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.12)">
+<sc-for list="{{lootModes}}" as="m" hint-placeholder-count="2"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for>
+</div>
+</div>
+<div style="font-size: 14px; color: #93a3c7">{{lootModeNote}}</div>
+<sc-for list="{{members}}" as="p" hint-placeholder-count="4">
+<div class="mem" style="border-color: {{p.border}}">
+<div style="position: relative; width: 56px; height: 56px; border-radius: 50%; background: {{p.grad}}; flex: none; display: flex; align-items: center; justify-content: center">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{p.icon}}"></path></svg>
+<sc-if value="{{p.leader}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="#ffcf4a" stroke="#1d1500" stroke-width="1.5" stroke-linejoin="round" style="position: absolute; top: -10px; left: 17px"><path d="M3 18l2-11 5 5 2-7 2 7 5-5 2 11z"></path></svg></sc-if>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font: 700 18px Barlow, sans-serif">{{p.name}}</span>
+<span style="font-size: 14px; color: #93a3c7">{{p.sub}}</span>
+</div>
+<sc-if value="{{p.has}}" hint-placeholder-val="{{ true }}"><button type="button" class="rd" onClick="{{p.toggle}}" style="background: {{p.rdBg}}; color: {{p.rdColor}}">{{p.rdText}}</button></sc-if>
+<sc-if value="{{p.empty}}" hint-placeholder-val="{{ false }}"><button type="button" class="rd" style="background: rgba(78,227,255,.14); color: #9ff4ff">Convidar</button></sc-if>
+</div>
+</sc-for>
+<div style="padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.04); font-size: 14px; line-height: 1.5; color: #c7d2ec">Se todos ficarem sem criaturas, a tentativa acaba. O Reviver tem recarga própria. A Chave de Cristal some quando você sai.</div>
+<div style="margin-top: auto; display: flex; gap: 12px">
+<button type="button" class="btn" onClick="{{toggleMe}}" style="flex: 1; background: rgba(255,255,255,.07); color: #f1f3f8; border: 1px solid rgba(255,255,255,.2)"><span class="pad" style="background: #5aa9ff">X</span>{{meLabel}}</button>
+<button type="button" class="btn" style="flex: 2; background: {{enterBg}}; color: {{enterColor}}"><span class="pad" style="background: #6be08f">A</span>{{enterLabel}}</button>
+</div>
+<a href="Main.dc.html" style="align-self: center; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #93a3c7; font: 600 14px Barlow, sans-serif"><span class="pad" style="background: #ff6b6b">B</span>Sair da entrada</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { diff: 1, loot: 0, ready: [true, true, false] }; }
+  renderVals() {
+    var self = this, rd = this.state.ready;
+    var D = [['Normal', 'A primeira vez'], ['Difícil', 'Mais chance de Épico'], ['Pesadelo', 'Termine o Difícil para liberar']];
+    var I = { claw: 'M6 18 14 6M10 20l8-12M14 21l6-9', shield: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', crystal: 'M12 2l5 6-5 14-5-14zM7 8h10', star: 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z', coin: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5', stone: 'M12 3l7 6-3 11H8L5 9z' };
+    var loot = [['#b58cff', 'linear-gradient(160deg,#cdb2ff,#7442d6)', I.claw], ['#b58cff', 'linear-gradient(160deg,#cdb2ff,#7442d6)', I.star], ['#5aa9ff', 'linear-gradient(160deg,#8fc0ff,#2f5fd6)', I.shield], ['#6be08f', 'linear-gradient(160deg,#8fe0a6,#2f8a4f)', I.crystal], ['#5aa9ff', 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', I.stone], ['#c9d1e0', 'linear-gradient(160deg,#ffe58a,#d7a21a)', I.coin]];
+    var trainer = 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7';
+    var P = [
+      { name: 'Você', sub: 'Nível 16 · Criatura 004, Criatura 025 e mais 4', grad: 'linear-gradient(160deg,#5a6890,#232c48)', leader: true },
+      { name: 'Ana', sub: 'Nível 18 · Criatura 007 e mais 5', grad: 'linear-gradient(160deg,#8fd0ff,#2f7fd6)' },
+      { name: 'Leo', sub: 'Nível 15 · escolhendo módulos', grad: 'linear-gradient(160deg,#8fe08a,#2f9a47)' }
+    ];
+    var all = rd.every(function (x) { return x; }), n = rd.filter(function (x) { return x; }).length;
+    var members = P.map(function (p, i) {
+      return { name: p.name, sub: p.sub, grad: p.grad, icon: trainer, leader: !!p.leader, has: true, empty: false, border: rd[i] ? 'rgba(107,224,143,.45)' : 'rgba(255,255,255,.08)',
+        rdBg: rd[i] ? 'rgba(107,224,143,.18)' : 'rgba(255,207,74,.16)', rdColor: rd[i] ? '#b8f5c9' : '#ffe7a0', rdText: rd[i] ? 'Pronto' : 'Esperando',
+        toggle: function () { var r = rd.slice(); r[i] = !r[i]; self.setState({ ready: r }); } };
+    });
+    members.push({ name: 'Vaga livre', sub: 'Convide um amigo ou alguém da guilda', grad: 'rgba(255,255,255,.06)', icon: 'M12 5v14M5 12h14', leader: false, has: false, empty: true, border: 'rgba(255,255,255,.08)', rdBg: '', rdColor: '', rdText: '', toggle: function () {} });
+    return {
+      diffs: D.map(function (d, i) { return { name: d[0], sub: d[1], cls: i === 2 ? 'diff lock' : i === self.state.diff ? 'diff on' : 'diff', pick: function () { if (i < 2) self.setState({ diff: i }); } }; }),
+      loot: loot.map(function (l) { return { c: l[0], bg: l[1], icon: l[2] }; }),
+      lootNote: this.state.diff === 1 ? 'Módulos dos conjuntos Brasa Antiga e Maré Profunda, cristais e moedas.' : 'Módulos comuns e incomuns, cristais e moedas.',
+      lootModes: ['Loot compartilhado', 'Cada um pega o seu'].map(function (l, i) { return { label: l, cls: i === self.state.loot ? 'seg on' : 'seg', pick: function () { self.setState({ loot: i }); } }; }),
+      lootModeNote: this.state.loot === 0 ? 'Cada drop é sorteado no servidor para um jogador do grupo. A XP é dividida entre quem está perto.' : 'Cada jogador vê e pega o próprio drop. A XP é dividida entre quem está perto.',
+      readyCount: n + '/3 prontos', members: members,
+      meLabel: rd[0] ? 'Não estou pronto' : 'Estou pronto', toggleMe: function () { var r = rd.slice(); r[0] = !r[0]; self.setState({ ready: r }); },
+      enterLabel: all ? 'Entrar na masmorra' : 'Esperando o grupo', enterBg: all ? '#ffcf4a' : 'rgba(255,207,74,.25)', enterColor: all ? '#1d1500' : '#ffe7a0'
+    };
+  }
+}
+</script>
+</body>
+</html>

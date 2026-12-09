@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Depósito do Centro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.tab{border:0;background:transparent;color:#c7d2ec;font:600 17px Barlow,sans-serif;padding:10px 18px;border-radius:12px;cursor:pointer}
+.tab.on{background:rgba(78,227,255,.14);color:#fff;box-shadow:inset 0 -2px 0 #4ee3ff}
+.tm{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif}
+.box{position:relative;width:100px;height:104px;box-sizing:border-box;border-radius:16px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0;color:#f1f3f8;font-family:Barlow,sans-serif}
+.dot{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 10px rgba(0,0,0,.3)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#f1f3f8;font:600 15px Barlow,sans-serif;cursor:pointer}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500;font-weight:700}
+.btn.off{opacity:.4;cursor:default}
+.arrow{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#f1f3f8;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ic{position:relative;width:64px;height:64px;box-sizing:border-box;border-radius:14px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.q{position:absolute;right:5px;bottom:3px;font:700 11px 'JetBrains Mono',monospace;color:#fff;text-shadow:0 1px 2px #000}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#93a3c7;font:500 14px Barlow,sans-serif}
+.search input{background:transparent;border:0;outline:0;color:#f1f3f8;font:500 14px Barlow,sans-serif;width:150px}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 50% 0%, rgba(255,111,166,.1), transparent 50%), #0b0f1a">
+<div style="position: absolute; left: 60px; top: 46px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 18px"><div style="font: 700 54px Teko, sans-serif; text-transform: uppercase; line-height: .8">Depósito</div><span class="lbl">PC do Centro de Criaturas · Cidade Inicial</span></div>
+</div>
+<div style="position: absolute; left: 470px; top: 44px; display: flex; gap: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+<a href="Main.dc.html" style="position: absolute; right: 60px; top: 52px; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #c7d2ec; font: 600 15px Barlow, sans-serif"><span class="pad" style="background: #ff6b6b">B</span>Sair do PC</a>
+
+<sc-if value="{{isMons}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 60px; top: 124px; width: 300px; display: flex; flex-direction: column; gap: 8px">
+<span class="lbl">Sua equipe · {{teamCount}}</span>
+<sc-for list="{{team}}" as="m" hint-placeholder-count="6">
+<button type="button" class="tm" onClick="{{m.pick}}" style="border: {{m.border}}; box-shadow: {{m.shadow}}">
+<div class="dot" style="width: 44px; height: 44px; background: {{m.grad}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.icon}}"></path></svg></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font: 700 16px Barlow, sans-serif">{{m.name}}</span><span class="lbl" style="letter-spacing: .06em">{{m.sub}}</span></div>
+</button>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 400px; top: 124px; width: 690px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" class="arrow" onClick="{{prevBox}}" aria-label="Caixa anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<div style="display: flex; flex-direction: column; align-items: center; min-width: 190px"><span style="font: 600 28px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{boxName}}</span><span class="lbl">{{boxCount}}</span></div>
+<button type="button" class="arrow" onClick="{{nextBox}}" aria-label="Próxima caixa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Buscar criatura</span><input type="text" placeholder="Buscar por nome ou tipo"></label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{box}}" as="b" hint-placeholder-count="30">
+<button type="button" class="box" onClick="{{b.pick}}" aria-label="{{b.aria}}" style="border: {{b.border}}; box-shadow: {{b.shadow}}">
+<sc-if value="{{b.has}}" hint-placeholder-val="{{ true }}">
+<div class="dot" style="background: {{b.grad}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.icon}}"></path></svg></div>
+<span style="font: 600 12.5px Barlow, sans-serif">{{b.name}}</span>
+<sc-if value="{{b.shiny}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd23f" style="position: absolute; right: 8px; top: 8px"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg></sc-if>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; left: 1120px; top: 124px; width: 420px; height: 720px; box-sizing: border-box; padding: 24px; border-radius: 22px; background: rgba(9,14,30,.82); border: 1px solid rgba(78,227,255,.3); display: flex; flex-direction: column; gap: 14px">
+<span class="lbl">{{pickTitle}}</span>
+<div style="display: flex; align-items: center; gap: 16px">
+<div class="dot" style="width: 92px; height: 92px; background: {{pick.grad}}"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{pick.icon}}"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 600 36px Teko, sans-serif; text-transform: uppercase; line-height: .85">{{pick.name}}</span><span class="lbl" style="color: #ffcf4a">{{pick.meta}}</span></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{pick.rows}}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.07); font: 600 14px Barlow, sans-serif"><span style="color: #93a3c7">{{r.k}}</span><span>{{r.v}}</span></div></sc-for>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.04); font-size: 14px; line-height: 1.45; color: #c7d2ec">{{swapHint}}</div>
+<button type="button" class="{{swapCls}}" onClick="{{swap}}"><span class="pad" style="background: #6be08f">A</span>{{swapLabel}}</button>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" class="btn"><span class="pad" style="background: #5aa9ff">X</span>Ver detalhes</button>
+<button type="button" class="btn"><span class="pad" style="background: #ffd23f">Y</span>Mudar de caixa</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isItems}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 60px; top: 124px; width: 760px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; gap: 12px"><span style="font: 600 28px Teko, sans-serif; text-transform: uppercase; line-height: 1">Depósito de itens</span><span class="lbl">23 / 100 espaços · só aqui no PC</span></div>
+<div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{depot}}" as="c" hint-placeholder-count="50">
+<button type="button" class="ic" aria-label="{{c.name}}" style="border: {{c.border}}">
+<sc-if value="{{c.has}}" hint-placeholder-val="{{ true }}"><div style="width: 38px; height: 38px; border-radius: 10px; background: {{c.bg}}"></div><span class="q">{{c.qty}}</span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="position: absolute; left: 880px; top: 124px; width: 660px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; gap: 12px"><span style="font: 600 28px Teko, sans-serif; text-transform: uppercase; line-height: 1">Sua bolsa</span><span class="lbl">15 / 20 espaços</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: 360px">
+<sc-for list="{{bag}}" as="c" hint-placeholder-count="20">
+<button type="button" class="ic" aria-label="{{c.name}}" style="border: {{c.border}}">
+<sc-if value="{{c.has}}" hint-placeholder-val="{{ true }}"><div style="width: 38px; height: 38px; border-radius: 10px; background: {{c.bg}}"></div><span class="q">{{c.qty}}</span></sc-if>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 10px; margin-top: 10px">
+<button type="button" class="btn main"><span class="pad" style="background: #1d1500; color: #ffcf4a">A</span>Guardar no depósito</button>
+<button type="button" class="btn"><span class="pad" style="background: #5aa9ff">X</span>Pegar para a bolsa</button>
+</div>
+<div style="font-size: 14px; color: #93a3c7; line-height: 1.5; max-width: 520px">Arraste entre as grades com o mouse. Uma mochila só vai para o depósito vazia. O dinheiro fica na carteira e não ocupa espaço.</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 0, page: 0, team: 0, cell: 1, teamIds: [0, 1, 2, 3, 4, 5], boxIds: [[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], [18, 19, 20, 21], []], msg: '' };
+  }
+  renderVals() {
+    var self = this;
+    var IC = { fire: 'M12 3c1 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.4 2.9C11 8.3 11 5.8 12 3z', leaf: 'M5 19C5 10 11 5 20 4c-1 9-6 15-15 15zM5 19l8-8', drop: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z', bolt: 'M13 2 4 14h7l-1 8 9-12h-7z', wing: 'M3 14c4-1 7-4 9-9 1 5 4 8 9 9-5 1-8 3-9 6-1-3-4-5-9-6z', claw: 'M6 18 14 6M10 20l8-12M14 21l6-9', rock: 'M8 4l8 1 5 7-4 8H8l-5-6z', bug: 'M12 8a3 3 0 0 0-3 3v4a3 3 0 0 0 6 0v-4a3 3 0 0 0-3-3zM9 12H5M15 12h4M10 8 8 4M14 8l2-4', ghost: 'M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2z', star: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' };
+    var GR = { fire: 'linear-gradient(160deg,#ffb36b,#e9531a)', grass: 'linear-gradient(160deg,#8fe08a,#2f9a47)', water: 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', electric: 'linear-gradient(160deg,#ffe78a,#e0a800)', flying: 'linear-gradient(160deg,#c8d6ff,#6f86d6)', normal: 'linear-gradient(160deg,#ddd0b3,#9c8c6c)', rock: 'linear-gradient(160deg,#e2cf8f,#9a7f3c)', bug: 'linear-gradient(160deg,#d3e27a,#7f9a1a)', ghost: 'linear-gradient(160deg,#a99bd6,#4f3f86)', fairy: 'linear-gradient(160deg,#ffc6e0,#d6649c)' };
+    var TN = { fire: 'Fogo', grass: 'Planta', water: 'Água', electric: 'Elétrico', flying: 'Voador', normal: 'Normal', rock: 'Pedra', bug: 'Inseto', ghost: 'Fantasma', fairy: 'Fada' };
+    function C(n, t, ic, pot, where, shiny, gear) { return { name: n, t: t, icon: ic, pot: pot, where: where, shiny: !!shiny, gear: gear || 0 }; }
+    var ALL = [C('Criatura 004', 'fire', IC.fire, 'Ótimo', 'Presente do professor', false, 4), C('Criatura 001', 'grass', IC.leaf, 'Bom', 'Rota 1', false, 2), C('Criatura 007', 'water', IC.drop, 'Perfeito', 'Lago Azul', false, 2), C('Criatura 025', 'electric', IC.bolt, 'Bom', 'Floresta Verde', false, 4), C('Criatura 016', 'flying', IC.wing, 'Regular', 'Rota 1'), C('Criatura 019', 'normal', IC.claw, 'Regular', 'Rota 1', false, 1),
+      C('Criatura 010', 'bug', IC.bug, 'Bom', 'Floresta Verde'), C('Criatura 133', 'normal', IC.star, 'Ótimo', 'Rota 2', false, 1), C('Criatura 074', 'rock', IC.rock, 'Regular', 'Caverna de Cristal'), C('Criatura 043', 'grass', IC.leaf, 'Bom', 'Rota 2'), C('Criatura 016', 'flying', IC.wing, 'Bom', 'Rota 1', true), C('Criatura 129', 'water', IC.drop, 'Regular', 'Lago Azul'), C('Criatura 092', 'ghost', IC.ghost, 'Ótimo', 'Torre antiga'), C('Criatura 035', 'fairy', IC.star, 'Bom', 'Monte Lua'), C('Criatura 037', 'fire', IC.fire, 'Perfeito', 'Rota 3', false, 2), C('Criatura 013', 'bug', IC.bug, 'Regular', 'Floresta Verde'), C('Criatura 060', 'water', IC.drop, 'Bom', 'Lago Azul'), C('Criatura 021', 'flying', IC.wing, 'Regular', 'Rota 3'),
+      C('Criatura 908', 'water', IC.drop, 'Bom', 'Lago Azul'), C('Criatura 072', 'water', IC.drop, 'Regular', 'Praia'), C('Criatura 929', 'water', IC.drop, 'Ótimo', 'Praia'), C('Criatura 921', 'water', IC.drop, 'Bom', 'Praia')];
+    var NAMES = ['Caixa 1 · Floresta', 'Caixa 2 · Água', 'Caixa 3'];
+    var teamIds = this.state.teamIds, boxIds = this.state.boxIds, page = this.state.page, ti = this.state.team, ci = this.state.cell;
+    var tsel = ti < teamIds.length ? ALL[teamIds[ti]] : null, bid = boxIds[page][ci], bsel = bid === undefined || bid === null ? null : ALL[bid];
+    var cells = [];
+    for (var i = 0; i < 30; i++) {
+      (function (k) {
+        var id = boxIds[page][k], m = id === undefined || id === null ? null : ALL[id], on = k === ci;
+        cells.push({ has: !!m, name: m ? m.name : '', icon: m ? m.icon : '', grad: m ? GR[m.t] : '', shiny: m ? m.shiny : false, aria: m ? m.name : 'Espaço vazio',
+          border: on ? '2px solid #ffcf4a' : m ? '1px solid rgba(255,255,255,.1)' : '1px dashed rgba(255,255,255,.1)', shadow: on ? '0 0 0 4px rgba(255,207,74,.22)' : 'none',
+          pick: function () { self.setState({ cell: k, msg: '' }); } });
+      })(i);
+    }
+    var teamList = teamIds.map(function (id, i) { var m = ALL[id], on = i === ti; return { name: m.name, icon: m.icon, grad: GR[m.t], sub: TN[m.t] + ' · ' + m.pot, border: on ? '2px solid #4ee3ff' : '1px solid rgba(255,255,255,.08)', shadow: on ? '0 0 0 4px rgba(78,227,255,.16)' : 'none', pick: function () { self.setState({ team: i, msg: '' }); } }; });
+    if (teamIds.length < 6) teamList.push({ name: 'Espaço livre', icon: 'M12 5v14M5 12h14', grad: 'rgba(255,255,255,.06)', sub: 'leve uma da caixa', border: ti === teamIds.length ? '2px solid #4ee3ff' : '1px dashed rgba(255,255,255,.18)', shadow: 'none', pick: function () { self.setState({ team: teamIds.length, msg: '' }); } });
+    var mode = tsel && bsel ? 'swap' : tsel && !bsel ? (teamIds.length > 1 ? 'store' : 'none') : !tsel && bsel ? 'take' : 'none';
+    function act() {
+      var T = teamIds.slice(), B = boxIds.map(function (x) { return x.slice(); }), msg = '';
+      if (mode === 'swap') { var tmp = T[ti]; T[ti] = B[page][ci]; B[page][ci] = tmp; msg = ALL[T[ti]].name + ' entrou na equipe e ' + ALL[tmp].name + ' foi para a caixa.'; }
+      else if (mode === 'store') { B[page][ci] = T[ti]; msg = ALL[T[ti]].name + ' foi guardado na caixa.'; T.splice(ti, 1); }
+      else if (mode === 'take') { T.push(B[page][ci]); B[page][ci] = null; msg = ALL[T[T.length - 1]].name + ' entrou na equipe.'; }
+      else return;
+      self.setState({ teamIds: T, boxIds: B, team: Math.min(ti, T.length - 1), msg: msg });
+    }
+    var show = bsel || tsel || ALL[0];
+    var count = boxIds[page].filter(function (x) { return x !== null && x !== undefined; }).length;
+    var I2 = ['#c7a6ff', '#ff8a8a', '#8fe08a', '#8fd0ff', '#ffe58a', '#9aa6c4', '#d9b07a', '#cdb2ff'];
+    function grid(n, filled) { var a = []; for (var j = 0; j < n; j++) { var h = j < filled; a.push({ has: h, name: h ? 'Item ' + (j + 1) : 'Espaço vazio', bg: h ? 'linear-gradient(160deg,' + I2[j % 8] + ',#2a3350)' : '', qty: h && j % 3 === 0 ? String(3 + j) : '', border: h ? '1px solid rgba(255,255,255,.14)' : '1px dashed rgba(255,255,255,.08)' }); } return a; }
+    var label = { swap: tsel && bsel ? 'Trocar ' + tsel.name + ' por ' + bsel.name : '', store: tsel ? 'Guardar ' + tsel.name + ' aqui' : '', take: bsel ? 'Levar ' + bsel.name + ' para a equipe' : '', none: 'Escolha uma criatura' }[mode];
+    var hint = this.state.msg || { swap: 'A troca leva os módulos junto com cada criatura. Não dá para trocar no meio de uma batalha.', store: 'Espaço vazio na caixa: a criatura da equipe pode ser guardada aqui. A equipe precisa ter pelo menos uma.', take: 'A equipe tem espaço livre: leve esta criatura com você.', none: 'Escolha uma criatura da equipe e uma da caixa.' }[mode];
+    return {
+      tabs: ['Criaturas', 'Itens'].map(function (l, i) { return { label: l, cls: i === self.state.tab ? 'tab on' : 'tab', pick: function () { self.setState({ tab: i }); } }; }),
+      isMons: this.state.tab === 0, isItems: this.state.tab === 1,
+      teamCount: teamIds.length + '/6', team: teamList,
+      boxName: NAMES[page], boxCount: count + ' / 30',
+      prevBox: function () { self.setState({ page: (page + 2) % 3, cell: 0, msg: '' }); },
+      nextBox: function () { self.setState({ page: (page + 1) % 3, cell: 0, msg: '' }); },
+      box: cells, pickTitle: bsel ? 'Na caixa' : 'Na equipe',
+      pick: { name: show.name, icon: show.icon, grad: GR[show.t], meta: (show.shiny ? 'Brilhante · ' : '') + 'Potencial ' + show.pot, rows: [{ k: 'Tipo', v: TN[show.t] }, { k: 'Potencial', v: show.pot }, { k: 'Capturado em', v: show.where }, { k: 'Módulos', v: show.gear + '/5' }] },
+      swapHint: hint, swapLabel: label, swapCls: mode === 'none' ? 'btn main off' : 'btn main', swap: act,
+      depot: grid(50, 23), bag: grid(20, 15)
+    };
+  }
+}
+</script>
+</body>
+</html>

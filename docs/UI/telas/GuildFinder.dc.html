@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Procurar guilda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#c7d2ec;font:600 13px Barlow,sans-serif;cursor:pointer}
+.chip.on{border-color:#4ee3ff;background:rgba(78,227,255,.12);color:#fff}
+.g{display:grid;grid-template-columns:48px minmax(0,1fr) 120px 150px;gap:14px;align-items:center;width:100%;padding:9px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif;box-sizing:border-box}
+.g.on{border-color:#ffcf4a;background:rgba(255,207,74,.08)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.04em;justify-self:end}
+.tg{padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.07);font:600 11px Barlow,sans-serif;color:#c7d2ec}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:14px;border:0;font:700 16px Barlow,sans-serif;cursor:pointer}
+.req{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font:600 14px Barlow,sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 70% 20%, rgba(200,168,255,.14), transparent 50%), #0b0f1a">
+<div style="position: absolute; left: 50px; right: 50px; top: 30px; display: flex; align-items: center; gap: 16px"><span style="font: 700 50px Teko, sans-serif; text-transform: uppercase; line-height: .8">Procurar guilda</span><span class="lbl">Brasil 1 · 214 guildas</span><button type="button" class="btn" style="margin-left: auto; padding: 11px 16px; background: rgba(255,255,255,.06); color: #f1f3f8; border: 1px solid rgba(255,255,255,.2)">Criar guilda · 10.000 moedas · nível 20</button></div>
+<div style="position: absolute; left: 50px; top: 96px; width: 920px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 8px; align-items: center"><div style="flex: 1; height: 46px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.18); display: flex; align-items: center; gap: 10px; padding: 0 14px; color: #93a3c7; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93a3c7" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>Nome ou etiqueta…</div></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{types}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{t.c}}"></span>{{t.label}}</button></sc-for><span style="width: 1px; background: rgba(255,255,255,.12); margin: 0 6px"></span><sc-for list="{{focus}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div class="g" style="cursor: default; background: transparent; border-color: transparent; padding-top: 0; padding-bottom: 0"><span></span><span class="lbl">Guilda</span><span class="lbl">Membros</span><span class="lbl" style="text-align: right">Entrada</span></div>
+<sc-for list="{{list}}" as="g" hint-placeholder-count="7">
+<button type="button" class="{{g.cls}}" onClick="{{g.pick}}">
+<svg width="44" height="50" viewBox="0 0 56 64"><path d="M28 2 L52 10 V30 C52 46 42 56 28 62 C14 56 4 46 4 30 V10 Z" fill="{{g.c1}}" stroke="{{g.c2}}" stroke-width="3"></path><path d="{{g.sym}}" fill="none" stroke="{{g.c2}}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(16 18)"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="display: flex; gap: 8px; align-items: baseline"><span style="font: 700 18px Barlow, sans-serif">{{g.name}}</span><span style="font: 700 11px 'JetBrains Mono', monospace; color: #ffcf4a">NV {{g.lvl}}</span></span><span style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{g.tags}}" as="x" hint-placeholder-count="3"><span class="tg">{{x.t}}</span></sc-for></span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font: 700 14px 'JetBrains Mono', monospace">{{g.mem}}/30</span><span style="height: 5px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden"><span style="display: block; width: {{g.pct}}; height: 100%; background: {{g.fc}}"></span></span></span>
+<span class="badge" style="background: {{g.bb}}; color: {{g.bc}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{g.bi}}"></path></svg>{{g.badge}}</span>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; left: 1000px; top: 96px; right: 50px; bottom: 50px; padding: 24px; box-sizing: border-box; border-radius: 24px; background: rgba(9,14,30,.86); border: 1px solid {{sel.border}}; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 16px; align-items: center"><svg width="84" height="96" viewBox="0 0 56 64"><path d="M28 2 L52 10 V30 C52 46 42 56 28 62 C14 56 4 46 4 30 V10 Z" fill="{{sel.c1}}" stroke="{{sel.c2}}" stroke-width="3"></path><path d="{{sel.sym}}" fill="none" stroke="{{sel.c2}}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(16 18)"></path></svg><div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 700 40px Teko, sans-serif; text-transform: uppercase; line-height: .85">{{sel.name}}</span><span class="badge" style="justify-self: start; align-self: flex-start; background: {{sel.bb}}; color: {{sel.bc}}">{{sel.badge}}</span></div></div>
+<span style="font-size: 15px; line-height: 1.55; color: #dbe1ee">{{sel.desc}}</span>
+<div><sc-for list="{{sel.req}}" as="r" hint-placeholder-count="4"><div class="req"><span style="color: #93a3c7">{{r.k}}</span><span style="color: {{r.c}}">{{r.v}}</span></div></sc-for></div>
+<sc-if value="{{sel.ask}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,207,74,.4); font-size: 14px; color: #dbe1ee">Mensagem: “Oi! Jogo de noite, nível 14, gosto de masmorra.”<span style="display: block; font-size: 12px; color: #93a3c7; margin-top: 4px">O líder ou um oficial aceita ou recusa. Você recebe a resposta pelo correio.</span></div></sc-if>
+<div style="display: flex; gap: 10px; margin-top: auto; align-items: center"><button type="button" class="btn" onClick="{{act}}" style="background: {{sel.btnBg}}; color: #08101f; opacity: {{sel.btnOp}}"><span class="key" style="background: #08101f; color: #fff; border-radius: 50%">A</span>{{sel.btn}}</button><span style="font-size: 13px; color: {{sel.resC}}">{{sel.res}}</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 1, type: 0, focus: 0, sent: {} }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var SYM = { fire: 'M12 0c2 6 10 9 10 18a10 10 0 0 1-20 0c0-4 2-7 4-9 1 3 2 5 5 5C10 9 10 4 12 0z', wave: 'M0 12c4-6 8-6 12 0s8 6 12 0M0 22c4-6 8-6 12 0s8 6 12 0', leaf: 'M2 26C2 10 12 2 26 0c-2 16-12 26-24 26zM2 26l14-14', bolt: 'M14 0 2 16h10l-2 12 14-16H14z', moon: 'M22 18A12 12 0 1 1 8 2a9 9 0 0 0 14 16z', fish: 'M0 12c6-9 18-9 24 0-6 9-18 9-24 0z' };
+    var TY = { open: ['Aberta', 'entra direto', '#6be08f', 'rgba(107,224,143,.15)', 'M5 12l5 5 9-10'], ask: ['Com aprovação', 'pede para entrar', '#ffcf4a', 'rgba(255,207,74,.15)', 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'], priv: ['Privada', 'só com convite', '#ff8f8f', 'rgba(255,143,143,.15)', 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z'] };
+    var G = [
+      ['Maré Alta', 15, 29, 'ask', '#173f6a', '#8fd0ff', SYM.wave, ['PvE', 'Masmorras', 'Noite'], 'Grupo fixo de masmorra toda noite às 21h. Ajudamos quem está começando a montar os conjuntos.', 20, 'pve'],
+      ['Chamas Jovens', 6, 14, 'open', '#4a1c10', '#ffb36b', SYM.fire, ['Casual', 'Iniciantes'], 'Guilda para quem está começando. Sem cobrança, sem horário. Entre e diga oi!', 1, 'cas'],
+      ['Dragões do Sul', 18, 30, 'priv', '#2a0a14', '#ff5c7a', SYM.fire, ['PvP', 'Ranking'], 'Top 1 de guildas. Só por convite de membro.', 30, 'pvp'],
+      ['Raízes Antigas', 12, 22, 'ask', '#123a20', '#8fe08a', SYM.leaf, ['PvE', 'Captura', 'Calma'], 'Foco em Bestiário e brilhantes. Trocamos criaturas entre os membros.', 10, 'pve'],
+      ['Trovão Rúnico', 11, 25, 'open', '#3a3008', '#ffe78a', SYM.bolt, ['PvP', 'Arena'], 'Treinos de arena 2x por semana. Aberta para todos acima do nível 15.', 15, 'pvp'],
+      ['Os Pescadores', 8, 17, 'open', '#0d2a48', '#9ff4ff', SYM.fish, ['Casual', 'Pesca'], 'Torneio de pesca é com a gente. Vida tranquila no lago.', 5, 'cas'],
+      ['Lua Negra', 13, 27, 'ask', '#120a24', '#c8a8ff', SYM.moon, ['PvE', 'Chefes'], 'Chefe do mundo todo dia às 20h. Precisa de microfone no Discord.', 18, 'pve']
+    ];
+    var TF = ['all', 'open', 'ask', 'priv'], FF = ['all', 'pve', 'pvp', 'cas'];
+    var vis = G.map(function (g, i) { return i; }).filter(function (i) { return (TF[st.type] === 'all' || G[i][3] === TF[st.type]) && (FF[st.focus] === 'all' || G[i][10] === FF[st.focus]); });
+    var si = vis.indexOf(st.sel) >= 0 ? st.sel : vis[0], g = G[si], ty = TY[g[3]], sent = !!st.sent[si], my = 14, okLvl = my >= g[9];
+    return {
+      types: [['Todas', '#f1f3f8'], ['Abertas', '#6be08f'], ['Com aprovação', '#ffcf4a'], ['Privadas', '#ff8f8f']].map(function (x, i) { return { label: x[0], c: x[1], cls: i === st.type ? 'chip on' : 'chip', pick: function () { self.setState({ type: i }); } }; }),
+      focus: ['Tudo', 'PvE', 'PvP', 'Casual'].map(function (l, i) { return { label: l, cls: i === st.focus ? 'chip on' : 'chip', pick: function () { self.setState({ focus: i }); } }; }),
+      list: vis.map(function (i) { var x = G[i], t = TY[x[3]]; return { name: x[0], lvl: String(x[1]), mem: String(x[2]), pct: Math.round(x[2] / 30 * 100) + '%', fc: x[2] >= 30 ? '#ff8f8f' : '#4ee3ff', c1: x[4], c2: x[5], sym: x[6], tags: x[7].map(function (s) { return { t: s }; }), badge: t[0], bb: t[3], bc: t[2], bi: t[4], cls: i === si ? 'g on' : 'g', pick: function () { self.setState({ sel: i }); } }; }),
+      sel: { name: g[0], c1: g[4], c2: g[5], sym: g[6], badge: ty[0] + ' · ' + ty[1], bb: ty[3], bc: ty[2], border: ty[2] + '66', desc: g[8], ask: g[3] === 'ask' && !sent,
+        req: [{ k: 'Nível mínimo', v: g[9] + (okLvl ? ' · você tem 14' : ' · você tem 14'), c: okLvl ? '#6be08f' : '#ff8f8f' }, { k: 'Membros', v: g[2] + ' de 30', c: g[2] >= 30 ? '#ff8f8f' : '#f1f3f8' }, { k: 'Nível da guilda', v: String(g[1]), c: '#ffcf4a' }, { k: 'Idioma', v: 'Português', c: '#f1f3f8' }],
+        btn: g[3] === 'priv' ? 'Precisa de convite' : !okLvl ? 'Nível baixo' : g[3] === 'open' ? 'Entrar na guilda' : sent ? 'Pedido enviado' : 'Pedir para entrar',
+        btnBg: g[3] === 'open' ? '#6be08f' : g[3] === 'ask' ? '#ffcf4a' : '#93a3c7', btnOp: g[3] === 'priv' || !okLvl || sent ? .45 : 1,
+        res: sent ? 'Aguardando resposta de um oficial…' : g[3] === 'priv' ? 'Peça para um membro te convidar.' : '', resC: sent ? '#ffcf4a' : '#93a3c7' },
+      act: function () { if (g[3] === 'ask' && okLvl) { var o = Object.assign({}, st.sent); o[si] = true; self.setState({ sent: o }); } }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Diálogo com personagens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.scene{position:absolute;inset:0;background:linear-gradient(118deg,transparent 0 38%,#d8b880 38% 47%,transparent 47%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.house{position:absolute;border-radius:10px;box-shadow:16px 20px 0 rgba(10,40,20,.3)}
+.tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5fc46a 0 22%,#2f8a3f 55%,#236b31 100%);box-shadow:16px 20px 0 rgba(10,40,20,.3)}
+.npc{position:absolute;width:44px;height:64px}
+.npc .h{position:absolute;left:8px;top:0;width:28px;height:28px;border-radius:50%;background:#ffd9c2}
+.npc .hat{position:absolute;left:4px;top:-4px;width:36px;height:14px;border-radius:14px 14px 4px 4px}
+.npc .b{position:absolute;left:4px;top:24px;width:36px;height:40px;border-radius:14px 14px 8px 8px}
+.npc .sh{position:absolute;left:0;top:56px;width:44px;height:14px;border-radius:50%;background:rgba(0,0,0,.25)}
+.seg{border:0;background:transparent;color:#c7d2ec;font:600 12px Barlow,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg.on{background:#ffcf4a;color:#1d1500}
+.box{position:absolute;left:50%;bottom:30px;width:1180px;transform:translateX(-50%);box-sizing:border-box;border-radius:24px;background:linear-gradient(180deg,rgba(16,24,46,.95),rgba(8,12,26,.97));border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.plate{position:absolute;left:180px;top:-22px;display:flex;align-items:center;gap:10px;padding:6px 18px;border-radius:12px;font:700 22px Teko,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#08101f}
+.por{position:absolute;left:24px;bottom:22px;width:136px;height:170px;border-radius:20px;overflow:hidden}
+.por .h{position:absolute;left:34px;top:30px;width:68px;height:68px;border-radius:50%;background:#ffd9c2}
+.por .hat{position:absolute;left:26px;top:20px;width:84px;height:30px;border-radius:40px 40px 8px 8px}
+.por .b{position:absolute;left:14px;top:96px;width:108px;height:90px;border-radius:40px 40px 0 0}
+.por .e1,.por .e2{position:absolute;top:58px;width:8px;height:11px;border-radius:50%;background:#1a1222}
+.por .m{position:absolute;left:58px;top:80px;width:20px;height:8px;border-bottom:3px solid #8a3a3a;border-radius:0 0 12px 12px}
+.ch{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#f1f3f8;font:600 16px Barlow,sans-serif;cursor:pointer;text-align:left}
+.ch:hover,.ch.on{border-color:#ffcf4a;background:rgba(255,207,74,.12)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.more{animation:bob 1s ease-in-out infinite}
+.bub{position:absolute;max-width:240px;padding:10px 14px;border-radius:16px;background:#fff;color:#1a2030;font:600 14px Barlow,sans-serif;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:translateX(-50%)}
+.bub:after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+.prompt{position:absolute;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(9,14,30,.9);border:1px solid rgba(255,255,255,.2);font:600 14px Barlow,sans-serif;transform:translateX(-50%);white-space:nowrap}
+.qcard{position:absolute;left:50%;bottom:290px;width:620px;transform:translateX(-50%);box-sizing:border-box;padding:20px 22px;border-radius:20px;background:rgba(9,14,30,.95);border:1px solid rgba(255,207,74,.55);border-left:6px solid #ffcf4a;display:flex;flex-direction:column;gap:10px}
+.rw{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);font:600 14px Barlow,sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div class="house" style="left: 140px; top: 70px; width: 260px; height: 190px; background: linear-gradient(180deg, #e1513f 0 40%, #f1e6d6 40%)"></div>
+<div class="house" style="left: 1120px; top: 60px; width: 300px; height: 210px; background: linear-gradient(180deg, #4e7fd1 0 40%, #f1e6d6 40%)"></div>
+<div style="position: absolute; left: 1210px; top: 150px; padding: 4px 10px; border-radius: 6px; background: #2f5fd6; font: 700 16px Teko, sans-serif; letter-spacing: .1em">MARK</div>
+<div class="tree" style="width: 140px; height: 140px; left: 520px; top: 40px"></div>
+<div class="tree" style="width: 160px; height: 160px; left: 1400px; top: 380px"></div>
+<div class="tree" style="width: 120px; height: 120px; left: 60px; top: 420px"></div>
+
+<sc-for list="{{npcs}}" as="n" hint-placeholder-count="3">
+<div class="npc" style="left: {{n.x}}; top: {{n.y}}"><div class="sh"></div><div class="b" style="background: {{n.body}}"></div><div class="h"></div><div class="hat" style="background: {{n.hat}}"></div></div>
+</sc-for>
+<div class="npc" style="left: 760px; top: 430px"><div class="sh"></div><div class="b" style="background: #2a3557; box-shadow: 0 0 0 3px rgba(78,227,255,.5)"></div><div class="h"></div><div class="hat" style="background: #ff4d6d"></div></div>
+<div style="position: absolute; left: 812px; top: 452px; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb36b, #f26a1b)"></div>
+
+<sc-if value="{{isBubbles}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{bubbles}}" as="b" hint-placeholder-count="3"><div class="bub" style="left: {{b.x}}; top: {{b.y}}">{{b.t}}</div></sc-for>
+<div class="prompt" style="left: 642px; top: 300px"><span class="key" style="background: #6be08f; border-radius: 50%">A</span><span class="key">E</span>Falar com Seu Zé</div>
+<div style="position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); padding: 10px 16px; border-radius: 12px; background: rgba(9,14,30,.85); font-size: 14px; color: #c7d2ec">Balões no mundo: falas soltas dos moradores. Não param o jogo e somem sozinhas. Chegue perto e aperte E (ou A) para conversar.</div>
+</sc-if>
+
+<sc-if value="{{isQuest}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{showCard}}" hint-placeholder-val="{{ true }}">
+<div class="qcard">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="lbl" style="color: #ffcf4a">Nova missão principal</span><span class="lbl">Rota 1 · nível 3</span></div>
+<span style="font: 700 40px Teko, sans-serif; text-transform: uppercase; line-height: .85">Entrega na Rota 1</span>
+<span style="font-size: 15px; color: #dbe1ee">Leve o pacote até o acampamento no fim da Rota 1.</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="rw"><span style="width: 16px; height: 16px; border-radius: 5px; background: #d9b07a"></span>Mochila pequena</span><span class="rw"><span style="width: 16px; height: 16px; border-radius: 5px; background: #ffcf4a"></span>800 moedas</span><span class="rw"><span style="width: 16px; height: 16px; border-radius: 5px; background: #4ee3ff"></span>XP do treinador</span></div>
+</div>
+</sc-if>
+<sc-if value="{{accepted}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; top: 120px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 16px; background: rgba(9,14,30,.92); border: 1px solid #ffcf4a; border-left: 6px solid #ffcf4a"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffcf4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"></path></svg><div style="display: flex; flex-direction: column"><span class="lbl" style="color: #ffcf4a">Missão aceita</span><span style="font: 700 18px Barlow, sans-serif">Entrega na Rota 1</span></div></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{hasBox}}" hint-placeholder-val="{{ true }}">
+<div class="prompt" style="left: {{talkX}}; top: {{talkY}}; padding: 4px 10px; font-size: 12px; color: #ffcf4a">falando</div>
+<div class="box" style="height: {{boxH}}">
+<div class="plate" style="background: {{who.color}}">{{who.name}}<span style="font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .1em; opacity: .7">{{who.role}}</span></div>
+<div class="por" style="background: {{who.bg}}"><div class="b" style="background: {{who.body}}"></div><div class="h"></div><div class="hat" style="background: {{who.hat}}"></div><div class="e1" style="left: 54px"></div><div class="e2" style="left: 76px"></div><div class="m"></div></div>
+<div style="position: absolute; left: 180px; top: 34px; right: {{textRight}}; font-size: 22px; line-height: 1.55; color: #f1f3f8">{{line}}</div>
+<sc-if value="{{hasChoices}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 24px; top: 26px; width: 360px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}"><span class="key" style="background: {{c.kc}}; border-radius: 50%">{{c.k}}</span>{{c.label}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{canNext}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{next}}" style="position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer; border-radius: 24px" aria-label="Continuar"></button>
+<div class="more" style="position: absolute; right: 30px; bottom: 22px; display: flex; align-items: center; gap: 8px; font: 600 14px Barlow, sans-serif; color: #c7d2ec"><span class="key" style="background: #6be08f; border-radius: 50%">A</span>continuar <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffcf4a"><path d="M4 7h16l-8 11z"></path></svg></div>
+</sc-if>
+<div style="position: absolute; left: 180px; bottom: 20px; display: flex; gap: 6px; align-items: center"><sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="width: {{d.w}}; height: 6px; border-radius: 3px; background: {{d.c}}"></span></sc-for></div>
+<div style="position: absolute; left: 180px; bottom: 44px; display: {{hintShow}}; gap: 16px; font: 600 12px Barlow, sans-serif; color: #6f7ea6"><span>Y: histórico</span><span>B: pular o texto</span></div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 22px; top: 14px; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(9,14,30,.82); border: 1px solid rgba(255,255,255,.12)">
+<span class="lbl" style="padding: 0 6px 0 10px">Tipo</span>
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="4"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 1, step: 0, branch: -1, acc: false }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var P = {
+      cida: { name: 'Dona Cida', role: 'MORADORA', color: '#ff9ac9', bg: 'linear-gradient(160deg,#ffd0e4,#c76a9a)', body: '#c76a9a', hat: '#8a8a9a', x: 470, y: 520 },
+      ze: { name: 'Seu Zé', role: 'GUARDA-FLORESTAL', color: '#8fe08a', bg: 'linear-gradient(160deg,#c6f0b3,#3a8a4a)', body: '#3a7a3a', hat: '#6b4a2a', x: 620, y: 340 },
+      lojista: { name: 'Lojista', role: 'MARK', color: '#8fc4ff', bg: 'linear-gradient(160deg,#cfe4ff,#2f5fd6)', body: '#2f7fd6', hat: '#1f3f9a', x: 1240, y: 300 }
+    };
+    var MODES = ['Conversa', 'Escolhas', 'Missão', 'Balões'];
+    var m = st.mode, who, lines = [], choices = [], canNext = true, card = false;
+    if (m === 0) { who = P.cida; lines = ['Ah, você é o treinador novo! O professor falou tanto de você.', 'Cuidado na Rota 1 à noite: as criaturas ficam mais agitadas.', 'Se a sua equipe se machucar, a enfermeira do Centro cuida de todo mundo de graça.']; }
+    else if (m === 1) {
+      who = P.ze;
+      var R = ['Selvagens agressivos estão atacando quem passa. Nunca vi a floresta assim.', 'Ajudaria muito! Derrote uns 5 deles e volte aqui. Eu marco no seu mapa.', 'Até mais! Cuidado lá dentro.'];
+      if (st.branch < 0) { lines = ['Opa, treinador. A floresta anda perigosa hoje…']; canNext = false;
+        choices = [['O que está acontecendo?', 0], ['Posso ajudar?', 1], ['Até mais.', 2]].map(function (c, i) { return { label: c[0], k: ['A', 'X', 'B'][i], kc: ['#6be08f', '#4ea4ff', '#ff6b6b'][i], cls: 'ch', pick: function () { self.setState({ branch: c[1], step: 0 }); } }; }); }
+      else lines = [R[st.branch]];
+    }
+    else if (m === 2) {
+      who = P.lojista;
+      if (!st.acc) { lines = ['Que bom que você passou aqui! Preciso de um favor: um pacote tem que chegar no acampamento no fim da Rota 1.']; canNext = false; card = true;
+        choices = [{ label: 'Aceitar a missão', k: 'A', kc: '#6be08f', cls: 'ch on', pick: function () { self.setState({ acc: true, step: 0 }); } }, { label: 'Agora não', k: 'B', kc: '#ff6b6b', cls: 'ch', pick: function () { self.setState({ mode: 0, step: 0 }); } }]; }
+      else lines = ['Obrigado! O pacote já está na sua mochila. Volte quando entregar que eu te pago.'];
+    }
+    var has = m !== 3;
+    var step = Math.min(st.step, Math.max(0, lines.length - 1));
+    var more = has && canNext && step < lines.length - 1;
+    var hasCh = choices.length > 0;
+    return {
+      modes: MODES.map(function (l, i) { return { label: l, cls: i === m ? 'seg on' : 'seg', pick: function () { self.setState({ mode: i, step: 0, branch: -1, acc: false }); } }; }),
+      npcs: [P.cida, P.ze, P.lojista].map(function (p) { return { x: p.x + 'px', y: p.y + 'px', body: p.body, hat: p.hat }; }),
+      isBubbles: m === 3, bubbles: [{ x: '492px', y: '440px', t: 'Hoje tem festival na praça!' }, { x: '1262px', y: '220px', t: 'Poções em promoção!' }, { x: '1060px', y: '520px', t: 'Viu o Criatura 016 brilhante na rota?' }],
+      isQuest: m === 2, showCard: card, accepted: m === 2 && st.acc,
+      hasBox: has, who: who || P.cida, line: has ? lines[step] : '',
+      talkX: ((who || P.cida).x + 22) + 'px', talkY: ((who || P.cida).y - 34) + 'px',
+      boxH: '230px', textRight: hasCh ? '410px' : '60px',
+      hasChoices: hasCh, choices: choices,
+      canNext: has && !hasCh, next: function () { if (more) self.setState({ step: step + 1 }); else if (m === 1) self.setState({ branch: -1, step: 0 }); else self.setState({ step: 0 }); },
+      dots: lines.map(function (l, i) { return { w: i === step ? '22px' : '8px', c: i === step ? '#ffcf4a' : 'rgba(255,255,255,.25)' }; }),
+      hintShow: hasCh ? 'none' : 'flex'
+    };
+  }
+}
+</script>
+</body>
+</html>

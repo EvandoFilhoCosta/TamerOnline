@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Login modelo C</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#6a7591}
+@keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+.pop{animation:popIn .35s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arr{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:600 26px Teko,sans-serif;cursor:pointer}
+.dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;cursor:pointer}
+.tab{flex:1;padding:12px;border:0;border-radius:12px;background:transparent;color:#6a7591;font:700 15px Barlow,sans-serif;cursor:pointer}
+.tab.on{background:#fff;color:#141a2a;box-shadow:0 2px 8px rgba(20,26,42,.12)}
+.in{height:50px;border-radius:12px;background:#f2f4f9;border:1px solid #dde2ee;display:flex;align-items:center;padding:0 14px;font:500 16px Barlow,sans-serif;color:#141a2a}
+.in.f{border-color:#2f7fd6;box-shadow:0 0 0 3px rgba(47,127,214,.18);background:#fff}
+.so{flex:1;height:46px;border-radius:12px;border:1px solid #dde2ee;background:#fff;color:#141a2a;font:600 14px Barlow,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.news{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#f2f4f9}
+.news i{width:54px;height:54px;border-radius:12px;flex:none}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #0b0f1a">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 980px; background: radial-gradient(ellipse at 50% 60%, {{glow}}, transparent 60%), linear-gradient(160deg, #13203f, #0b0f1a)">
+<div style="position: absolute; left: 60px; top: 50px; font: 700 40px Teko, sans-serif; letter-spacing: .04em; line-height: .9">TAMER <span style="color: #ffcf4a">ONLINE</span></div>
+<div style="position: absolute; left: 290px; top: 640px; width: 400px; height: 80px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,255,255,.16), transparent 70%)"></div>
+<div style="position: absolute; left: 315px; top: 640px; width: 350px; height: 56px; border-radius: 50%; border: 2px dashed {{ring}}; animation: spin 24s linear infinite"></div>
+<div class="pop" style="position: absolute; left: 340px; top: 290px"><svg width="300" height="300" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></div>
+<div style="position: absolute; left: 60px; top: 160px; display: flex; flex-direction: column; gap: 8px; max-width: 420px">
+<span class="lbl" style="color: {{ring}}">{{tag}}</span>
+<span style="font: 700 72px Teko, sans-serif; text-transform: uppercase; line-height: .8">{{name}}</span>
+<span style="font-size: 16px; color: #c7d2ec; line-height: 1.5">{{desc}}</span>
+</div>
+<div style="position: absolute; left: 60px; bottom: 60px; display: flex; gap: 14px; align-items: center">
+<button type="button" class="arr" onClick="{{prev}}" aria-label="Anterior">‹</button>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><button type="button" class="dot" onClick="{{d.pick}}" style="background: {{d.c}}; width: {{d.w}}; border-radius: 5px" aria-label="Ver"></button></sc-for>
+<button type="button" class="arr" onClick="{{next}}" aria-label="Próximo">›</button>
+</div>
+</div>
+<div style="position: absolute; right: 0; top: 0; bottom: 0; width: 620px; background: #fbfcff; color: #141a2a; padding: 60px 70px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<span style="font: 700 46px Teko, sans-serif; text-transform: uppercase; line-height: .85">{{title}}</span>
+<span style="font-size: 15px; color: #6a7591; margin-top: -6px">{{sub}}</span>
+<div style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #eef1f7"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<span class="lbl">E-mail</span><div class="in f">evando@email.com</div>
+<span class="lbl">Senha</span><div class="in">••••••••••</div>
+<button type="button" style="height: 54px; border-radius: 14px; border: 0; background: #141a2a; color: #fff; font: 700 18px Barlow, sans-serif; cursor: pointer">Entrar</button>
+<div style="display: flex; gap: 10px"><button type="button" class="so"><span style="width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0)"></span>Google</button><button type="button" class="so"><span style="width: 18px; height: 18px; border-radius: 5px; background: #5865f2"></span>Discord</button></div>
+</sc-if>
+<sc-if value="{{isNew}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px; border-radius: 16px; background: #eef5ff; border: 1px solid #c9dcf7; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; color: #2a3557">A conta é criada no site, em 1 minuto. Depois é só voltar aqui e entrar: o servidor e o personagem você escolhe dentro do jogo.<button type="button" style="align-self: flex-start; height: 46px; padding: 0 18px; border-radius: 12px; border: 0; background: #2f7fd6; color: #fff; font: 700 15px Barlow, sans-serif; cursor: pointer">Abrir o site</button></div>
+</sc-if>
+<span class="lbl" style="margin-top: auto">Novidades</span>
+<sc-for list="{{news}}" as="n" hint-placeholder-count="3"><div class="news"><i style="background: {{n.c}}"></i><span style="display: flex; flex-direction: column; gap: 2px"><span style="font: 700 15px Barlow, sans-serif">{{n.t}}</span><span style="font-size: 12px; color: #6a7591">{{n.d}}</span></span></div></sc-for>
+<div style="display: flex; justify-content: space-between; font: 600 12px Barlow, sans-serif; color: #6a7591"><span style="display: flex; gap: 6px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2fbf6a"></span>Brasil 1 online · 1.240 jogando</span><span>Português · Opções · Sair</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0, tab: 0 }; }
+  renderVals() {
+    var self = this, st = this.state;
+
+    var PARTS = ['biped', 'quad', 'bird', 'flame', 'curl', 'zig', 'shell', 'ears', 'cheeks', 'bulb', 'bigEars', 'ratTail', 'teeth', 'spots', 'scarfB', 'scarfQ'];
+    function cr(body, parts, pal, scarf) {
+      var on = {}; on[body] = 1; parts.forEach(function (p) { on[p] = 1; });
+      if (scarf) on[body === 'quad' ? 'scarfQ' : 'scarfB'] = 1;
+      var d = {}; PARTS.forEach(function (p) { d[p] = on[p] ? 'inline' : 'none'; });
+      return { d: d, main: pal[0], dark: pal[1], belly: pal[2], accent: pal[3] || pal[1] };
+    }
+
+    var S = [['Criatura 004', 'Fogo', 'Começa pequeno e vira dragão. Bom para quem gosta de bater forte.', '#ff8a3d', 'biped', ['flame', 'curl'], ['#ff8a3d', '#c9531f', '#ffd59a', '#ffcf4a']], ['Criatura 007', 'Água', 'Aguenta muita pancada e cura com a água. Bom para quem joga em grupo.', '#5aa9ff', 'biped', ['shell', 'curl'], ['#7cc6ff', '#a0673a', '#ffe2a8', '#5aa9ff']], ['Criatura 001', 'Planta', 'Prende, envenena e cansa o inimigo. Bom para quem gosta de estratégia.', '#6be08f', 'quad', ['bulb', 'spots'], ['#6fd1b0', '#3a9a80', '#b5f0dc', '#4caf50']], ['Criatura 025', 'Elétrico', 'O mais rápido. Paralisa e foge antes de levar o troco.', '#ffd23f', 'biped', ['ears', 'cheeks', 'zig'], ['#ffd84a', '#c99a00', '#ffe98a', '#ff5c5c']]];
+    var s = S[st.i];
+    return {
+      glow: s[3] + '40', ring: s[3], name: s[0], tag: 'Parceiro inicial · ' + s[1], desc: s[2], cr: cr(s[4], s[5], s[6], false),
+      prev: function () { self.setState({ i: (st.i + 3) % 4 }); }, next: function () { self.setState({ i: (st.i + 1) % 4 }); },
+      dots: S.map(function (x, i) { return { c: i === st.i ? x[3] : 'rgba(255,255,255,.3)', w: i === st.i ? '28px' : '10px', pick: function () { self.setState({ i: i }); } }; }),
+      tabs: ['Entrar', 'Criar conta'].map(function (l, i) { return { label: l, cls: i === st.tab ? 'tab on' : 'tab', pick: function () { self.setState({ tab: i }); } }; }),
+      isLogin: st.tab === 0, isNew: st.tab === 1, title: st.tab === 0 ? 'Bem-vindo de volta' : 'Primeira vez?', sub: st.tab === 0 ? 'Entre com a sua conta do Tamer Online.' : 'Crie a conta no site e volte.',
+      news: [['Festival das Lanternas', 'Evento até domingo · fichas e chapéu novo', 'linear-gradient(160deg,#ffc08a,#c9601a)'], ['Atualização 0.4', 'Captura, evolução por pedra e Bestiário', 'linear-gradient(160deg,#8fd0ff,#2f7fd6)'], ['Torneio de pesca', 'Sábado às 15h no Lago Azul', 'linear-gradient(160deg,#9ff4ff,#1f9ac8)']].map(function (n) { return { t: n[0], d: n[1], c: n[2] }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

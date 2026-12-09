@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Login modelo B</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#c7d2ec}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 12px 'JetBrains Mono',monospace;color:#08101f}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-300px)}}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.cl{animation:drift 60s linear infinite}
+.press{animation:blink 1.8s ease-in-out infinite}
+.card{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.sw{animation:sway 4s ease-in-out infinite}
+.in{height:52px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:10px;padding:0 14px;font:500 17px Barlow,sans-serif;color:#dbe1ee}
+.in.f{border-color:#ffcf4a;box-shadow:0 0 0 3px rgba(255,207,74,.2)}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: linear-gradient(180deg, #ff9a6b 0%, #ffcf8a 30%, #9ad0e8 31%, #5fa6d0 60%, #2a5a8a 100%)">
+<svg width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0">
+<circle cx="1180" cy="230" r="110" fill="#fff3c8" opacity=".85"></circle>
+<g class="cl" fill="rgba(255,255,255,.35)"><ellipse cx="300" cy="140" rx="160" ry="26"></ellipse><ellipse cx="900" cy="90" rx="200" ry="30"></ellipse><ellipse cx="1500" cy="170" rx="170" ry="24"></ellipse><ellipse cx="1900" cy="120" rx="170" ry="24"></ellipse></g>
+<path d="M0 420 L160 300 L300 380 L470 250 L640 360 L820 270 L1000 380 L1180 290 L1380 360 L1600 300 L1600 900 L0 900Z" fill="#6a7aa8" opacity=".8"></path>
+<path d="M0 520 C220 470 420 500 640 480 C860 460 1040 520 1260 500 C1420 486 1520 500 1600 490 L1600 900 L0 900Z" fill="#3f8a6a"></path>
+<path d="M980 540 C1060 470 1180 450 1300 470 C1420 490 1480 540 1600 520 L1600 900 L900 900Z" fill="#2c6a52"></path>
+<path d="M0 640 C300 600 600 630 900 610 C1200 590 1400 620 1600 610 L1600 900 L0 900Z" fill="#24543f"></path>
+</svg>
+<div class="sw" style="position: absolute; left: 1150px; top: 330px"><svg width="220" height="220" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6,9,18,.85))"></div>
+<div style="position: absolute; left: 50%; top: 110px; transform: translateX(-50%); text-align: center">
+<div style="font: 700 140px Teko, sans-serif; line-height: .75; letter-spacing: .03em; color: #fff; text-shadow: 0 6px 0 #1d1500, 0 12px 40px rgba(0,0,0,.4)">TAMER</div>
+<div style="font: 700 52px Teko, sans-serif; letter-spacing: .5em; color: #ffcf4a; text-shadow: 0 3px 0 #1d1500; margin-top: 6px; padding-left: .5em">ONLINE</div>
+</div>
+<sc-if value="{{intro}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{go}}" class="press" style="position: absolute; left: 50%; top: 640px; transform: translateX(-50%); border: 0; background: transparent; color: #fff; font: 700 30px Teko, sans-serif; letter-spacing: .2em; cursor: pointer; text-shadow: 0 2px 8px #000">APERTE QUALQUER BOTÃO</button>
+</sc-if>
+<sc-if value="{{form}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="position: absolute; left: 50%; top: 440px; width: 460px; padding: 26px; box-sizing: border-box; border-radius: 24px; background: rgba(9,14,30,.86); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(6px); display: flex; flex-direction: column; gap: 12px">
+<div class="in f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffcf4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg>evando@email.com</div>
+<div class="in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93a3c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg>••••••••••<span style="margin-left: auto; font-size: 13px; color: #4ee3ff">mostrar</span></div>
+<div style="display: flex; justify-content: space-between; font: 600 13px Barlow, sans-serif; color: #c7d2ec"><span style="display: flex; gap: 8px; align-items: center"><span style="width: 18px; height: 18px; border-radius: 5px; background: #ffcf4a"></span>Lembrar de mim</span><span style="color: #4ee3ff">Esqueci a senha</span></div>
+<button type="button" style="height: 54px; border-radius: 14px; border: 0; background: #ffcf4a; color: #1d1500; font: 700 19px Barlow, sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer"><span class="key" style="background: #1d1500; color: #ffcf4a">A</span>Entrar</button>
+<span style="text-align: center; font-size: 13px; color: #93a3c7">Ainda não tem conta? <span style="color: #4ee3ff">Crie no site</span> (tamerOnline.com.br)</span>
+</div>
+</sc-if>
+<div style="position: absolute; left: 30px; bottom: 22px; display: flex; gap: 18px; font: 600 13px Barlow, sans-serif; color: #c7d2ec"><span style="display: flex; gap: 6px; align-items: center"><span style="width: 9px; height: 9px; border-radius: 50%; background: #6be08f"></span>Servidores online</span><span>Português (BR)</span><span>Opções</span><span>Sair</span></div>
+<div style="position: absolute; right: 30px; bottom: 22px; font: 700 11px 'JetBrains Mono', monospace; color: #93a3c7">versão 0.4 · teste fechado</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startIntro":{"editor":"boolean","default":false,"section":"Prévia"},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { form: null }; }
+  renderVals() {
+    var self = this;
+
+    var PARTS = ['biped', 'quad', 'bird', 'flame', 'curl', 'zig', 'shell', 'ears', 'cheeks', 'bulb', 'bigEars', 'ratTail', 'teeth', 'spots', 'scarfB', 'scarfQ'];
+    function cr(body, parts, pal, scarf) {
+      var on = {}; on[body] = 1; parts.forEach(function (p) { on[p] = 1; });
+      if (scarf) on[body === 'quad' ? 'scarfQ' : 'scarfB'] = 1;
+      var d = {}; PARTS.forEach(function (p) { d[p] = on[p] ? 'inline' : 'none'; });
+      return { d: d, main: pal[0], dark: pal[1], belly: pal[2], accent: pal[3] || pal[1] };
+    }
+
+    var f = this.state.form === null ? !(this.props.startIntro ?? false) : this.state.form;
+    return { intro: !f, form: f, go: function () { self.setState({ form: true }); }, cr: cr('biped', ['flame', 'curl'], ['#ff8a3d', '#c9531f', '#ffd59a', '#ffcf4a'], false) };
+  }
+}
+</script>
+</body>
+</html>

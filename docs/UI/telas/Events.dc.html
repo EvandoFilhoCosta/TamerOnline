@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Eventos e login de 7 dias</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.win{position:absolute;left:50%;top:50%;width:1400px;height:800px;transform:translate(-50%,-50%);border-radius:28px;background:rgba(9,14,30,.96);border:1px solid rgba(78,227,255,.3);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;animation:popIn .22s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes popIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.ev{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:14px;border:0;background:transparent;color:#c7d2ec;font:600 15px Barlow,sans-serif;cursor:pointer;text-align:left;box-sizing:border-box}
+.ev.on{background:rgba(255,207,74,.1);color:#fff;box-shadow:inset 3px 0 0 #ffcf4a}
+.ev i{width:40px;height:40px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center}
+.ev .dot{width:9px;height:9px;border-radius:50%;background:#ff5c7a;margin-left:auto}
+.day{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#141d38,#0c1328);box-sizing:border-box}
+.day .ic{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -8px 12px rgba(0,0,0,.3)}
+.day.got{opacity:.55}
+.day.got .ck{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(6,9,18,.45)}
+.day.today{border-color:#ffcf4a;box-shadow:0 0 0 3px rgba(255,207,74,.25),0 0 30px rgba(255,207,74,.25);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px rgba(255,207,74,.4),0 0 40px rgba(255,207,74,.45)}}
+.day.big{grid-column:span 2;background:linear-gradient(160deg,rgba(255,207,74,.18),rgba(181,140,255,.14)),#0c1328}
+.task{display:grid;grid-template-columns:minmax(0,1fr) 120px 110px;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);font:600 15px Barlow,sans-serif}
+.bar{height:7px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar b{display:block;height:100%}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border-radius:10px;border:0;font:700 13px Barlow,sans-serif;cursor:pointer}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.popped{animation:pop .35s cubic-bezier(.2,.9,.3,1.4) both}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: linear-gradient(170deg, #3f7a4a, #1f4030)">
+<div style="position: absolute; inset: 0; background: rgba(4,6,14,.55)"></div>
+<div class="win">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 300px; padding: 26px 16px; box-sizing: border-box; background: rgba(255,255,255,.02); border-right: 1px solid rgba(255,255,255,.07); display: flex; flex-direction: column; gap: 6px">
+<span style="font: 700 44px Teko, sans-serif; text-transform: uppercase; line-height: .8; padding: 0 8px 12px">Eventos</span>
+<sc-for list="{{evs}}" as="e" hint-placeholder-count="5"><button type="button" class="{{e.cls}}" onClick="{{e.pick}}"><i style="background: {{e.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#08101f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{e.icon}}"></path></svg></i><span style="display: flex; flex-direction: column; gap: 2px"><span>{{e.name}}</span><span style="font-size: 12px; color: #93a3c7">{{e.when}}</span></span><span class="dot" style="display: {{e.dot}}"></span></button></sc-for>
+<span class="lbl" style="margin-top: auto; padding: 0 8px; letter-spacing: .06em">Abre sozinha no primeiro login do dia · tecla F4 ou ícone de presente no HUD</span>
+</div>
+<button type="button" style="position: absolute; right: 22px; top: 22px; display: flex; gap: 8px; align-items: center; border: 0; background: transparent; color: #c7d2ec; font: 600 15px Barlow, sans-serif; cursor: pointer"><span class="key" style="background: #ff6b6b; border-radius: 50%">B</span>Fechar</button>
+
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 340px; top: 30px; right: 40px; display: flex; flex-direction: column; gap: 6px">
+<span class="lbl" style="color: #ffcf4a">Recompensa de entrada · semana 3</span>
+<span style="font: 700 60px Teko, sans-serif; text-transform: uppercase; line-height: .8">Entre 7 dias, ganhe tudo</span>
+<span style="font-size: 16px; color: #c7d2ec">Não precisa ser seguido: cada dia que você entrar vale o próximo prêmio. Renova toda segunda às 6h.</span>
+</div>
+<div style="position: absolute; left: 340px; top: 180px; right: 40px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+<div class="{{d.cls}}">
+<span class="lbl" style="color: {{d.lc}}">{{d.label}}</span>
+<div class="ic {{d.pop}}" style="background: {{d.bg}}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{d.icon}}"></path></svg></div>
+<span style="font: 700 15px Barlow, sans-serif; text-align: center">{{d.name}}</span>
+<span style="font: 600 12px Barlow, sans-serif; color: #93a3c7">{{d.qty}}</span>
+<sc-if value="{{d.got}}" hint-placeholder-val="{{ false }}"><span class="ck"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6be08f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="position: absolute; left: 340px; right: 40px; top: 430px; display: flex; align-items: center; gap: 20px">
+<button type="button" onClick="{{claim}}" style="display: flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 14px; border: 0; background: #ffcf4a; color: #1d1500; font: 700 18px Barlow, sans-serif; cursor: pointer; opacity: {{claimOp}}"><span class="key" style="background: #1d1500; color: #ffcf4a; border-radius: 50%">A</span>{{claimLabel}}</button>
+<span style="font-size: 15px; color: #c7d2ec">{{claimNote}}</span>
+</div>
+<div style="position: absolute; left: 340px; right: 40px; top: 520px; display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">Outras coisas de hoje</span>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="3"><div class="task"><span>{{t.name}}</span><div style="display: flex; flex-direction: column; gap: 4px"><div class="bar"><b style="width: {{t.pct}}; background: {{t.c}}"></b></div><span style="font: 700 11px 'JetBrains Mono', monospace; color: #93a3c7">{{t.prog}}</span></div><span style="font: 600 13px Barlow, sans-serif; color: {{t.c}}; text-align: right">{{t.reward}}</span></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isOther}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 300px; top: 0; right: 0; height: 320px; background: {{ev.art}}; overflow: hidden"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(9,14,30,.96))"></div></div>
+<div style="position: absolute; left: 340px; top: 170px; right: 40px; display: flex; flex-direction: column; gap: 6px">
+<span class="lbl" style="color: {{ev.c}}">{{ev.kind}} · {{ev.when}}</span>
+<span style="font: 700 66px Teko, sans-serif; text-transform: uppercase; line-height: .8; text-shadow: 0 4px 20px rgba(0,0,0,.5)">{{ev.name}}</span>
+<span style="font-size: 17px; color: #dbe1ee; max-width: 760px">{{ev.desc}}</span>
+</div>
+<div style="position: absolute; left: 340px; top: 370px; width: 560px; display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">Como participar</span>
+<sc-for list="{{ev.steps}}" as="s" hint-placeholder-count="3"><div style="display: flex; gap: 12px; align-items: center; font: 600 15px Barlow, sans-serif"><span style="width: 28px; height: 28px; border-radius: 9px; background: {{ev.c}}; color: #08101f; display: flex; align-items: center; justify-content: center; font: 700 14px Teko, sans-serif; flex: none">{{s.n}}</span>{{s.t}}</div></sc-for>
+<a href="Map.dc.html" style="align-self: flex-start; margin-top: 8px; display: flex; gap: 8px; align-items: center; padding: 12px 18px; border-radius: 12px; background: {{ev.c}}; color: #08101f; font: 700 15px Barlow, sans-serif; text-decoration: none">Ver no mapa</a>
+</div>
+<div style="position: absolute; left: 940px; top: 370px; right: 40px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">Prêmios</span>
+<sc-for list="{{ev.rewards}}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.07); font: 600 14px Barlow, sans-serif"><span style="color: #c7d2ec">{{r.k}}</span><span style="color: {{r.c}}">{{r.v}}</span></div></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ev: 0, got: 3, claimed: false }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var I = { gift: 'M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1', moon: 'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z', boss: 'M12 3l3 5 6-2-2 7 2 5H3l2-5-2-7 6 2z', fish: 'M3 12c4-6 12-6 16 0-4 6-12 6-16 0zM19 12l3-3v6zM8 11h.01', star: 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z' };
+    var EV = [
+      { name: 'Login de 7 dias', when: 'Renova em 4 dias', icon: I.gift, bg: '#ffcf4a', dot: true },
+      { name: 'Festival das Lanternas', when: 'Até domingo', icon: I.star, bg: '#ff9a4d', dot: true, kind: 'Evento de temporada', c: '#ff9a4d', art: 'radial-gradient(circle at 20% 40%, rgba(255,180,90,.7) 0 6%, transparent 7%), radial-gradient(circle at 60% 30%, rgba(255,140,90,.7) 0 5%, transparent 6%), radial-gradient(circle at 85% 55%, rgba(255,207,74,.7) 0 4%, transparent 5%), linear-gradient(180deg, #2a1640, #6a2a3a)',
+        desc: 'Lanternas espalhadas pela Cidade Inicial. Acenda todas, troque fichas por itens do festival e veja a queima de fogos às 21h.', steps: ['Ache as lanternas no mapa (ícone laranja)', 'Aperte A perto de cada uma para acender', 'Troque as fichas com a organizadora na praça'], rewards: [['Lanterna para a casa', '9 lanternas', '#ff9a4d'], ['Chapéu de festival', '30 fichas', '#ff9a4d'], ['Ficha de evento', 'por lanterna', '#ffcf4a']] },
+      { name: 'Chefe do mundo', when: 'Hoje às 20h', icon: I.boss, bg: '#ff6b3d', dot: false, kind: 'Todo dia', c: '#ff6b3d', art: 'radial-gradient(ellipse at 70% 60%, rgba(255,110,60,.8), transparent 50%), linear-gradient(180deg, #3a1414, #120708)',
+        desc: 'O Dragão de Brasa aparece na Cratera Rubra. Qualquer um pode lutar; quem mais ajudar ganha mais.', steps: ['Esteja na Cratera Rubra às 20h', 'Ataque em grupo ou sozinho', 'O prêmio vai pelo correio para todos que causaram dano'], rewards: [['1º ao 10º', 'Baú lendário', '#ffb547'], ['Participar', 'Baú raro', '#5aa9ff'], ['Chance rara', 'Ovo do dragão', '#b58cff']] },
+      { name: 'Torneio de pesca', when: 'Sábado', icon: I.fish, bg: '#5aa9ff', dot: false, kind: 'Fim de semana', c: '#5aa9ff', art: 'radial-gradient(ellipse at 50% 80%, rgba(120,200,255,.6), transparent 60%), linear-gradient(180deg, #1a4a7a, #0d2a48)',
+        desc: 'Pesque no Lago Azul por 1 hora. O maior peixe do servidor vence.', steps: ['Leve uma vara e iscas', 'Pesque no Lago Azul entre 15h e 16h', 'O ranking aparece na hora'], rewards: [['1º lugar', 'Vara de ouro', '#ffcf4a'], ['Top 50', 'Título “Pescador”', '#5aa9ff'], ['Todos', '200 moedas', '#ffcf4a']] },
+      { name: 'Noite da lua cheia', when: 'Em 3 dias', icon: I.moon, bg: '#c8a8ff', dot: false, kind: 'Evento raro', c: '#c8a8ff', art: 'radial-gradient(circle at 75% 35%, #f2f0ff 0 7%, rgba(200,168,255,.4) 8%, transparent 25%), linear-gradient(180deg, #120a24, #1a2a4a)',
+        desc: 'Por uma noite, espécies raras e brilhantes aparecem mais na Floresta Verde.', steps: ['Das 22h às 2h', 'Floresta Verde', 'Chance de brilhante maior'], rewards: [['Brilhante', 'chance ×2', '#c8a8ff'], ['Espécie rara', 'só nesta noite', '#c8a8ff']] }
+    ];
+    var D = [['Poção ×10', '#c7a6ff', I.gift, 'linear-gradient(160deg,#c7a6ff,#7c4ce0)'], ['1.000 moedas', '#ffcf4a', I.star, 'linear-gradient(160deg,#ffe58a,#d7a21a)'], ['Great Orb ×5', '#5aa9ff', I.gift, 'linear-gradient(160deg,#8fb6ff,#2f5fd6)'], ['Reviver ×2', '#ffcf4a', I.star, 'linear-gradient(160deg,#ffe58a,#c98a12)'], ['Megafone simples', '#ff9a4d', I.gift, 'linear-gradient(160deg,#ffc08a,#c9601a)'], ['Ultra Orb ×3', '#ffcf4a', I.gift, 'linear-gradient(160deg,#ffe78a,#3a3a48)'], ['Baú semanal: 10 diamantes + chapéu', '#b58cff', I.gift, 'linear-gradient(160deg,#cdb2ff,#7442d6)']];
+    var g = st.got + (st.claimed ? 1 : 0), today = st.got;
+    var e = EV[st.ev];
+    return {
+      evs: EV.map(function (x, i) { return { name: x.name, when: x.when, icon: x.icon, bg: x.bg, dot: x.dot && !(i === 0 && st.claimed) ? 'block' : 'none', cls: i === st.ev ? 'ev on' : 'ev', pick: function () { self.setState({ ev: i }); } }; }),
+      isLogin: st.ev === 0, isOther: st.ev !== 0,
+      days: D.map(function (d, i) { var got = i < g, td = i === today && !st.claimed; return { label: 'Dia ' + (i + 1), lc: td ? '#ffcf4a' : '#93a3c7', name: d[0], qty: i === 6 ? 'o prêmio grande' : '', bg: d[3], icon: d[2],
+        cls: 'day' + (i === 6 ? ' big' : '') + (got ? ' got' : '') + (td ? ' today' : ''), got: got, pop: st.claimed && i === today ? 'popped' : '' }; }),
+      claim: function () { if (!st.claimed) self.setState({ claimed: true }); },
+      claimLabel: st.claimed ? 'Pego hoje' : 'Pegar o dia ' + (today + 1), claimOp: st.claimed ? .5 : 1,
+      claimNote: st.claimed ? 'Volte amanhã para o dia ' + (today + 2) + '. Os itens foram para a mochila.' : 'Mochila cheia? O prêmio vai para o correio.',
+      tasks: [['Derrotar 20 selvagens', 14, 20, '+1 ficha de evento', '#ff9a4d'], ['Capturar 2 criaturas', 1, 2, '300 moedas', '#ffcf4a'], ['Fazer 1 masmorra', 0, 1, '+50 XP do passe', '#4ee3ff']].map(function (t) { return { name: t[0], pct: Math.round(t[1] / t[2] * 100) + '%', prog: t[1] + '/' + t[2], reward: t[3], c: t[4] }; }),
+      ev: e.kind ? { name: e.name, when: e.when, kind: e.kind, c: e.c, art: e.art, desc: e.desc, steps: e.steps.map(function (s, i) { return { n: String(i + 1), t: s }; }), rewards: e.rewards.map(function (r) { return { k: r[0], v: r[1], c: r[2] }; }) } : { name: '', when: '', kind: '', c: '', art: '', desc: '', steps: [], rewards: [] }
+    };
+  }
+}
+</script>
+</body>
+</html>

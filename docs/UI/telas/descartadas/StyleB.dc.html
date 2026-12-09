@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Modelo B · Aventura</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Alegreya+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.scene{position:absolute;inset:0;background:radial-gradient(ellipse 230px 140px at 1230px 640px,#4c8fb8 0 58%,#3a6f95 59% 64%,#d9c48c 65% 69%,transparent 70%),linear-gradient(118deg,transparent 0 40%,#c9a46a 40% 46.5%,transparent 46.5%),radial-gradient(circle,#6aa84f 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#5e9f4a,#467f39)}
+.tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 38% 34%,#6bb35a 0 22%,#3c7a32 55%,#2a5a24 100%);box-shadow:18px 22px 0 rgba(30,30,10,.35)}
+.wood{background:linear-gradient(180deg,#4a3220,#2e1f12);border:3px solid #1c1209;box-shadow:inset 0 0 0 2px #c8962e,inset 0 0 0 4px #1c1209,0 10px 22px rgba(0,0,0,.45)}
+.parch{background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 80% 70%,rgba(120,80,30,.12),transparent 50%),#ecd9ad;color:#2a1c10;border:2px solid #8a6420;box-shadow:inset 0 0 18px rgba(120,80,30,.35),0 8px 18px rgba(0,0,0,.4)}
+.cz{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.04em}
+.rv{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b8,#c8962e 60%,#6b4a12)}
+.bar{height:9px;border-radius:2px;background:#24170c;border:1px solid #8a6420;overflow:hidden}
+.bar i{display:block;height:100%}
+.med{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #c8962e,0 0 0 5px #24170c,inset 0 -6px 8px rgba(0,0,0,.35)}
+.slot{position:relative;width:62px;height:62px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#5a3e26,#2a1b0e);border:2px solid #1c1209;box-shadow:inset 0 0 0 2px #c8962e,inset 0 -8px 12px rgba(0,0,0,.4)}
+.slot b{position:absolute;width:10px;height:10px;border:2px solid #f0d27a}
+.plq{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);min-width:20px;padding:1px 6px;box-sizing:border-box;text-align:center;font:800 11px 'Alegreya Sans',sans-serif;color:#2a1c10;background:linear-gradient(180deg,#f0d27a,#c8962e);border:1px solid #6b4a12;border-radius:3px}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: 'Alegreya Sans', Georgia, sans-serif; color: #f4e7c8; background: #467f39">
+<div class="scene"></div>
+<div class="tree" style="width: 150px; height: 150px; left: 300px; top: 30px"></div>
+<div class="tree" style="width: 120px; height: 120px; left: 470px; top: 150px"></div>
+<div class="tree" style="width: 170px; height: 170px; left: 1310px; top: 230px"></div>
+<div class="tree" style="width: 140px; height: 140px; left: 560px; top: 600px"></div>
+<div style="position: absolute; left: 700px; top: 440px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #5a4a3a, #241a10); box-shadow: 0 0 0 3px #f0d27a"></div>
+<div style="position: absolute; left: 760px; top: 402px; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb36b, #d2561a)"></div>
+<div style="position: absolute; left: 940px; top: 320px; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #d9b07a, #9a6b3c); box-shadow: 0 0 0 3px #b23a2e, 0 0 16px 4px rgba(178,58,46,.55)"></div>
+<div style="position: absolute; left: 878px; top: 250px; width: 162px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div class="parch cz" style="padding: 4px 18px; font-size: 13px; clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%, 8% 50%)">Criatura 016 selvagem</div>
+<div class="bar" style="width: 110px; height: 7px"><i style="width: 64%; background: linear-gradient(90deg, #3f8f4f, #6bb35a)"></i></div>
+</div>
+
+<div style="position: absolute; left: 22px; top: 20px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{party}}" as="p" hint-placeholder-count="2">
+<div class="wood" style="position: relative; width: 230px; padding: 8px 12px; border-radius: 8px; display: flex; gap: 10px; align-items: center">
+<div class="med" style="width: 34px; height: 34px; background: {{p.grad}}"></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span class="cz" style="font-size: 13px; color: #f0d27a">{{p.name}}</span><div class="bar" style="height: 6px"><i style="width: {{p.hp}}; background: linear-gradient(90deg, #3f8f4f, #6bb35a)"></i></div></div>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; right: 24px; top: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="position: relative; width: 176px; height: 176px; border-radius: 50%; background: radial-gradient(ellipse 34px 22px at 114px 118px, #4c8fb8 0 60%, transparent 62%), linear-gradient(118deg, transparent 0 42%, #c9a46a 42% 50%, transparent 50%), #5e9f4a; box-shadow: 0 0 0 5px #c8962e, 0 0 0 9px #24170c, 0 12px 26px rgba(0,0,0,.5)">
+<div style="position: absolute; left: 80px; top: 74px; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 20px solid #f0d27a"></div>
+<span class="cz" style="position: absolute; left: 81px; top: -2px; font-size: 14px; color: #f0d27a; text-shadow: 0 1px 2px #000">N</span>
+</div>
+<div class="parch cz" style="padding: 5px 16px; font-size: 13px; border-radius: 4px">Rota 1 · Floresta Verde</div>
+<div class="parch" style="width: 260px; box-sizing: border-box; padding: 12px 14px; border-radius: 6px; display: flex; flex-direction: column; gap: 6px">
+<span class="cz" style="font-size: 12px; color: #8a2a1a">Missão</span>
+<span style="font: 800 16px 'Alegreya Sans', sans-serif">Selvagens agitados</span>
+<span style="font-size: 14px">Derrote selvagens agressivos · 3 de 5</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; opacity: {{m.op}}">
+<div class="med" style="background: {{m.grad}}; box-shadow: {{m.ring}}"></div>
+<div class="wood" style="width: 150px; padding: 5px 10px; border-radius: 6px; display: flex; flex-direction: column; gap: 4px"><span class="cz" style="font-size: 12.5px; color: {{m.nameColor}}">{{m.name}}</span><div class="bar" style="height: 5px"><i style="width: {{m.hp}}; background: {{m.hpc}}"></i></div></div>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 50%; bottom: 16px; width: 700px; height: 250px; transform: translateX(-50%)">
+<div class="wood" style="position: absolute; left: 0; right: 0; bottom: 58px; height: 96px; border-radius: 14px"></div>
+<span class="rv" style="left: 10px; bottom: 140px"></span><span class="rv" style="right: 10px; bottom: 140px"></span><span class="rv" style="left: 10px; bottom: 68px"></span><span class="rv" style="right: 10px; bottom: 68px"></span>
+<div style="position: absolute; left: 26px; bottom: 75px; display: flex; gap: 12px">
+<sc-for list="{{left}}" as="s" hint-placeholder-count="3"><div class="slot"><b style="left: 2px; top: 2px; border-right: 0; border-bottom: 0"></b><b style="right: 2px; top: 2px; border-left: 0; border-bottom: 0"></b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{s.c}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg><span class="plq">{{s.k}}</span></div></sc-for>
+</div>
+<div style="position: absolute; right: 26px; bottom: 75px; display: flex; gap: 12px">
+<sc-for list="{{right}}" as="s" hint-placeholder-count="3"><div class="slot"><b style="left: 2px; top: 2px; border-right: 0; border-bottom: 0"></b><b style="right: 2px; top: 2px; border-left: 0; border-bottom: 0"></b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{s.c}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg><span class="plq">{{s.k}}</span></div></sc-for>
+</div>
+<div style="position: absolute; left: 50%; bottom: 50px; width: 170px; height: 170px; transform: translateX(-50%)">
+<svg width="170" height="170" viewBox="0 0 200 200" style="position: absolute; inset: 0"><circle cx="100" cy="100" r="96" fill="#24170c"></circle><circle cx="100" cy="100" r="90" fill="none" stroke="#c8962e" stroke-width="6"></circle><path d="M100 184 A84 84 0 0 1 100 16" fill="none" stroke="#5a1e16" stroke-width="12"></path><path d="M100 184 A84 84 0 0 1 100 16" fill="none" stroke="#c0392b" stroke-width="12" pathLength="100" stroke-dasharray="74 100"></path><path d="M100 184 A84 84 0 0 0 100 16" fill="none" stroke="#1d2f55" stroke-width="12"></path><path d="M100 184 A84 84 0 0 0 100 16" fill="none" stroke="#3a6fb0" stroke-width="12" pathLength="100" stroke-dasharray="62 100"></path><path d="M100 4l8 12h-16zM100 196l8-12h-16zM4 100l12-8v16zM196 100l-12-8v16z" fill="#f0d27a"></path></svg>
+<div style="position: absolute; left: 35px; top: 35px; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #fff1d0 0 8%, #ffb36b 30%, #d2561a 70%, #7a2a0c 100%); box-shadow: inset 0 -12px 20px rgba(0,0,0,.4), inset 0 8px 14px rgba(255,255,255,.3)"></div>
+</div>
+<div class="cz" style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); font-size: 16px; color: #f0d27a; text-shadow: 0 2px 2px #000">Criatura 004</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 0 60px">
+<div style="display: flex; gap: 10px">
+<sc-for list="{{utils}}" as="u" hint-placeholder-count="2"><div class="slot" style="width: 44px; height: 44px"><div style="width: 22px; height: 22px; border-radius: 50%; background: {{u.bg}}"></div><span class="plq" style="bottom: -9px; font-size: 10px">{{u.k}}</span></div></sc-for>
+</div>
+<div style="display: flex; gap: 10px">
+<sc-for list="{{utils2}}" as="u" hint-placeholder-count="2"><div class="slot" style="width: 44px; height: 44px"><div style="width: 22px; height: 22px; border-radius: 50%; background: {{u.bg}}"></div><span class="plq" style="bottom: -9px; font-size: 10px">{{u.k}}</span></div></sc-for>
+</div>
+</div>
+</div>
+
+<div style="position: absolute; right: 24px; bottom: 26px; display: flex; gap: 10px">
+<sc-for list="{{sys}}" as="s" hint-placeholder-count="3"><div class="wood" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0d27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg><span class="plq" style="position: static; transform: none">{{s.k}}</span></div></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var I = { claw: 'M6 18 14 6M10 20l8-12M14 21l6-9', fire: 'M12 3c1 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.4 2.9C11 8.3 11 5.8 12 3z', smoke: 'M4 15a4 4 0 0 1 4-4 5 5 0 0 1 9 1 3 3 0 0 1 3 3 3 3 0 0 1-3 3H8a4 4 0 0 1-4-3z', fang: 'M5 6c2 4 2 8 1 13M19 6c-2 4-2 8-1 13M5 6h14', wave: 'M3 12c3-4 6-4 9 0s6 4 9 0' };
+    var team = [['Criatura 004', 'radial-gradient(circle at 40% 35%, #ffb36b, #d2561a)', 74, true], ['Criatura 001', 'radial-gradient(circle at 40% 35%, #8fe08a, #2f7a3a)', 100], ['Criatura 007', 'radial-gradient(circle at 40% 35%, #8fd0ff, #2f6fb6)', 46], ['Criatura 025', 'radial-gradient(circle at 40% 35%, #ffe78a, #c99a00)', 88], ['Criatura 016', 'radial-gradient(circle at 40% 35%, #d9c7a6, #8a6a4a)', 20], ['Criatura 019', 'radial-gradient(circle at 40% 35%, #8a8a90, #3a3a40)', 0]];
+    var mv = [['1', '#f0e2c0', I.claw], ['2', '#ff9a4d', I.fire], ['3', '#f0e2c0', I.smoke], ['4', '#ff9a4d', I.fang], ['5', '#c3b6ff', I.wave], ['6', '#ff9a4d', I.fire]].map(function (m) { return { k: m[0], c: m[1], icon: m[2] }; });
+    return {
+      party: [['Ana', 'radial-gradient(circle at 40% 35%, #8fd0ff, #2f6fb6)', '82%'], ['Leo', 'radial-gradient(circle at 40% 35%, #8fe08a, #2f7a3a)', '35%']].map(function (p) { return { name: p[0], grad: p[1], hp: p[2] }; }),
+      team: team.map(function (t) { return { name: t[0], grad: t[1], hp: t[2] + '%', hpc: t[2] > 50 ? 'linear-gradient(90deg,#3f8f4f,#6bb35a)' : t[2] > 20 ? 'linear-gradient(90deg,#b8862e,#e0b04a)' : 'linear-gradient(90deg,#8a2a1a,#c0392b)', op: t[2] === 0 ? .55 : 1, nameColor: t[3] ? '#f0d27a' : '#f4e7c8', ring: t[3] ? '0 0 0 3px #f0d27a, 0 0 0 5px #24170c, 0 0 18px rgba(240,210,122,.6)' : '0 0 0 3px #8a6420, 0 0 0 5px #24170c' }; }),
+      left: mv.slice(0, 3), right: mv.slice(3),
+      utils: [{ k: 'Q', bg: 'radial-gradient(circle at 40% 30%, #ff9a9a, #b23a2e)' }, { k: 'R', bg: 'radial-gradient(circle at 40% 30%, #c7a6ff, #6a3fc0)' }],
+      utils2: [{ k: 'F', bg: 'radial-gradient(circle at 40% 30%, #8fe08a, #2f7a3a)' }, { k: '+', bg: 'rgba(255,255,255,.08)' }],
+      sys: [{ k: 'I', icon: 'M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2' }, { k: 'M', icon: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14' }, { k: 'Esc', icon: 'M4 7h16M4 12h16M4 17h16' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

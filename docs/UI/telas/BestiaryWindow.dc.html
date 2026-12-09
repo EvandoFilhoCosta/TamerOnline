@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bestiário em janela</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.scene{position:absolute;inset:0;background:linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.wild{position:absolute;border:0;background:transparent;padding:0;cursor:pointer}
+.win{position:absolute;right:40px;top:60px;width:560px;height:780px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,#c0283a 0 92px,rgba(9,14,30,.97) 92px);border:3px solid #8a1424;box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden;animation:winIn .25s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes winIn{from{opacity:0;transform:translateX(30px) scale(.97)}to{opacity:1;transform:none}}
+.ty{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:4px 10px;border-radius:999px;color:#08101f}
+.st{display:grid;grid-template-columns:96px minmax(0,1fr) 36px;gap:10px;align-items:center;font:600 13px Barlow,sans-serif}
+.st i{height:7px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;display:block}
+.st i b{display:block;height:100%}
+.tab{flex:1;border:0;background:transparent;color:#c7d2ec;font:600 14px Barlow,sans-serif;padding:8px;border-radius:10px;cursor:pointer}
+.tab.on{background:rgba(255,255,255,.1);color:#fff}
+@keyframes beam{0%{transform:translateY(-60px);opacity:0}20%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.beam{position:absolute;left:-20px;right:-20px;height:4px;background:linear-gradient(90deg,transparent,#4ee3ff,transparent);box-shadow:0 0 14px #4ee3ff;animation:beam 1.4s ease-in-out infinite}
+@keyframes newIn{0%{transform:translate(-50%,-20px);opacity:0}100%{transform:translate(-50%,0);opacity:1}}
+.new{position:absolute;left:50%;top:26px;transform:translateX(-50%);padding:10px 18px;border-radius:14px;background:rgba(9,14,30,.92);border:1px solid #ffcf4a;display:flex;gap:10px;align-items:center;animation:newIn .4s cubic-bezier(.2,.9,.3,1.3) both}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div style="position: absolute; left: 420px; top: 470px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55)"></div>
+<sc-for list="{{wilds}}" as="w" hint-placeholder-count="3">
+<button type="button" class="wild" onClick="{{w.pick}}" style="left: {{w.x}}; top: {{w.y}}" aria-label="{{w.name}}">
+<div style="position: relative; width: 110px; height: 110px"><svg width="110" height="110" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg><span style="display: {{w.scan}}; position: absolute; inset: 0; overflow: hidden; border-radius: 50%"><span class="beam" style="top: 50%"></span></span></div>
+<span style="display: block; font: 700 13px Barlow, sans-serif; text-shadow: 0 1px 3px #000">{{w.label}}</span>
+</button>
+</sc-for>
+<svg width="1600" height="900" style="position: absolute; inset: 0; pointer-events: none"><path d="{{beamPath}}" fill="none" stroke="#4ee3ff" stroke-width="3" stroke-dasharray="6 8" opacity=".8"></path></svg>
+<sc-if value="{{isNew}}" hint-placeholder-val="{{ true }}"><div class="new"><svg width="22" height="22" viewBox="0 0 24 24" fill="#ffcf4a"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"></path></svg><span style="display: flex; flex-direction: column"><span class="lbl" style="color: #ffcf4a">Novo registro no Bestiário</span><span style="font: 700 16px Barlow, sans-serif">{{d.name}} · +50 XP do treinador</span></span></div></sc-if>
+
+<div class="win">
+<div style="position: absolute; left: 22px; top: 18px; display: flex; gap: 10px; align-items: center"><span style="width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c9f8ff, #4ee3ff 50%, #1f7aa8); box-shadow: 0 0 0 4px #fff, 0 0 18px #4ee3ff"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff6b6b"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #ffcf4a"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #6be08f"></span></div>
+<div style="position: absolute; right: 22px; top: 28px; display: flex; gap: 8px; align-items: center; font: 600 14px Barlow, sans-serif"><span class="key" style="background: #ff6b6b">B</span>Fechar</div>
+<div style="position: absolute; left: 22px; right: 22px; top: 110px; display: flex; gap: 18px; align-items: center">
+<div style="position: relative; width: 170px; height: 170px; border-radius: 22px; background: radial-gradient(circle, {{d.glow}}, rgba(255,255,255,.03) 70%); border: 1px solid rgba(255,255,255,.1); flex: none; display: flex; align-items: center; justify-content: center"><svg width="150" height="150" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></div>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span class="lbl">Nº {{d.no}} · {{d.kind}}</span>
+<span style="font: 700 52px Teko, sans-serif; text-transform: uppercase; line-height: .8">{{d.name}}</span>
+<div style="display: flex; gap: 6px"><sc-for list="{{d.types}}" as="t" hint-placeholder-count="2"><span class="ty" style="background: {{t.c}}">{{t.n}}</span></sc-for></div>
+<span style="display: flex; gap: 8px; align-items: center; font: 600 13px Barlow, sans-serif; color: {{d.stC}}"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{d.stC}}"></span>{{d.st}}</span>
+</div>
+</div>
+<div style="position: absolute; left: 22px; right: 22px; top: 304px; display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255,255,255,.04)"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div style="position: absolute; left: 22px; right: 22px; top: 360px; bottom: 90px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{tab.info}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 15px; line-height: 1.55; color: #dbe1ee">{{d.desc}}</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{d.facts}}" as="f" hint-placeholder-count="3"><div style="padding: 10px; border-radius: 12px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; gap: 2px"><span class="lbl" style="letter-spacing: .06em">{{f.k}}</span><span style="font: 600 20px Teko, sans-serif">{{f.v}}</span></div></sc-for></div>
+<span class="lbl">Onde aparece</span>
+<sc-for list="{{d.where}}" as="w" hint-placeholder-count="2"><span style="font: 600 14px Barlow, sans-serif; display: flex; gap: 8px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4ee3ff"></span>{{w.t}}</span></sc-for>
+</sc-if>
+<sc-if value="{{tab.fight}}" hint-placeholder-val="{{ false }}">
+<span class="lbl">Leva mais dano de</span><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{d.weak}}" as="t" hint-placeholder-count="3"><span class="ty" style="background: {{t.c}}">{{t.n}} ×2</span></sc-for></div>
+<span class="lbl">Leva menos dano de</span><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{d.res}}" as="t" hint-placeholder-count="3"><span class="ty" style="background: {{t.c}}; opacity: .8">{{t.n}} ×½</span></sc-for></div>
+<span class="lbl" style="margin-top: 4px">Atributos base</span>
+<sc-for list="{{d.stats}}" as="s" hint-placeholder-count="6"><div class="st"><span style="color: #c7d2ec">{{s.k}}</span><i><b style="width: {{s.p}}; background: {{s.c}}"></b></i><span style="font: 700 12px 'JetBrains Mono', monospace; text-align: right">{{s.v}}</span></div></sc-for>
+</sc-if>
+<sc-if value="{{tab.cap}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px; border-radius: 14px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; gap: 8px"><span class="lbl">Chance de captura agora</span><div style="display: flex; align-items: baseline; gap: 10px"><span style="font: 700 46px Teko, sans-serif; line-height: .9; color: {{d.capC}}">{{d.cap}}</span><span style="font-size: 13px; color: #93a3c7">com Capture Orb · vida dele em {{d.hp}}</span></div><span style="font-size: 13px; color: #c7d2ec">Great Orb: {{d.cap2}} · Ultra Orb: {{d.cap3}}. Paralisado ou dormindo ajuda.</span></div>
+<span class="lbl">Seus registros</span>
+<sc-for list="{{d.mine}}" as="m" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.07); font: 600 14px Barlow, sans-serif"><span style="color: #93a3c7">{{m.k}}</span><span>{{m.v}}</span></div></sc-for>
+</sc-if>
+</div>
+<div style="position: absolute; left: 22px; right: 22px; bottom: 22px; display: flex; gap: 10px">
+<a href="Bestiário.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; border-radius: 14px; background: #ffcf4a; color: #1d1500; font: 700 16px Barlow, sans-serif; text-decoration: none"><span class="key" style="background: #1d1500; color: #ffcf4a">Y</span>Abrir o Bestiário completo</a>
+</div>
+</div>
+<div style="position: absolute; left: 40px; top: 30px; max-width: 520px; padding: 12px 14px; border-radius: 14px; background: rgba(9,14,30,.85); font-size: 13px; line-height: 1.5; color: #c7d2ec">Clique numa criatura para escanear. A janela abre primeiro, com o essencial e sem pausar o jogo; o Bestiário completo abre pelo Y ou pelo menu Start.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 0, tab: 0, seen: { 1: true, 2: true } }; }
+  renderVals() {
+    var self = this, st = this.state;
+
+    var PARTS = ['biped', 'quad', 'bird', 'flame', 'curl', 'zig', 'shell', 'ears', 'cheeks', 'bulb', 'bigEars', 'ratTail', 'teeth', 'spots', 'scarfB', 'scarfQ'];
+    function cr(body, parts, pal, scarf) {
+      var on = {}; on[body] = 1; parts.forEach(function (p) { on[p] = 1; });
+      if (scarf) on[body === 'quad' ? 'scarfQ' : 'scarfB'] = 1;
+      var d = {}; PARTS.forEach(function (p) { d[p] = on[p] ? 'inline' : 'none'; });
+      return { d: d, main: pal[0], dark: pal[1], belly: pal[2], accent: pal[3] || pal[1] };
+    }
+
+    var TY = { fire: ['Fogo', '#ff8a3d'], water: ['Água', '#5aa9ff'], grass: ['Planta', '#6be08f'], poison: ['Venenoso', '#c98bff'], electric: ['Elétrico', '#ffd23f'], ground: ['Terra', '#d9b06b'], rock: ['Pedra', '#b8a06a'], flying: ['Voador', '#b9c8ff'], psychic: ['Psíquico', '#ff6b9a'], ice: ['Gelo', '#9fe6ff'], bug: ['Inseto', '#a8c84a'], normal: ['Normal', '#d6c8a8'], fighting: ['Lutador', '#d4554a'], steel: ['Aço', '#b8c4d6'], fairy: ['Fada', '#ffb0d0'], dragon: ['Dragão', '#a99bff'] };
+    var W = [
+      { name: 'Criatura 025', no: '025', kind: 'Criatura rato', t: ['electric'], body: 'biped', parts: ['ears', 'cheeks', 'zig'], pal: ['#ffd84a', '#c99a00', '#ffe98a', '#ff5c5c'], x: 760, y: 250, hp: '64%', desc: 'Guarda eletricidade nas bochechas e solta faíscas quando está nervoso. Anda em grupo na Floresta Verde.', facts: [['Altura', '0,4 m'], ['Peso', '6,0 kg'], ['Raridade', 'Incomum']], where: ['Floresta Verde · de dia', 'Rota 2 · raro'], weak: ['ground'], res: ['electric', 'flying', 'steel'], stats: [['Vida', 35], ['Ataque', 55], ['Defesa', 40], ['At. esp.', 50], ['Def. esp.', 50], ['Velocidade', 90]], cap: [38, 52, 70], mine: [['Capturados', '1'], ['Vistos', '14'], ['Brilhante', 'não']] },
+      { name: 'Criatura 019', no: '019', kind: 'Criatura rato', t: ['normal'], body: 'quad', parts: ['bigEars', 'ratTail', 'teeth'], pal: ['#a37ad6', '#6a4a9a', '#efe2c8', '#ffb3c7'], x: 1000, y: 470, hp: '100%', desc: 'Rói tudo o que encontra. Muito comum nas rotas; vive em qualquer lugar onde há comida.', facts: [['Altura', '0,3 m'], ['Peso', '3,5 kg'], ['Raridade', 'Comum']], where: ['Rota 1 · dia e noite', 'Cidade Inicial · perto do lixo'], weak: ['fighting'], res: [], stats: [['Vida', 30], ['Ataque', 56], ['Defesa', 35], ['At. esp.', 25], ['Def. esp.', 35], ['Velocidade', 72]], cap: [62, 80, 92], mine: [['Capturados', '1'], ['Vistos', '41'], ['Brilhante', 'não']] },
+      { name: 'Criatura 001', no: '001', kind: 'Criatura semente', t: ['grass', 'poison'], body: 'quad', parts: ['bulb', 'spots'], pal: ['#6fd1b0', '#3a9a80', '#b5f0dc', '#4caf50'], x: 580, y: 640, hp: '22%', desc: 'Nasce com uma semente nas costas, que cresce junto com ele e guarda energia do sol.', facts: [['Altura', '0,7 m'], ['Peso', '6,9 kg'], ['Raridade', 'Rara']], where: ['Floresta Verde · campo de flores', 'Presente do professor'], weak: ['fire', 'ice', 'flying', 'psychic'], res: ['water', 'electric', 'grass', 'fighting', 'fairy'], stats: [['Vida', 45], ['Ataque', 49], ['Defesa', 49], ['At. esp.', 65], ['Def. esp.', 65], ['Velocidade', 45]], cap: [24, 38, 55], mine: [['Capturados', '1'], ['Vistos', '3'], ['Brilhante', 'não']] }
+    ];
+    var w = W[st.sel], isNew = !st.seen[st.sel] || st.sel === 0 && !st.seen.x;
+    function ty(k) { return { n: TY[k][0], c: TY[k][1] }; }
+    return {
+      wilds: W.map(function (x, i) { return { name: x.name, x: x.x + 'px', y: x.y + 'px', label: i === st.sel ? 'escaneando…' : x.name, scan: i === st.sel ? 'block' : 'none', cr: cr(x.body, x.parts, x.pal, false), pick: function () { var s = Object.assign({}, st.seen); s[st.sel] = true; self.setState({ sel: i, tab: 0, seen: s }); } }; }),
+      beamPath: 'M440 490 L' + (w.x + 55) + ' ' + (w.y + 55),
+      isNew: !st.seen[st.sel],
+      tabs: ['Informações', 'Combate', 'Captura'].map(function (l, i) { return { label: l, cls: i === st.tab ? 'tab on' : 'tab', pick: function () { self.setState({ tab: i }); } }; }),
+      tab: { info: st.tab === 0, fight: st.tab === 1, cap: st.tab === 2 },
+      d: { no: w.no, kind: w.kind, name: w.name, glow: TY[w.t[0]][1] + '55', types: w.t.map(ty), st: st.sel === 2 ? 'Capturado · registrado' : 'Visto · ainda não capturado', stC: st.sel === 2 ? '#6be08f' : '#ffcf4a', desc: w.desc,
+        facts: w.facts.map(function (f) { return { k: f[0], v: f[1] }; }), where: w.where.map(function (t) { return { t: t }; }), weak: w.weak.map(ty), res: w.res.map(ty),
+        stats: w.stats.map(function (s) { return { k: s[0], v: String(s[1]), p: Math.round(s[1] / 1.2) + '%', c: TY[w.t[0]][1] }; }),
+        cap: w.cap[0] + '%', cap2: w.cap[1] + '%', cap3: w.cap[2] + '%', capC: w.cap[0] > 50 ? '#6be08f' : w.cap[0] > 30 ? '#ffcf4a' : '#ff8f8f', hp: w.hp, mine: w.mine.map(function (m) { return { k: m[0], v: m[1] }; }) },
+      cr: cr(w.body, w.parts, w.pal, false)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>HUD do chefe da guilda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.floor{position:absolute;inset:0;background:radial-gradient(ellipse 600px 320px at 800px 420px,rgba(255,110,60,.22),transparent 70%),linear-gradient(rgba(255,140,90,.06) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,140,90,.06) 1px,transparent 1px) 0 0/64px 64px,radial-gradient(ellipse at 50% 50%,#3a1414,#120708 75%)}
+.glass{background:linear-gradient(180deg,rgba(16,24,46,.86),rgba(8,12,26,.9));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.35)}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.bar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+.on .dmg{animation:rise 2.6s ease-out infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(8px) scale(.7)}10%{opacity:1;transform:translateY(0) scale(1.15)}70%{opacity:1;transform:translateY(-30px) scale(1)}100%{opacity:0;transform:translateY(-46px)}}
+.sk{position:relative;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#1a2442,#0d1428);box-shadow:inset 0 -3px 0 #ff9a4d,0 0 0 1px rgba(255,255,255,.08)}
+.k{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:5px;background:#0b1224;border:1px solid #3c4b74;font:700 9px 'JetBrains Mono',monospace;color:#e8eefc;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div class="{{animCls}}" style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #120708">
+<div class="floor"></div>
+<div style="position: absolute; left: 680px; top: 230px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #ffb36b, #c2302a 55%, #4a0a12); box-shadow: 0 0 0 5px rgba(255,92,122,.75), 0 0 90px rgba(255,110,60,.6)"></div>
+<div class="dmg" style="position: absolute; left: 930px; top: 250px; font: 700 52px Teko, sans-serif; color: #ffa04a; text-shadow: 0 2px 0 rgba(0,0,0,.6)">2.480!</div>
+<div class="dmg" style="position: absolute; left: 640px; top: 210px; font: 700 34px Teko, sans-serif; color: #e7ecf6; text-shadow: 0 2px 0 rgba(0,0,0,.6); animation-delay: .9s">612</div>
+<sc-for list="{{allies}}" as="a" hint-placeholder-count="9"><div style="position: absolute; left: {{a.x}}; top: {{a.y}}; width: 28px; height: 28px; border-radius: 50%; background: {{a.c}}; box-shadow: 0 0 0 2px rgba(255,255,255,.4)"></div></sc-for>
+
+<div style="position: absolute; left: 50%; top: 16px; transform: translateX(-50%); width: 760px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 12px"><span style="font: 600 32px Teko, sans-serif; text-transform: uppercase; line-height: 1; text-shadow: 0 2px 8px #000">Dragão de Brasa</span><span class="lbl" style="color: #ff9aa9">Chefe da guilda · vida da semana inteira</span></div>
+<div style="position: relative; width: 760px; height: 18px; border-radius: 10px; background: rgba(8,12,26,.9); box-shadow: 0 0 0 2px rgba(255,92,122,.5); overflow: hidden"><div style="position: absolute; inset: 0 auto 0 0; width: 38%; background: linear-gradient(90deg, #ff5c7a, #ff8a5c)"></div><div style="position: absolute; inset: 0 auto 0 0; width: 41%; background: rgba(255,255,255,.22)"></div></div>
+<div style="display: flex; gap: 16px; font: 700 11px 'JetBrains Mono', monospace; color: #c7d2ec"><span>38% da vida</span><span style="color: #ffcf4a">sua tentativa acaba em 1:42</span><span>8 da guilda lutando</span></div>
+</div>
+
+<div class="glass" style="position: absolute; left: 22px; top: 18px; width: 270px; padding: 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 6px">
+<span class="lbl">Seu dano nesta tentativa</span>
+<span style="font: 700 48px Teko, sans-serif; line-height: .9; color: #4ee3ff">22.800</span>
+<span style="font-size: 13px; color: #c7d2ec">Tentativa 2 de 3 hoje · melhor da semana: 31.400</span>
+<div class="bar" style="height: 6px"><i style="width: 57%; background: #4ee3ff"></i></div>
+</div>
+
+<div class="glass" style="position: absolute; right: 22px; top: 18px; width: 300px; padding: 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px">
+<span class="lbl">Dano da guilda · ao vivo</span>
+<sc-for list="{{rank}}" as="r" hint-placeholder-count="6"><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) 70px; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 8px; background: {{r.bg}}"><span style="font: 700 18px Teko, sans-serif; color: {{r.c}}">{{r.pos}}</span><div style="display: flex; flex-direction: column; gap: 3px"><span style="font: 700 13px Barlow, sans-serif">{{r.name}}</span><div class="bar" style="height: 4px"><i style="width: {{r.pct}}; background: {{r.bar}}"></i></div></div><span style="font: 700 11px 'JetBrains Mono', monospace; text-align: right">{{r.v}}</span></div></sc-for>
+</div>
+
+<div class="glass" style="position: absolute; left: 22px; top: 190px; width: 270px; padding: 12px 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 6px">
+<span class="lbl" style="color: #ffcf4a">Próximo golpe do chefe</span>
+<span style="font: 700 15px Barlow, sans-serif">Chuva de Brasas em 4 s</span>
+<span style="font-size: 13px; color: #c7d2ec">Área grande: troque para uma criatura de Água ou Pedra.</span>
+</div>
+
+<div class="glass" style="position: absolute; left: 22px; bottom: 22px; width: 380px; padding: 10px 12px; border-radius: 14px; display: flex; flex-direction: column; gap: 5px; font-size: 13px">
+<div><span style="color: #c8a8ff; font-weight: 700">[Guilda] Rafa:</span> foquem nas costas quando ele voar</div>
+<div><span style="color: #c8a8ff; font-weight: 700">[Guilda] Ana:</span> Criatura 007 na frente!</div>
+<div style="color: #ffcf4a">[Sistema] A guilda passou de 60% de dano na semana.</div>
+</div>
+
+<div class="glass" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 26px">
+<sc-for list="{{skills}}" as="s" hint-placeholder-count="6"><div class="sk"><span class="k">{{s.k}}</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff9a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></div></sc-for>
+</div>
+
+<sc-if value="{{result}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(6,8,16,.6)"></div>
+<div class="glass" style="position: absolute; left: 50%; top: 50%; width: 600px; transform: translate(-50%, -50%); box-sizing: border-box; padding: 28px; border-radius: 26px; border-color: rgba(255,207,74,.5); display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center">
+<span class="lbl" style="color: #ffcf4a">Tempo esgotado</span>
+<span style="font: 700 60px Teko, sans-serif; text-transform: uppercase; line-height: .8">Fim da tentativa</span>
+<span style="font-size: 16px; color: #dbe1ee">Você causou <b style="color: #4ee3ff">31.400</b> de dano. Novo recorde da semana!</span>
+<span style="font-size: 15px; color: #c7d2ec">+160 pontos de guilda · +80 XP da guilda · você está em 3º na guilda</span>
+<span style="font-size: 14px; color: #93a3c7">Quando a guilda derrotar o chefe, todos que lutaram recebem os prêmios pelo correio.</span>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"result":{"editor":"boolean","default":false,"section":"Prévia"},"animate":{"editor":"boolean","default":true,"section":"Prévia"},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var P = [['600px', '520px', '#5a6890'], ['560px', '440px', '#8fd0ff'], ['980px', '510px', '#8fe08a'], ['1020px', '420px', '#ffb0d0'], ['520px', '300px', '#ffe78a'], ['1060px', '300px', '#c8d6ff'], ['760px', '560px', '#ffb36b'], ['880px', '580px', '#d6a8ff']];
+    var R = [['1', 'Leo', '48.200', 100], ['2', 'Rafa', '41.900', 87], ['3', 'Você', '22.800', 47], ['4', 'Ana', '19.300', 40], ['5', 'Bia', '18.100', 38], ['6', 'Duda', '9.600', 20]];
+    var fire = 'M12 3c1 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.4 2.9C11 8.3 11 5.8 12 3z', claw = 'M6 18 14 6M10 20l8-12M14 21l6-9';
+    return {
+      animCls: (this.props.animate ?? true) ? 'on' : '', result: this.props.result ?? false,
+      allies: P.map(function (p) { return { x: p[0], y: p[1], c: p[2] }; }),
+      rank: R.map(function (r, i) { var me = r[1] === 'Você'; return { pos: r[0], name: r[1], v: r[2], pct: r[3] + '%', c: i === 0 ? '#ffcf4a' : '#c7d2ec', bar: me ? '#4ee3ff' : '#ff8a5c', bg: me ? 'rgba(78,227,255,.12)' : 'transparent' }; }),
+      skills: ['1', '2', '3', '4', '5', '6'].map(function (k, i) { return { k: k, icon: i % 2 ? fire : claw }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

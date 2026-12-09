@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mochila completa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#c7d2ec;font:600 14px Barlow,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip b{font:700 11px 'JetBrains Mono',monospace;color:#93a3c7}
+.chip.on{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500}
+.chip.on b{color:#5a4300}
+.cell{position:relative;width:88px;height:88px;box-sizing:border-box;border-radius:16px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:opacity .2s}
+.qty{position:absolute;right:7px;bottom:5px;font:700 13px 'JetBrains Mono',monospace;color:#fff;text-shadow:0 1px 2px #000}
+.rb{position:absolute;left:7px;top:7px;width:8px;height:8px;border-radius:50%}
+.act{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#f1f3f8;font:600 15px Barlow,sans-serif;cursor:pointer;text-align:left}
+.act.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07);font:600 14px Barlow,sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 15% 0%, rgba(78,227,255,.1), transparent 50%), #0b0f1a">
+<div style="position: absolute; left: 60px; top: 48px; display: flex; align-items: baseline; gap: 18px">
+<div style="font: 700 54px Teko, sans-serif; text-transform: uppercase; line-height: .8">Mochila</div>
+<span class="lbl">{{capacity}} · tudo num lugar só</span>
+</div>
+<div style="position: absolute; right: 60px; top: 46px; display: flex; align-items: center; gap: 26px">
+<div style="display: flex; align-items: center; gap: 10px"><div style="width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffe58a, #e0a800); box-shadow: inset 0 0 0 3px #b98a00"></div><span style="font: 600 28px Teko, sans-serif; letter-spacing: .04em">12.480</span><span class="lbl">moedas</span></div>
+<a href="Start.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #c7d2ec; font: 600 15px Barlow, sans-serif"><span class="pad" style="background: #ff6b6b">B</span>Voltar ao menu</a>
+</div>
+
+<div style="position: absolute; left: 60px; top: 108px; right: 60px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span class="pad" style="background: #c9d3ea; border-radius: 7px">LB</span>
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="10"><button type="button" class="{{f.cls}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.n}}</b></button></sc-for>
+<span class="pad" style="background: #c9d3ea; border-radius: 7px">RB</span>
+</div>
+
+<div style="position: absolute; left: 60px; top: 172px; width: 970px; display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{boxes}}" as="b" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ee3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="font: 600 22px Teko, sans-serif; text-transform: uppercase; line-height: 1">{{b.name}}</span><span class="lbl">{{b.count}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{b.cells}}" as="c" hint-placeholder-count="10">
+<button type="button" class="cell" onClick="{{c.pick}}" aria-label="{{c.name}}" style="border: {{c.border}}; box-shadow: {{c.shadow}}; opacity: {{c.op}}">
+<sc-if value="{{c.has}}" hint-placeholder-val="{{ true }}">
+<div style="width: 54px; height: 54px; border-radius: 14px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -6px 10px rgba(0,0,0,.3)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.icon}}"></path></svg></div>
+<span class="rb" style="background: {{c.rc}}"></span>
+<span class="qty">{{c.qty}}</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 1070px; top: 172px; width: 470px; height: 640px; box-sizing: border-box; padding: 24px; border-radius: 22px; background: rgba(9,14,30,.82); border: 1px solid {{sel.border}}; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 16px; align-items: center">
+<div style="width: 96px; height: 96px; border-radius: 24px; flex: none; background: {{sel.bg}}; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -10px 16px rgba(0,0,0,.3), 0 0 30px {{sel.glow}}"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{sel.icon}}"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font: 600 34px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{sel.name}}</span>
+<span class="lbl" style="color: {{sel.color}}">{{sel.meta}}</span>
+</div>
+</div>
+<div style="font-size: 15px; line-height: 1.5; color: #c7d2ec">{{sel.desc}}</div>
+<div>
+<div class="row"><span style="color: #93a3c7">Quantidade</span><span>{{sel.qty}}</span></div>
+<div class="row"><span style="color: #93a3c7">Vínculo</span><span>{{sel.bind}}</span></div>
+<div class="row"><span style="color: #93a3c7">Valor de venda</span><span>{{sel.value}}</span></div>
+<div class="row"><span style="color: #93a3c7">Lugar</span><span>{{sel.where}}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto">
+<button type="button" class="act main"><span class="pad" style="background: #6be08f">A</span>{{sel.action}}</button>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" class="act"><span class="pad" style="background: #ffd23f">Y</span>Pôr no atalho</button>
+<button type="button" class="act"><span class="pad" style="background: #5aa9ff">X</span>Mover para…</button>
+<button type="button" class="act"><span class="pad" style="background: #c9d3ea; border-radius: 7px">RT</span>Dividir</button>
+<button type="button" class="act"><span class="pad" style="background: #c9d3ea; border-radius: 7px">LT</span>Descartar</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{ false }}">
+<div style="margin: auto; text-align: center; color: #93a3c7; font-size: 15px">Espaço vazio. Escolha um item para ver os detalhes.</div>
+</sc-if>
+</div>
+<div style="position: absolute; left: 60px; bottom: 40px; font-size: 14px; color: #93a3c7">Itens que não couberem na bolsa vão para o correio. As mochilas guardam itens enquanto ficam na bolsa.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: 0, box: 0, slot: 2 }; }
+  renderVals() {
+    var self = this;
+    var I = {
+      potion: 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', revive: 'M12 3l2 5h5l-4 3.5 1.5 5.5L12 14l-4.5 3 1.5-5.5L5 8h5z',
+      ball: 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', stone: 'M12 3l7 6-3 11H8L5 9z',
+      berry: 'M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 9c0-3 2-5 5-5', bag: 'M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2',
+      map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14', claw: 'M6 18 14 6M10 20l8-12M14 21l6-9', shield: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z',
+      spray: 'M9 8h6v12H9zM10 8V5h4v3M16 6h3M16 9l2 1', heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+      crystal: 'M12 2l5 6-5 14-5-14zM7 8h10', star: 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z',
+      disc: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z', feather: 'M20 4C11 4 6 9 5 19M5 19l5-5M9 9h6M8 13h5',
+      key: 'M8 14a4 4 0 1 1 3.5-6H21v3h-2v3h-3v-3h-4.5A4 4 0 0 1 8 14z', hat: 'M4 16h16M7 16c0-5 2-9 5-9s5 4 5 9', rope: 'M7 4c5 0 5 4 0 4s-5 4 0 4 5 4 0 4-5 4 0 4'
+    };
+    var RAR = { c: ['Comum', '#c9d1e0'], i: ['Incomum', '#6be08f'], r: ['Raro', '#5aa9ff'], e: ['Épico', '#b58cff'], l: ['Lendário', '#ffb547'] };
+    var CAT = [['all', 'Tudo'], ['cons', 'Consumíveis'], ['ball', 'Bolas'], ['stone', 'Pedras'], ['gear', 'Módulos'], ['tm', 'TMs'], ['mat', 'Materiais'], ['look', 'Visual'], ['key', 'Itens-chave'], ['pack', 'Mochilas']];
+    var CATNAME = { cons: 'Consumível', ball: 'Bola', stone: 'Pedra de evolução', gear: 'Módulo', tm: 'TM', mat: 'Material', look: 'Visual', key: 'Item-chave', pack: 'Mochila' };
+    function it(n, cat, r, icon, bg, q, desc, bind, value, action) { return { name: n, cat: cat, r: r, icon: icon, bg: bg, qty: q, desc: desc, bind: bind || 'Negociável', value: value, action: action || 'Usar' }; }
+    var G = { purple: 'linear-gradient(160deg,#c7a6ff,#7c4ce0)', pink: 'linear-gradient(160deg,#ffb0d0,#e04c8c)', gold: 'linear-gradient(160deg,#ffe58a,#d7a21a)', blue: 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', lime: 'linear-gradient(160deg,#c3f08a,#5f9a2f)', red: 'linear-gradient(160deg,#ff8a8a,#d42c36)', navy: 'linear-gradient(160deg,#8fb6ff,#2f5fd6)', green: 'linear-gradient(160deg,#8fe08a,#2f9a47)', fire: 'linear-gradient(160deg,#ffb36b,#e9531a)', epic: 'linear-gradient(160deg,#cdb2ff,#7442d6)', rare: 'linear-gradient(160deg,#8fc0ff,#2f5fd6)', gray: 'linear-gradient(160deg,#9aa6c4,#4b5674)', wood: 'linear-gradient(160deg,#d9b07a,#8a5a2c)', teal: 'linear-gradient(160deg,#9fe6ff,#2f9ab8)', yellow: 'linear-gradient(160deg,#ffe78a,#e0a800)', ultra: 'linear-gradient(160deg,#ffe78a,#3a3a48)' };
+    var boxes = [
+      { name: 'Bolsa', size: 20, items: [
+        it('Poção', 'cons', 'c', I.potion, G.purple, 5, 'Recupera 50 de vida de uma criatura.', '', '20'), it('Super Poção', 'cons', 'i', I.potion, G.pink, 2, 'Recupera 120 de vida de uma criatura.', '', '60'),
+        it('Reviver', 'cons', 'r', I.revive, G.gold, 2, 'Acorda uma criatura desmaiada com metade da vida. Tem recarga própria e não funciona na ranqueada.', '', '150'), it('Éter', 'cons', 'c', I.potion, G.blue, 3, 'Recupera 30 de energia de uma criatura.', '', '40'),
+        it('Antídoto', 'cons', 'c', I.potion, G.lime, 3, 'Tira o envenenamento.', '', '15'), it('Capture Orb', 'ball', 'c', I.ball, G.red, 12, 'Lance numa criatura selvagem enfraquecida para tentar capturá-la.', '', '10', 'Equipar no lançamento'),
+        it('Great Orb', 'ball', 'i', I.ball, G.navy, 4, 'Chance maior de captura.', '', '30', 'Equipar no lançamento'), it('Baga Oran', 'cons', 'c', I.berry, G.green, 8, 'A criatura come sozinha quando a vida cai abaixo da metade.', '', '8', 'Dar a uma criatura'),
+        it('Pedra do Fogo', 'stone', 'r', I.stone, G.fire, 1, 'Faz certas criaturas do tipo Fogo evoluírem, se o treinador tiver o nível pedido.', 'Personagem', '500', 'Usar numa criatura'), it('Garra da Brasa Antiga', 'gear', 'e', I.claw, G.epic, 1, 'Módulo de Garra · T3. +38 Ataque, +4% chance de crítico. Conjunto Brasa Antiga.', '', '900', 'Equipar numa criatura'),
+        it('Escama de Casca', 'gear', 'r', I.shield, G.rare, 1, 'Módulo de Escama · T2. +22 Defesa.', '', '320', 'Equipar numa criatura'), it('Repelente', 'cons', 'c', I.spray, G.gray, 2, 'Criaturas selvagens fracas não atacam por 2 minutos.', '', '25'),
+        it('Mochila pequena', 'pack', 'c', I.bag, G.wood, 1, 'Guarda até 7 itens enquanto fica na bolsa.', '', '50', 'Abrir'), it('Mochila de viagem', 'pack', 'i', I.bag, G.wood, 1, 'Guarda até 20 itens enquanto fica na bolsa.', '', '400', 'Abrir'),
+        it('Mapa da Região', 'key', 'i', I.map, G.teal, 1, 'Mostra a região no mapa expandido.', 'Conta', '—', 'Abrir o mapa')] },
+      { name: 'Mochila pequena', size: 7, items: [
+        it('Poção', 'cons', 'c', I.potion, G.purple, 10, 'Recupera 50 de vida de uma criatura.', '', '20'), it('Antídoto', 'cons', 'c', I.potion, G.lime, 5, 'Tira o envenenamento.', '', '15'),
+        it('Baga Oran', 'cons', 'c', I.berry, G.green, 6, 'A criatura come sozinha quando a vida cai abaixo da metade.', '', '8', 'Dar a uma criatura'), it('Corda de Fuga', 'cons', 'c', I.rope, G.wood, 1, 'Leva você de volta à entrada de uma caverna ou masmorra.', '', '30'),
+        it('Repelente', 'cons', 'c', I.spray, G.gray, 3, 'Criaturas selvagens fracas não atacam por 2 minutos.', '', '25')] },
+      { name: 'Mochila de viagem', size: 20, items: [
+        it('Pena de Criatura 016', 'mat', 'c', I.feather, G.gray, 14, 'Material comum. Vende no Mark ou serve para criar itens.', '', '3', 'Vender no Mark'), it('Cauda de Criatura 019', 'mat', 'c', I.claw, G.gray, 6, 'Material comum.', '', '4', 'Vender no Mark'),
+        it('Escama brilhante', 'mat', 'r', I.shield, G.teal, 2, 'Material raro, deixado por criaturas de Água.', '', '120', 'Vender no Mark'), it('Fragmento de cristal', 'mat', 'i', I.crystal, G.blue, 9, 'Cai na Caverna de Cristal.', '', '18', 'Vender no Mark'),
+        it('TM Lança-Chamas', 'tm', 'r', I.disc, G.fire, 1, 'Ensina Lança-Chamas a uma criatura compatível.', 'Personagem', '800', 'Ensinar'), it('Núcleo Rochoso', 'gear', 'i', I.heart, G.green, 1, 'Módulo de Núcleo · T1. +36 Vida.', '', '140', 'Equipar numa criatura'),
+        it('Cristal Arcano', 'gear', 'r', I.crystal, G.rare, 1, 'Módulo de Cristal · T2. +16 Energia, −3% recarga.', '', '360', 'Equipar numa criatura'), it('Emblema da Maré Profunda', 'gear', 'e', I.star, G.epic, 1, 'Módulo de Emblema · T3. +12% dano de Água. Conjunto Maré Profunda.', '', '880', 'Equipar numa criatura'),
+        it('Pedra da Água', 'stone', 'r', I.stone, G.blue, 1, 'Faz certas criaturas do tipo Água evoluírem.', 'Personagem', '500', 'Usar numa criatura'), it('Pedra do Trovão', 'stone', 'r', I.stone, G.yellow, 1, 'Faz certas criaturas do tipo Elétrico evoluírem.', 'Personagem', '500', 'Usar numa criatura'),
+        it('Chapéu de Explorador', 'look', 'i', I.hat, G.wood, 1, 'Libera o chapéu no seu visual. Pode ser tingido como quiser.', 'Conta', '—', 'Liberar no visual'), it('Chave de Cristal', 'key', 'r', I.key, G.teal, 1, 'Abre o baú final da Caverna de Cristal. Some ao sair da masmorra.', 'Personagem', '—', 'Ver a masmorra'),
+        it('Ultra Orb', 'ball', 'r', I.ball, G.ultra, 2, 'A melhor bola comum para capturas difíceis.', '', '80', 'Equipar no lançamento'), it('Hiper Poção', 'cons', 'r', I.potion, G.pink, 1, 'Recupera 200 de vida de uma criatura.', '', '120'),
+        it('Reviver Máximo', 'cons', 'e', I.revive, G.gold, 1, 'Acorda uma criatura desmaiada com a vida cheia.', '', '400')] }
+    ];
+    var f = CAT[this.state.filter][0];
+    var used = 0, total = 0, counts = {};
+    boxes.forEach(function (b) { used += b.items.length; total += b.size; b.items.forEach(function (x) { counts[x.cat] = (counts[x.cat] || 0) + 1; }); });
+    var cur = boxes[this.state.box].items[this.state.slot];
+    var out = boxes.map(function (b, bi) {
+      var cells = [];
+      for (var i = 0; i < b.size; i++) {
+        (function (k) {
+          var t = b.items[k], on = bi === self.state.box && k === self.state.slot, match = !t || f === 'all' || t.cat === f;
+          cells.push({ has: !!t, name: t ? t.name : 'Espaço vazio', icon: t ? t.icon : '', bg: t ? t.bg : '', qty: t && t.qty > 1 ? String(t.qty) : '', rc: t ? RAR[t.r][1] : 'transparent',
+            border: on ? '2px solid #ffcf4a' : t ? '1px solid ' + RAR[t.r][1] + '66' : '1px dashed rgba(255,255,255,.1)',
+            shadow: on ? '0 0 0 4px rgba(255,207,74,.22)' : 'none', op: match ? 1 : .18,
+            pick: function () { self.setState({ box: bi, slot: k }); } });
+        })(i);
+      }
+      return { name: b.name, count: b.items.length + '/' + b.size, cells: cells };
+    });
+    return {
+      capacity: used + ' de ' + total + ' espaços',
+      filters: CAT.map(function (c, i) { return { label: c[1], n: c[0] === 'all' ? String(used) : String(counts[c[0]] || 0), cls: i === self.state.filter ? 'chip on' : 'chip', pick: function () { self.setState({ filter: i }); } }; }),
+      boxes: out, hasSel: !!cur, noSel: !cur,
+      sel: cur ? { name: cur.name, meta: RAR[cur.r][0] + ' · ' + CATNAME[cur.cat], color: RAR[cur.r][1], border: RAR[cur.r][1] + '88', glow: RAR[cur.r][1] + '44', bg: cur.bg, icon: cur.icon, desc: cur.desc, qty: String(cur.qty), bind: cur.bind, value: cur.value === '—' ? 'Não vende' : cur.value + ' moedas', where: boxes[this.state.box].name + ' · espaço ' + (this.state.slot + 1), action: cur.action }
+        : { name: '', meta: '', color: '', border: 'rgba(78,227,255,.3)', glow: 'transparent', bg: '', icon: '', desc: '', qty: '', bind: '', value: '', where: '', action: '' }
+    };
+  }
+}
+</script>
+</body>
+</html>

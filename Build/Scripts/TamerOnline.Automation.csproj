@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    TamerOnline's Gauntlet test nodes (the acceptance battery, docs/pipeline/acceptance-battery.md, ADR-009).
+    UAT finds and compiles *.Automation.csproj under <Project>/Build (EpicGames.Build CompileScriptModules).
+    The engine path is the Launcher install from CLAUDE.md; set UE_ENGINE_DIR to override it.
+  -->
+  <PropertyGroup>
+    <UEEngineDir Condition="'$(UE_ENGINE_DIR)' != ''">$(UE_ENGINE_DIR)</UEEngineDir>
+    <UEEngineDir Condition="'$(UEEngineDir)' == ''">C:\Program Files\Epic Games\UE_5.8\Engine</UEEngineDir>
+  </PropertyGroup>
+  <Import Project="$(UEEngineDir)\Source\Programs\Shared\UnrealEngine.csproj.props" />
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>TamerOnline.Automation</RootNamespace>
+    <AssemblyName>TamerOnline.Automation</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <OutputPath>..\..\Binaries\DotNET\AutomationTool\AutomationScripts\TamerOnline</OutputPath>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(UEEngineDir)\Source\Programs\Shared\EpicGames.Core\EpicGames.Core.csproj" PrivateAssets="All">
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="$(UEEngineDir)\Source\Programs\UnrealBuildTool\UnrealBuildTool.csproj" PrivateAssets="All">
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="$(UEEngineDir)\Source\Programs\AutomationTool\AutomationUtils\AutomationUtils.Automation.csproj" PrivateAssets="All">
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="$(UEEngineDir)\Source\Programs\AutomationTool\Gauntlet\Gauntlet.Automation.csproj" PrivateAssets="All">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

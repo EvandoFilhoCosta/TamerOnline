@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Animações das janelas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.stage{position:relative;height:250px;border-radius:14px;overflow:hidden;background:linear-gradient(170deg,#3f7a4a,#24543a)}
+.win{position:absolute;background:rgba(9,14,30,.95);border:1px solid rgba(78,227,255,.4);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.b{padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f1f3f8;font:600 13px Barlow,sans-serif;cursor:pointer}
+.b.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500;font-weight:700}
+.spec{font:600 12px 'JetBrains Mono',monospace;color:#c7d2ec;line-height:1.6}
+.spec b{color:#ffcf4a;font-weight:700}
+@keyframes popIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.9)}70%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes popOut{to{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
+@keyframes dimIn{from{opacity:0}to{opacity:1}}
+@keyframes dimOut{to{opacity:0}}
+@keyframes sideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes sideOut{to{opacity:0;transform:translateX(20px)}}
+@keyframes tileIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tileOut{to{opacity:0;transform:translateY(8px)}}
+@keyframes toastIn{0%{opacity:0;transform:translateX(110%)}100%{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(40%)}}
+@keyframes timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes fly{0%{transform:translate(0,0) scale(1);opacity:1}70%{opacity:1}100%{transform:translate(170px,-150px) scale(.4);opacity:0}}
+@keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.25)}}
+@keyframes badge{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes shimmer{from{background-position:-200px 0}to{background-position:200px 0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.a-popIn{animation:popIn .2s cubic-bezier(.2,.9,.3,1.2) both}
+.a-popOut{animation:popOut .12s ease-in both}
+.a-dimIn{animation:dimIn .2s ease-out both}
+.a-dimOut{animation:dimOut .12s ease-in both}
+.a-sideIn{animation:sideIn .22s cubic-bezier(.2,.8,.2,1) both}
+.a-sideOut{animation:sideOut .14s ease-in both}
+.a-tileIn{animation:tileIn .26s cubic-bezier(.2,.8,.2,1) both}
+.a-tileOut{animation:tileOut .12s ease-in both}
+.a-toastIn{animation:toastIn .3s cubic-bezier(.2,.8,.2,1) both}
+.a-toastOut{animation:toastOut .18s ease-in both}
+.a-fly{animation:fly .7s cubic-bezier(.5,0,.7,1) both}
+.a-bump{animation:bump .3s ease-out .65s both}
+.a-badge{animation:badge .35s cubic-bezier(.2,.9,.3,1.4) .7s both}
+.a-fadeUp{animation:fadeUp .2s ease-out both}
+.press:active{transform:scale(.94)}
+.hov{transition:transform .14s,box-shadow .14s}
+.hov:hover{transform:translateY(-4px);box-shadow:0 0 0 2px #ffcf4a,0 10px 20px rgba(0,0,0,.4)}
+.tab{border:0;background:transparent;color:#c7d2ec;font:600 14px Barlow,sans-serif;padding:8px 14px;cursor:pointer}
+.sk{height:14px;border-radius:7px;background:linear-gradient(90deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.18) 40%,rgba(255,255,255,.06) 80%) 0 0/200px 100%;animation:shimmer 1.2s linear infinite}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 1000px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #0b0f1a">
+<div style="position: absolute; left: 40px; top: 30px; display: flex; align-items: baseline; gap: 16px"><span style="font: 700 50px Teko, sans-serif; text-transform: uppercase; line-height: .8">Animações das janelas</span><span class="lbl">clique nos botões para ver · abrir é suave, fechar é mais rápido</span></div>
+<div style="position: absolute; left: 40px; top: 96px; right: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 700 22px Teko, sans-serif; text-transform: uppercase">1 · Janela no meio</span><span style="display: flex; gap: 6px"><button type="button" class="b main" onClick="{{d1.open}}">Abrir</button><button type="button" class="b" onClick="{{d1.close}}">Fechar</button></span></div>
+<div class="stage">
+<sc-if value="{{d1.show}}" hint-placeholder-val="{{ true }}">
+<div class="{{d1.dim}}" style="position: absolute; inset: 0; background: rgba(4,6,14,.6)"></div>
+<div class="win {{d1.cls}}" style="left: 50%; top: 50%; width: 260px; padding: 16px; display: flex; flex-direction: column; gap: 8px"><span class="lbl" style="color: #ffcf4a">Confirmar</span><span style="font: 700 24px Teko, sans-serif; text-transform: uppercase; line-height: .9">Soltar Criatura 019?</span><span style="display: flex; gap: 6px"><span class="b main press">Sim</span><span class="b press">Não</span></span></div>
+</sc-if>
+</div>
+<div class="spec">Entrar: <b>200 ms</b> · some o fundo + cresce 90%→102%→100% (mola leve)<br>Sair: <b>120 ms</b> · encolhe para 96% e some<br>Usar em: confirmações, convites, compra grande</div>
+</div>
+
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 700 22px Teko, sans-serif; text-transform: uppercase">2 · Painel do lado</span><span style="display: flex; gap: 6px"><button type="button" class="b main" onClick="{{d2.open}}">Abrir</button><button type="button" class="b" onClick="{{d2.close}}">Fechar</button></span></div>
+<div class="stage">
+<sc-if value="{{d2.show}}" hint-placeholder-val="{{ true }}">
+<div class="win {{d2.cls}}" style="right: 14px; top: 14px; bottom: 14px; width: 190px; padding: 12px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 36px; gap: 6px; align-content: start"><span class="lbl" style="grid-column: 1 / -1">Mochila rápida</span><span style="border-radius: 8px; background: linear-gradient(160deg,#c7a6ff,#7c4ce0)"></span><span style="border-radius: 8px; background: linear-gradient(160deg,#ff8a8a,#d42c36)"></span><span style="border-radius: 8px; background: linear-gradient(160deg,#ffe58a,#d7a21a)"></span><span style="border-radius: 8px; background: rgba(255,255,255,.06)"></span><span style="border-radius: 8px; background: linear-gradient(160deg,#8fd0ff,#2f7fd6)"></span><span style="border-radius: 8px; background: rgba(255,255,255,.06)"></span></div>
+</sc-if>
+</div>
+<div class="spec">Entrar: <b>220 ms</b> · desliza 28 px da borda + aparece<br>Sair: <b>140 ms</b> · volta 20 px e some<br>Usar em: mochila rápida (I), detalhes, chat, grupo</div>
+</div>
+
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 700 22px Teko, sans-serif; text-transform: uppercase">3 · Menu Start</span><span style="display: flex; gap: 6px"><button type="button" class="b main" onClick="{{d3.open}}">Abrir</button><button type="button" class="b" onClick="{{d3.close}}">Fechar</button></span></div>
+<div class="stage">
+<sc-if value="{{d3.show}}" hint-placeholder-val="{{ true }}">
+<div class="{{d3.dim}}" style="position: absolute; inset: 0; background: rgba(6,9,18,.82); backdrop-filter: blur(4px)"></div>
+<div style="position: absolute; inset: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="8"><span class="{{d3.tile}}" style="animation-delay: {{t.delay}}; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: flex-end; padding: 8px; font: 700 13px Barlow, sans-serif">{{t.n}}</span></sc-for>
+</div>
+</sc-if>
+</div>
+<div class="spec">Fundo: <b>200 ms</b> escurece + desfoca o jogo<br>Botões: <b>260 ms</b> cada, sobem 14 px, um após o outro a cada <b>30 ms</b><br>Sair: <b>120 ms</b> tudo junto (sem fila)</div>
+</div>
+
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 700 22px Teko, sans-serif; text-transform: uppercase">4 · Aviso (toast)</span><span style="display: flex; gap: 6px"><button type="button" class="b main" onClick="{{d4.open}}">Mostrar</button><button type="button" class="b" onClick="{{d4.close}}">Fechar</button></span></div>
+<div class="stage">
+<sc-if value="{{d4.show}}" hint-placeholder-val="{{ true }}">
+<div class="win {{d4.cls}}" style="right: 14px; top: 14px; width: 250px; padding: 12px 14px 14px; overflow: hidden; display: flex; gap: 10px; border-color: #6be08f"><span style="width: 32px; height: 32px; border-radius: 9px; background: #6be08f; flex: none"></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font: 700 14px Barlow, sans-serif">Amizade aceita</span><span style="font-size: 12px; color: #c7d2ec">Ana agora é sua amiga.</span></span><span style="position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #6be08f; transform-origin: 0 50%; animation: timer 5s linear both"></span></div>
+</sc-if>
+</div>
+<div class="spec">Entrar: <b>300 ms</b> · vem da direita<br>Fica: <b>5 s</b> com a barrinha do tempo · passar o mouse pausa<br>Sair: <b>180 ms</b> · no máximo 3 na tela, o mais velho sai</div>
+</div>
+
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 700 22px Teko, sans-serif; text-transform: uppercase">5 · Trocar de aba</span><span class="lbl">clique nas abas</span></div>
+<div class="stage" style="background: #0e1428">
+<div style="position: relative; display: flex; padding: 12px 12px 0">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" class="tab" onClick="{{t.pick}}" style="color: {{t.c}}">{{t.label}}</button></sc-for>
+<span style="position: absolute; left: {{ul.x}}; bottom: -2px; width: {{ul.w}}; height: 3px; border-radius: 2px; background: #ffcf4a; transition: left .2s cubic-bezier(.2,.8,.2,1), width .2s"></span>
+</div>
+<div class="{{tabAnim}}" style="padding: 18px 14px; display: flex; flex-direction: column; gap: 10px"><span style="font: 700 22px Teko, sans-serif; text-transform: uppercase">{{tabTitle}}</span><span class="sk" style="width: 80%"></span><span class="sk" style="width: 60%"></span><span class="sk" style="width: 70%"></span></div>
+</div>
+<div class="spec">Risco embaixo: <b>200 ms</b> desliza até a aba nova<br>Conteúdo: <b>200 ms</b> sobe 6 px e aparece<br>Carregando: barras com brilho passando (sem rodinha)</div>
+</div>
+
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 700 22px Teko, sans-serif; text-transform: uppercase">6 · Pequenos detalhes</span><button type="button" class="b main" onClick="{{d6.open}}">Pegar item</button></div>
+<div class="stage" style="background: #0e1428">
+<span class="{{d6.fly}}" style="position: absolute; left: 40px; top: 170px; width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(160deg,#c7a6ff,#7c4ce0)"></span>
+<div class="{{d6.bump}}" style="position: absolute; left: 210px; top: 20px; width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4ee3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"></path></svg><span class="{{d6.badge}}" style="position: absolute; right: -6px; top: -6px; min-width: 20px; height: 20px; border-radius: 10px; background: #ff5c7a; font: 700 11px 'JetBrains Mono', monospace; display: flex; align-items: center; justify-content: center">+1</span></div>
+<span class="b press hov" style="position: absolute; left: 30px; top: 30px">Botão: aperta 94%</span>
+<span class="hov" style="position: absolute; left: 30px; top: 86px; width: 56px; height: 56px; border-radius: 14px; background: rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; font: 700 11px Barlow, sans-serif; color: #93a3c7">passe</span>
+<span style="position: absolute; left: 100px; top: 100px; font: 600 12px Barlow, sans-serif; color: #93a3c7">← espaço sobe 4 px</span>
+</div>
+<div class="spec">Item pego: voa até o ícone da mochila em <b>700 ms</b>, a mochila pula e ganha um <b>+1</b><br>Botão: encolhe para <b>94%</b> enquanto aperta · espaço sobe <b>4 px</b> no foco<br>Moedas: o número conta até o valor novo em <b>400 ms</b></div>
+</div>
+</div>
+<div style="position: absolute; left: 40px; bottom: 26px; right: 40px; font-size: 14px; color: #93a3c7">No Unreal: cada janela tem duas animações de widget (Entrar e Sair) com estes tempos. Quem chama é a classe C++ da janela; o menu de opções tem "Reduzir animações", que troca tudo por um fade de 80 ms.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { s1: 'in', s2: 'in', s3: 'in', s4: 'in', fly: 0, tab: 0, tk: 0 }; }
+  renderVals() {
+    var self = this, st = this.state;
+    function demo(k, inC, outC, ms) {
+      var s = st[k];
+      return { show: s !== 'off', cls: s === 'out' ? outC : inC, dim: s === 'out' ? 'a-dimOut' : 'a-dimIn', tile: s === 'out' ? 'a-tileOut' : 'a-tileIn',
+        open: function () { var o = {}; o[k] = 'off'; self.setState(o); setTimeout(function () { var p = {}; p[k] = 'in'; self.setState(p); }, 30); },
+        close: function () { if (st[k] !== 'in') return; var o = {}; o[k] = 'out'; self.setState(o); setTimeout(function () { var p = {}; p[k] = 'off'; self.setState(p); }, ms); } };
+    }
+    var TB = [['Equipamento', 14, 110], ['Golpes', 128, 66], ['Aparência', 198, 92]];
+    return {
+      d1: demo('s1', 'a-popIn', 'a-popOut', 130), d2: demo('s2', 'a-sideIn', 'a-sideOut', 150), d3: demo('s3', '', '', 130), d4: demo('s4', 'a-toastIn', 'a-toastOut', 190),
+      tiles: ['Equipe', 'Mochila', 'Bestiário', 'Missões', 'Mapa', 'Golpes', 'Social', 'Opções'].map(function (n, i) { return { n: n, delay: (i * 30) + 'ms' }; }),
+      tabs: TB.map(function (t, i) { return { label: t[0], c: i === st.tab ? '#fff' : '#93a3c7', pick: function () { self.setState({ tab: i, tk: st.tk + 1 }); } }; }),
+      ul: { x: TB[st.tab][1] + 'px', w: TB[st.tab][2] + 'px' }, tabTitle: TB[st.tab][0], tabAnim: st.tk % 2 ? 'a-fadeUp' : 'a-fadeUp ',
+      d6: { fly: st.fly === 1 ? 'a-fly' : '', bump: st.fly === 1 ? 'a-bump' : '', badge: st.fly === 1 ? 'a-badge' : '',
+        open: function () { self.setState({ fly: 0 }); setTimeout(function () { self.setState({ fly: 1 }); }, 30); } }
+    };
+  }
+}
+</script>
+</body>
+</html>

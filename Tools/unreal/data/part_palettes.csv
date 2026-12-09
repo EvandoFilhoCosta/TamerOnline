@@ -1,0 +1,12 @@
+palette,index,r,g,b,name
+hair,0,0.05,0.04,0.03,black
+hair,1,0.20,0.10,0.04,brown
+hair,2,0.55,0.36,0.12,blond
+hair,3,0.45,0.08,0.04,red
+hair,4,0.55,0.55,0.58,grey
+hair,5,0.10,0.35,0.75,blue
+eyes,0,0.14,0.08,0.04,brown
+eyes,1,0.08,0.25,0.55,blue
+eyes,2,0.10,0.40,0.15,green
+eyes,3,0.30,0.30,0.32,grey
+eyes,4,0.40,0.22,0.05,amber

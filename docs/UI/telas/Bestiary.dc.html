@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bestiário completo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.chip{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#c7d2ec;font:600 14px Barlow,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip.on{background:#ff6b6b;border-color:#ff6b6b;color:#fff}
+.en{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:112px;box-sizing:border-box;border-radius:16px;background:rgba(255,255,255,.035);color:#f1f3f8;cursor:pointer;padding:0;font-family:Barlow,sans-serif;transition:opacity .2s}
+.en .no{position:absolute;left:9px;top:7px;font:700 10px 'JetBrains Mono',monospace;color:#93a3c7}
+.en .cg{position:absolute;right:8px;top:7px}
+.pt{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ty{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:4px 10px;border-radius:999px;color:#08101f}
+.evo{display:flex;flex-direction:column;align-items:center;gap:6px;width:110px;text-align:center;font:600 13px Barlow,sans-serif}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border-radius:12px;border:0;font:700 15px Barlow,sans-serif;cursor:pointer}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 10% 0%, rgba(255,107,107,.14), transparent 50%), #0b0f1a">
+<div style="position: absolute; left: 60px; top: 46px; display: flex; align-items: baseline; gap: 18px"><div style="font: 700 54px Teko, sans-serif; text-transform: uppercase; line-height: .8">Bestiário completo</div><span class="lbl">Região 1 · vistos {{seenN}} · capturados {{caughtN}} · de 151</span></div>
+<a href="Start.dc.html" style="position: absolute; right: 60px; top: 52px; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #c7d2ec; font: 600 15px Barlow, sans-serif"><span class="pad" style="background: #ff6b6b">B</span>Voltar ao menu</a>
+<div style="position: absolute; left: 60px; top: 108px; display: flex; gap: 8px; align-items: center">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button type="button" class="{{f.cls}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+<span class="lbl" style="margin-left: 12px">Mostrando 001 a 040</span><a href="BestiárioWindow.dc.html" style="margin-left: 16px; display: inline-flex; gap: 6px; align-items: center; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(78,227,255,.4); color: #4ee3ff; text-decoration: none; font: 600 13px Barlow, sans-serif">Ver a janela rápida (escanear)</a>
+</div>
+<div style="position: absolute; left: 60px; top: 164px; width: 960px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{entries}}" as="e" hint-placeholder-count="40">
+<button type="button" class="en" onClick="{{e.pick}}" aria-label="{{e.aria}}" style="border: {{e.border}}; opacity: {{e.op}}">
+<span class="no">{{e.no}}</span>
+<sc-if value="{{e.caught}}" hint-placeholder-val="{{ false }}"><svg class="cg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="2.6"><path d="M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"></path></svg></sc-if>
+<div class="pt" style="background: {{e.bg}}"><sc-if value="{{e.known}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{e.icon}}"></path></svg></sc-if></div>
+<span style="font: 600 12.5px Barlow, sans-serif; color: {{e.nameColor}}">{{e.name}}</span>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; left: 1060px; top: 164px; width: 480px; height: 690px; box-sizing: border-box; padding: 24px; border-radius: 24px; background: rgba(9,14,30,.85); border: 1px solid {{d.border}}; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 18px; align-items: center">
+<div class="pt" style="width: 120px; height: 120px; background: {{d.bg}}; box-shadow: 0 0 40px {{d.glow}}"><sc-if value="{{d.known}}" hint-placeholder-val="{{ true }}"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{d.icon}}"></path></svg></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Nº {{d.no}}</span><span style="font: 700 46px Teko, sans-serif; text-transform: uppercase; line-height: .8">{{d.name}}</span><div style="display: flex; gap: 6px"><sc-for list="{{d.types}}" as="t" hint-placeholder-count="2"><span class="ty" style="background: {{t.c}}">{{t.n}}</span></sc-for></div></div>
+</div>
+<div style="font-size: 15px; line-height: 1.5; color: #c7d2ec">{{d.status}}</div>
+<sc-if value="{{d.known}}" hint-placeholder-val="{{ true }}">
+<span class="lbl">Onde encontrar</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{d.where}}" as="w" hint-placeholder-count="2"><div style="display: flex; gap: 8px; align-items: center; font: 600 14px Barlow, sans-serif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ee3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>{{w}}</div></sc-for></div>
+<span class="lbl">Evolução</span>
+<div style="display: flex; align-items: flex-start; gap: 4px">
+<sc-for list="{{d.evo}}" as="v" hint-placeholder-count="3"><div class="evo"><div class="pt" style="width: 56px; height: 56px; background: {{v.bg}}"></div><span>{{v.name}}</span><span style="font: 600 11px Barlow, sans-serif; color: #93a3c7">{{v.req}}</span></div></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.07); font: 600 14px Barlow, sans-serif"><span style="color: #93a3c7">Nível do treinador para soltar</span><span>{{d.minLvl}}</span></div>
+</sc-if>
+<button type="button" class="btn" onClick="{{register}}" style="margin-top: auto; background: {{regBg}}; color: {{regColor}}"><span class="pad" style="background: #6be08f">A</span>{{regLabel}}</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 0, sel: 3, reg: [1, 4, 7, 16, 19, 25] }; }
+  renderVals() {
+    var self = this;
+    var T = { grass: ['Planta', '#7ac74c', 'M5 19C5 10 11 5 20 4c-1 9-6 15-15 15zM5 19l8-8'], poison: ['Venenoso', '#c98bff', 'M8 14a4 4 0 1 0 8 0 4 4 0 1 0-8 0M14 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0'], fire: ['Fogo', '#ff8a3d', 'M12 3c1 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.4 2.9C11 8.3 11 5.8 12 3z'], flying: ['Voador', '#a98ff3', 'M3 14c4-1 7-4 9-9 1 5 4 8 9 9-5 1-8 3-9 6-1-3-4-5-9-6z'], water: ['Água', '#6390f0', 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z'], bug: ['Inseto', '#a6b91a', 'M12 8a3 3 0 0 0-3 3v4a3 3 0 0 0 6 0v-4a3 3 0 0 0-3-3zM9 12H5M15 12h4M10 8 8 4M14 8l2-4'], normal: ['Normal', '#c9c3a4', 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z'], electric: ['Elétrico', '#f7d02c', 'M13 2 4 14h7l-1 8 9-12h-7z'], ground: ['Terrestre', '#e2bf65', 'M2 20h20M5 20l4-7 3 4 2-3 5 6'], fairy: ['Fada', '#e59bc4', 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z'] };
+    var N = [['Criatura 001', 'grass', 'poison'], ['Criatura 002', 'grass', 'poison'], ['Criatura 003', 'grass', 'poison'], ['Criatura 004', 'fire'], ['Criatura 005', 'fire'], ['Criatura 006', 'fire', 'flying'], ['Criatura 007', 'water'], ['Criatura 008', 'water'], ['Criatura 009', 'water'], ['Criatura 010', 'bug'], ['Criatura 011', 'bug'], ['Criatura 012', 'bug', 'flying'], ['Criatura 013', 'bug', 'poison'], ['Criatura 014', 'bug', 'poison'], ['Criatura 015', 'bug', 'poison'], ['Criatura 016', 'normal', 'flying'], ['Criatura 017', 'normal', 'flying'], ['Criatura 018', 'normal', 'flying'], ['Criatura 019', 'normal'], ['Criatura 020', 'normal'], ['Criatura 021', 'normal', 'flying'], ['Criatura 022', 'normal', 'flying'], ['Criatura 023', 'poison'], ['Criatura 024', 'poison'], ['Criatura 025', 'electric'], ['Criatura 026', 'electric'], ['Criatura 027', 'ground'], ['Criatura 028', 'ground'], ['Criatura 901 fêmea', 'poison'], ['Criatura 030', 'poison'], ['Criatura 031', 'poison', 'ground'], ['Criatura 901 macho', 'poison'], ['Criatura 033', 'poison'], ['Criatura 034', 'poison', 'ground'], ['Criatura 035', 'fairy'], ['Criatura 036', 'fairy'], ['Criatura 037', 'fire'], ['Criatura 038', 'fire'], ['Criatura 039', 'normal', 'fairy'], ['Criatura 040', 'normal', 'fairy']];
+    var caught = [1, 4, 7, 10, 13, 16, 19, 21, 25, 35, 37], seen = caught.concat([2, 5, 11, 12, 14, 17, 20, 23, 27, 29, 32, 39]);
+    var F = ['Todos', 'Vistos', 'Capturados'], f = this.state.f, reg = this.state.reg;
+    function grad(t) { return 'linear-gradient(160deg,' + T[t][1] + ',#1b2340)'; }
+    var entries = N.map(function (n, i) {
+      var no = i + 1, s = seen.indexOf(no) >= 0, c = caught.indexOf(no) >= 0, on = i === self.state.sel;
+      var show = f === 0 || (f === 1 && s) || (f === 2 && c);
+      return { no: ('00' + no).slice(-3), name: s ? n[0] : '???', nameColor: s ? '#f1f3f8' : '#56648a', known: s, caught: c, icon: T[n[1]][2], bg: s ? grad(n[1]) : 'rgba(255,255,255,.06)',
+        aria: s ? n[0] : 'Criatura não vista', border: on ? '2px solid #ff6b6b' : '1px solid rgba(255,255,255,.07)', op: show ? 1 : .15, pick: function () { self.setState({ sel: i }); } };
+    });
+    var i = this.state.sel, n = N[i], no = i + 1, s = seen.indexOf(no) >= 0, c = caught.indexOf(no) >= 0, r = reg.indexOf(no) >= 0;
+    var WHERE = { 1: ['Rota 1 · campo de flores', 'Presente inicial do professor'], 4: ['Presente inicial do professor', 'Rota 3 · raro, perto das pedras'], 7: ['Presente inicial do professor', 'Lago Azul · raro'], 16: ['Rota 1', 'Rota 2'], 25: ['Floresta Verde · raro'] };
+    var chain = i < 3 ? [0, 1, 2] : i < 6 ? [3, 4, 5] : i < 9 ? [6, 7, 8] : [i];
+    var REQ = { 0: '', 1: 'Pedra da Folha · nv 16', 2: 'Pedra da Folha · nv 32', 3: '', 4: 'Pedra do Fogo · nv 16', 5: 'Pedra do Fogo · nv 36', 6: '', 7: 'Pedra da Água · nv 16', 8: 'Pedra da Água · nv 36' };
+    var regOk = (s || c) && !r;
+    return {
+      seenN: String(seen.length), caughtN: String(caught.length),
+      filters: F.map(function (l, k) { return { label: l, cls: k === f ? 'chip on' : 'chip', pick: function () { self.setState({ f: k }); } }; }),
+      entries: entries,
+      d: { no: ('00' + no).slice(-3), name: s ? n[0] : '???', known: s, icon: T[n[1]][2], bg: s ? grad(n[1]) : 'rgba(255,255,255,.06)', glow: s ? T[n[1]][1] + '55' : 'transparent', border: s ? T[n[1]][1] + '88' : 'rgba(255,255,255,.12)',
+        types: s ? n.slice(1).map(function (t) { return { n: T[t][0], c: T[t][1] }; }) : [],
+        status: c ? 'Capturado. Você já pode soltar esta criatura a partir do nível pedido.' : s ? 'Visto, ainda não capturado.' : 'Ainda não visto. Explore novas áreas para encontrar.',
+        where: WHERE[no] || ['Ainda sem registro de onde aparece'],
+        evo: chain.map(function (k) { var sk = seen.indexOf(k + 1) >= 0; return { name: sk ? N[k][0] : '???', bg: sk ? grad(N[k][1]) : 'rgba(255,255,255,.06)', req: REQ[k] || '' }; }),
+        minLvl: i % 3 === 0 ? '1' : i % 3 === 1 ? '16' : '36' },
+      regLabel: r ? 'Registrado · +50 XP recebido' : regOk ? 'Registrar · +50 XP do treinador' : 'Veja a criatura para registrar',
+      regBg: regOk ? '#ffcf4a' : 'rgba(255,255,255,.08)', regColor: regOk ? '#1d1500' : '#93a3c7',
+      register: function () { if (regOk) self.setState({ reg: reg.concat([no]) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Escolha de baú</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.ch{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;width:340px;padding:26px 20px 22px;box-sizing:border-box;border-radius:24px;border:2px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(18,26,50,.95),rgba(9,14,30,.95));color:#f1f3f8;cursor:pointer;font-family:Barlow,sans-serif;transition:transform .18s,border-color .18s,box-shadow .18s}
+.ch:hover{transform:translateY(-6px)}
+.ch.on{border-color:#ffcf4a;box-shadow:0 0 0 4px rgba(255,207,74,.25),0 20px 40px rgba(0,0,0,.4);transform:translateY(-8px)}
+.ch>*:not(.rays){position:relative;z-index:1}
+.ch.off{opacity:.35;filter:grayscale(.6)}
+.box{width:150px;height:110px;position:relative}
+.box .lid{position:absolute;left:0;right:0;top:0;height:46px;border-radius:14px 14px 4px 4px;transition:transform .5s}
+.box .bd{position:absolute;left:0;right:0;bottom:0;height:70px;border-radius:6px 6px 12px 12px}
+.box .lock{position:absolute;left:62px;top:36px;width:26px;height:30px;border-radius:6px;background:#ffcf4a;box-shadow:0 0 0 3px #0b0f1a}
+.open .lid{transform:translateY(-30px) rotate(-14deg)}
+.rw{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;box-sizing:border-box;border-radius:10px;background:rgba(255,255,255,.05);font:600 14px Barlow,sans-serif}
+.rw i{width:18px;height:18px;border-radius:5px;flex:none}
+@keyframes rays{to{transform:rotate(360deg)}}
+.rays{position:absolute;left:50%;top:60px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:repeating-conic-gradient(rgba(255,207,74,.35) 0 10deg,transparent 10deg 30deg);animation:rays 8s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;border:0;font:700 17px Barlow,sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 50% 40%, #2a2416, #0b0f1a 70%)">
+<div style="position: absolute; left: 0; right: 0; top: 60px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center">
+<span class="lbl" style="color: #ffcf4a">Missão principal · O cofre do farol</span>
+<span style="font: 700 64px Teko, sans-serif; text-transform: uppercase; line-height: .85">{{title}}</span>
+<span style="font-size: 17px; color: #c7d2ec">{{sub}}</span>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 230px; display: flex; justify-content: center; gap: 40px">
+<sc-for list="{{chests}}" as="c" hint-placeholder-count="3">
+<button type="button" class="{{c.cls}}" onClick="{{c.pick}}">
+<sc-if value="{{c.rays}}" hint-placeholder-val="{{ false }}"><span class="rays"></span></sc-if>
+<span class="lbl" style="color: {{c.color}}">{{c.kind}}</span>
+<div class="{{c.boxCls}}"><div class="bd" style="background: {{c.body}}"></div><div class="lid" style="background: {{c.lid}}"></div><div class="lock"></div></div>
+<span style="font: 700 34px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{c.name}}</span>
+<span style="font-size: 14px; color: #c7d2ec; text-align: center; min-height: 40px">{{c.desc}}</span>
+<sc-for list="{{c.rewards}}" as="r" hint-placeholder-count="3"><span class="rw"><i style="background: {{r.c}}"></i>{{r.t}}</span></sc-for>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 50px; display: flex; justify-content: center; gap: 14px; align-items: center">
+<button type="button" class="btn" onClick="{{go}}" style="background: #ffcf4a; color: #1d1500; opacity: {{goOp}}"><span class="key" style="background: #1d1500; color: #ffcf4a">A</span>{{goLabel}}</button>
+<button type="button" class="btn" onClick="{{reset}}" style="background: rgba(255,255,255,.08); color: #f1f3f8; border: 1px solid rgba(255,255,255,.2)"><span class="key" style="background: #ff6b6b">B</span>{{backLabel}}</button>
+</div>
+<sc-if value="{{ask}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(4,6,14,.72)"></div>
+<div style="position: absolute; left: 50%; top: 50%; width: 520px; transform: translate(-50%, -50%); padding: 28px; box-sizing: border-box; border-radius: 24px; background: rgba(9,14,30,.98); border: 1px solid rgba(255,207,74,.5); display: flex; flex-direction: column; gap: 14px; text-align: center; align-items: center">
+<span class="lbl" style="color: #ffcf4a">Só dá para escolher uma vez</span>
+<span style="font: 700 40px Teko, sans-serif; text-transform: uppercase; line-height: .9">Abrir o {{pickName}}?</span>
+<span style="font-size: 15px; color: #c7d2ec">Os outros dois baús somem para você. A escolha fica salva no personagem.</span>
+<div style="display: flex; gap: 10px"><button type="button" class="btn" onClick="{{confirm}}" style="background: #ffcf4a; color: #1d1500">Abrir</button><button type="button" class="btn" onClick="{{cancel}}" style="background: rgba(255,255,255,.08); color: #f1f3f8">Voltar</button></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 1, ask: false, opened: -1 }; }
+  renderVals() {
+    var self = this, st = this.state, o = st.opened;
+    var C = [
+      { kind: 'Ofensivo', name: 'Baú da Brasa', color: '#ff8a3d', body: 'linear-gradient(180deg,#c9531f,#7a2a10)', lid: 'linear-gradient(180deg,#ff8a3d,#c9531f)', desc: 'Para quem gosta de bater forte.', rewards: [['Garra da Brasa Antiga · T3', '#b58cff'], ['TM Presa de Fogo', '#ff8a3d'], ['1.500 moedas', '#ffcf4a']] },
+      { kind: 'Equilibrado', name: 'Baú do Farol', color: '#ffcf4a', body: 'linear-gradient(180deg,#c98a3a,#6a4418)', lid: 'linear-gradient(180deg,#ffd68a,#c98a3a)', desc: 'Um pouco de tudo.', rewards: [['Mochila de viagem', '#d9b07a'], ['5 Great Orbs', '#5aa9ff'], ['2.500 moedas', '#ffcf4a']] },
+      { kind: 'Defensivo', name: 'Baú da Maré', color: '#5aa9ff', body: 'linear-gradient(180deg,#2f7fd6,#173f6a)', lid: 'linear-gradient(180deg,#8fd0ff,#2f7fd6)', desc: 'Aguenta mais pancada.', rewards: [['Escama da Maré Profunda · T3', '#b58cff'], ['3 Reviver', '#ffcf4a'], ['1.500 moedas', '#ffcf4a']] }
+    ];
+    return {
+      title: o >= 0 ? 'Você abriu o ' + C[o].name : 'Escolha 1 baú',
+      sub: o >= 0 ? 'Os itens já estão na sua mochila. O que não couber vai para o correio.' : 'Os três ficam na sala, mas você só pode abrir um. Veja o que tem em cada antes.',
+      chests: C.map(function (c, i) { var on = o >= 0 ? i === o : i === st.sel; return { kind: c.kind, name: c.name, color: c.color, body: c.body, lid: c.lid, desc: c.desc,
+        rewards: c.rewards.map(function (r) { return { t: r[0], c: r[1] }; }), rays: o === i, boxCls: o === i ? 'box open' : 'box',
+        cls: o >= 0 ? (i === o ? 'ch on' : 'ch off') : on ? 'ch on' : 'ch', pick: function () { if (o < 0) self.setState({ sel: i }); } }; }),
+      goLabel: o >= 0 ? 'Pronto' : 'Abrir este', goOp: 1, backLabel: o >= 0 ? 'Ver de novo' : 'Sair',
+      go: function () { if (o < 0) self.setState({ ask: true }); }, reset: function () { self.setState({ opened: -1, ask: false }); },
+      ask: st.ask, pickName: C[st.sel].name, confirm: function () { self.setState({ ask: false, opened: st.sel }); }, cancel: function () { self.setState({ ask: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

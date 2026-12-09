@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mark: compra e venda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.room{position:absolute;inset:0;background:linear-gradient(180deg,#e9d8c0 0 34%,#c9b08c 34% 36%,transparent 36%),repeating-conic-gradient(#f3ece0 0 25%,#e2d6c2 0 50%) 0 0/120px 120px;filter:blur(3px)}
+.win{position:absolute;left:40px;top:28px;right:40px;bottom:28px;border-radius:26px;background:rgba(9,14,30,.95);border:1px solid rgba(78,227,255,.3);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.tab{border:0;background:transparent;color:#c7d2ec;font:600 17px Barlow,sans-serif;padding:10px 20px;border-radius:12px;cursor:pointer}
+.tab.on{background:rgba(255,207,74,.14);color:#fff;box-shadow:inset 0 -3px 0 #ffcf4a}
+.cat{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:12px;border:0;background:transparent;color:#c7d2ec;font:600 15px Barlow,sans-serif;cursor:pointer;text-align:left}
+.cat.on{background:rgba(78,227,255,.12);color:#fff;box-shadow:inset 3px 0 0 #4ee3ff}
+.cat b{margin-left:auto;font:700 11px 'JetBrains Mono',monospace;color:#93a3c7}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#141d38,#0c1328);color:#f1f3f8;cursor:pointer;font-family:Barlow,sans-serif;box-sizing:border-box}
+.card.on{border-color:#ffcf4a;box-shadow:0 0 0 3px rgba(255,207,74,.22)}
+.card .ic{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -8px 12px rgba(0,0,0,.3)}
+.card .own{position:absolute;left:10px;top:10px;font:700 10px 'JetBrains Mono',monospace;color:#93a3c7}
+.card .tagx{position:absolute;right:8px;top:8px;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:3px 6px;border-radius:6px;color:#08101f}
+.card .lock{position:absolute;inset:0;border-radius:18px;background:rgba(6,9,18,.62);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 12px Barlow,sans-serif;color:#c7d2ec}
+.price{display:flex;align-items:center;gap:5px;font:600 22px Teko,sans-serif;line-height:1;color:#ffe7a0}
+.qb{width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#f1f3f8;font:700 20px Barlow,sans-serif;cursor:pointer;padding:0}
+.qs{height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#c7d2ec;font:700 12px 'JetBrains Mono',monospace;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font:600 14px Barlow,sans-serif}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 18px;border-radius:14px;border:0;font:700 17px Barlow,sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f1f3f8;font:600 15px Barlow,sans-serif;cursor:pointer}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.toast{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:rgba(20,40,30,.95);border:1px solid #6be08f;font:600 15px Barlow,sans-serif;animation:pop 3s ease-out forwards}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #efe6d6">
+<div class="room"></div>
+<div style="position: absolute; inset: 0; background: rgba(6,9,18,.55)"></div>
+<div class="win">
+<div style="position: absolute; left: 24px; top: 18px; right: 24px; height: 70px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="position: relative; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(160deg,#5aa9ff,#2f5fd6); overflow: hidden; flex: none"><div style="position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: #ffd9c2"></div><div style="position: absolute; left: 10px; top: 6px; width: 36px; height: 14px; border-radius: 14px 14px 4px 4px; background: #1f3f9a"></div><div style="position: absolute; left: 6px; top: 40px; width: 44px; height: 30px; border-radius: 18px 18px 0 0; background: #2f7fd6"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font: 700 34px Teko, sans-serif; text-transform: uppercase; line-height: .8">Mark da Cidade Inicial</span><span class="lbl">Lojista · “{{clerkLine}}”</span></div>
+<div style="margin-left: 30px; display: flex; gap: 4px; align-items: center"><span class="key">LB</span><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for><span class="key">RB</span></div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 22px">
+<div style="display: flex; align-items: center; gap: 8px"><svg viewBox="0 0 128 128" width="30" height="30" aria-hidden="true"><defs><linearGradient id="gBc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gBc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gBc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gBc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg><span style="font: 600 28px Teko, sans-serif; line-height: 1">{{wallet}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px; color: {{bagColor}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="font: 600 22px Teko, sans-serif; line-height: 1">{{bag}}</span></div>
+<a href="Main.dc.html" style="display: flex; gap: 8px; align-items: center; text-decoration: none; color: #c7d2ec; font: 600 15px Barlow, sans-serif"><span class="key" style="background: #ff6b6b; border-radius: 50%">B</span>Sair</a>
+</div>
+</div>
+
+<div style="position: absolute; left: 24px; top: 104px; width: 200px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.icon}}"></path></svg>{{c.label}}<b>{{c.n}}</b></button></sc-for>
+<div style="margin-top: 14px; padding: 12px; border-radius: 14px; background: rgba(255,207,74,.07); border: 1px solid rgba(255,207,74,.25); display: flex; flex-direction: column; gap: 6px"><span class="lbl" style="color: #ffcf4a">{{sideTitle}}</span><span style="font-size: 13px; line-height: 1.45; color: #c7d2ec">{{sideText}}</span></div>
+</div>
+
+<div style="position: absolute; left: 244px; top: 104px; width: 820px; height: 712px; overflow: hidden">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 170px; gap: 12px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="12">
+<button type="button" class="{{it.cls}}" onClick="{{it.pick}}" aria-label="{{it.name}}">
+<span class="own">{{it.own}}</span>
+<span class="tagx" style="display: {{it.tagShow}}; background: {{it.tagBg}}">{{it.tag}}</span>
+<span class="ic" style="background: {{it.bg}}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{it.icon}}"></path></svg></span>
+<span style="font: 700 15px Barlow, sans-serif; text-align: center">{{it.name}}</span>
+<span class="price"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gAc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gAc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gAc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gAc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg>{{it.price}}</span>
+<sc-if value="{{it.locked}}" hint-placeholder-val="{{ false }}"><span class="lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7d2ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg>{{it.lockText}}</span></sc-if>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 60px; text-align: center; color: #93a3c7; font-size: 16px">{{emptyText}}</div></sc-if>
+</div>
+
+<div style="position: absolute; right: 24px; top: 104px; width: 400px; height: 712px; box-sizing: border-box; padding: 22px; border-radius: 22px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 14px; align-items: center">
+<span style="width: 76px; height: 76px; border-radius: 20px; flex: none; display: flex; align-items: center; justify-content: center; background: {{sel.bg}}; box-shadow: inset 0 -8px 14px rgba(0,0,0,.3)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{sel.icon}}"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><span style="font: 700 32px Teko, sans-serif; text-transform: uppercase; line-height: .85">{{sel.name}}</span><span class="lbl">{{sel.meta}}</span></div>
+</div>
+<div style="font-size: 14px; line-height: 1.5; color: #c7d2ec">{{sel.desc}}</div>
+<span class="lbl" style="margin-top: 4px">Quantidade</span>
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" class="qb" onClick="{{minus}}" aria-label="Menos">−</button>
+<div style="flex: 1; height: 46px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,207,74,.5); display: flex; align-items: center; justify-content: center; font: 600 34px Teko, sans-serif; line-height: 1">{{qty}}</div>
+<button type="button" class="qb" onClick="{{plus}}" aria-label="Mais">+</button>
+</div>
+<div style="position: relative; height: 8px; border-radius: 4px; background: rgba(255,255,255,.1)"><div style="width: {{qtyPct}}; height: 100%; border-radius: 4px; background: #ffcf4a"></div><div style="position: absolute; top: -6px; left: {{qtyPct}}; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,207,74,.4)"></div></div>
+<div style="display: flex; gap: 6px; justify-content: space-between"><button type="button" class="qs" onClick="{{q1}}">1</button><button type="button" class="qs" onClick="{{q10m}}">−10</button><button type="button" class="qs" onClick="{{q10}}">+10</button><button type="button" class="qs" onClick="{{qmax}}">MÁX {{max}}</button></div>
+<div>
+<div class="row"><span style="color: #93a3c7">Preço de cada</span><span style="display: flex; gap: 5px; align-items: center"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gAc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gAc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gAc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gAc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg>{{sel.unit}}</span></div>
+<div class="row"><span style="color: #93a3c7">{{bonusLabel}}</span><span style="color: #6be08f">{{bonus}}</span></div>
+<div class="row"><span style="color: #93a3c7">Você fica com</span><span style="display: flex; gap: 5px; align-items: center; color: {{afterColor}}"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gAc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gAc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gAc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gAc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg>{{after}}</span></div>
+<div class="row"><span style="color: #93a3c7">Espaço na mochila</span><span style="color: {{spaceColor}}">{{space}}</span></div>
+</div>
+<button type="button" class="go" onClick="{{go}}" style="margin-top: auto; background: {{goBg}}; color: {{goFg}}; opacity: {{goOp}}"><span class="key" style="border-radius: 50%; background: {{goFg}}; color: {{goBg}}">A</span>{{goLabel}}<span style="display: flex; gap: 5px; align-items: center; font: 600 24px Teko, sans-serif; line-height: 1"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gAc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gAc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gAc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gAc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg>{{total}}</span></button>
+</sc-if>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{ false }}"><div style="margin: auto; text-align: center; color: #93a3c7">Escolha um item.</div></sc-if>
+</div>
+
+<div style="position: absolute; left: 24px; bottom: 14px; display: flex; gap: 20px; font: 600 13px Barlow, sans-serif; color: #93a3c7">
+<span style="display: flex; gap: 6px; align-items: center"><span class="key">LS</span>escolher item</span>
+<span style="display: flex; gap: 6px; align-items: center"><span class="key">←</span><span class="key">→</span>quantidade ±1</span>
+<span style="display: flex; gap: 6px; align-items: center"><span class="key">LT</span><span class="key">RT</span>±10</span>
+<span style="display: flex; gap: 6px; align-items: center"><span class="key" style="background: #ffcf4a; border-radius: 50%">Y</span>máximo</span>
+<span>· mouse: clique no item, roda do mouse muda a quantidade</span>
+</div>
+</div>
+
+<sc-if value="{{confirm}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(4,6,14,.7)"></div>
+<div style="position: absolute; left: 50%; top: 50%; width: 520px; transform: translate(-50%, -50%); box-sizing: border-box; padding: 28px; border-radius: 24px; background: rgba(9,14,30,.98); border: 1px solid rgba(255,207,74,.5); display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+<span class="lbl" style="color: #ffcf4a">Compra grande</span>
+<span style="font: 700 40px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{confirmTitle}}</span>
+<span style="font-size: 16px; color: #dbe1ee; display: flex; gap: 6px; align-items: center">Total <svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gAc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gAc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gAc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gAc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg><b>{{total}}</b> · você fica com {{after}}</span>
+<div style="display: flex; gap: 10px"><button type="button" class="go" onClick="{{doBuy}}" style="background: #ffcf4a; color: #1d1500; width: auto">Confirmar</button><button type="button" class="btn" onClick="{{cancel}}">Cancelar</button></div>
+</div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6be08f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>{{toast}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 0, cat: 0, sel: 0, qty: 5, wallet: 12480, own: {}, sold: [], confirm: false, toast: '', tick: 0, used: 35 }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var I = { potion: 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', revive: 'M12 3l2 5h5l-4 3.5 1.5 5.5L12 14l-4.5 3 1.5-5.5L5 8h5z', ball: 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', spray: 'M9 8h6v12H9zM10 8V5h4v3M16 6h3M16 9l2 1', rope: 'M7 4c5 0 5 4 0 4s-5 4 0 4 5 4 0 4-5 4 0 4', bag: 'M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2', plus: 'M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2M12 11v6M9 14h6', mega: 'M3 10v4h3l7 5V5L6 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12', feather: 'M20 4C11 4 6 9 5 19M5 19l5-5M9 9h6M8 13h5', shield: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', crystal: 'M12 2l5 6-5 14-5-14zM7 8h10', berry: 'M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 9c0-3 2-5 5-5', heal: 'M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z', star: 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z', tag: 'M3 12V3h9l9 9-9 9zM7.5 7.5h.01' };
+    var G = { purple: 'linear-gradient(160deg,#c7a6ff,#7c4ce0)', pink: 'linear-gradient(160deg,#ffb0d0,#e04c8c)', hot: 'linear-gradient(160deg,#ff9ac0,#c42a6a)', gold: 'linear-gradient(160deg,#ffe58a,#d7a21a)', blue: 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', lime: 'linear-gradient(160deg,#c3f08a,#5f9a2f)', red: 'linear-gradient(160deg,#ff8a8a,#d42c36)', navy: 'linear-gradient(160deg,#8fb6ff,#2f5fd6)', ultra: 'linear-gradient(160deg,#ffe78a,#3a3a48)', gray: 'linear-gradient(160deg,#9aa6c4,#4b5674)', wood: 'linear-gradient(160deg,#d9b07a,#8a5a2c)', teal: 'linear-gradient(160deg,#9fe6ff,#2f9ab8)', orange: 'linear-gradient(160deg,#ffc08a,#e9701a)', cyan: 'linear-gradient(160deg,#9ff4ff,#1f9ac8)', green: 'linear-gradient(160deg,#8fe08a,#2f9a47)', white: 'linear-gradient(160deg,#ffffff,#c9d3ea)' };
+    var CATS = [['heal', 'Cura', I.heal, '#ff5c7a'], ['ball', 'Bolas', I.ball, '#ff6b6b'], ['trip', 'Viagem', I.rope, '#d9b07a'], ['bag', 'Mochilas', I.bag, '#ffcf4a'], ['ann', 'Anúncios', I.mega, '#4ee3ff'], ['week', 'Da semana', I.star, '#c8a8ff']];
+    function B(n, c, icon, bg, p, desc, extra) { var o = { name: n, cat: c, icon: icon, bg: bg, price: p, desc: desc, lvl: 0, limit: 0, tag: '', bought: 0 }; for (var k in (extra || {})) o[k] = extra[k]; return o; }
+    var BUY = [
+      B('Poção', 'heal', I.potion, G.purple, 20, 'Recupera 50 de vida de uma criatura.'), B('Super Poção', 'heal', I.potion, G.pink, 60, 'Recupera 120 de vida de uma criatura.'),
+      B('Hiper Poção', 'heal', I.potion, G.hot, 120, 'Recupera 200 de vida.', { lvl: 15 }), B('Reviver', 'heal', I.revive, G.gold, 150, 'Acorda uma criatura desmaiada com metade da vida.'),
+      B('Éter', 'heal', I.potion, G.blue, 40, 'Recupera 30 de energia.'), B('Antídoto', 'heal', I.potion, G.lime, 15, 'Tira o envenenamento.'), B('Cura Total', 'heal', I.heal, G.white, 80, 'Tira qualquer estado: queimado, paralisado, dormindo…'),
+      B('Capture Orb', 'ball', I.ball, G.red, 10, 'Bola básica de captura. Comprando 10 de uma vez, o lojista dá 1 Premier Ball.', { tag: '10 + 1' }), B('Great Orb', 'ball', I.ball, G.navy, 30, 'Chance maior de captura.'), B('Ultra Orb', 'ball', I.ball, G.ultra, 80, 'A melhor bola comum.', { lvl: 20 }),
+      B('Repelente', 'trip', I.spray, G.gray, 25, 'Selvagens fracos não atacam por 2 minutos.'), B('Corda de Fuga', 'trip', I.rope, G.wood, 30, 'Volta para a entrada de uma caverna ou masmorra.'), B('Baga Oran', 'trip', I.berry, G.green, 12, 'A criatura come sozinha quando a vida cai abaixo da metade.'),
+      B('Mochila pequena', 'bag', I.bag, G.wood, 50, 'Guarda 7 itens enquanto fica na bolsa.'), B('Mochila de viagem', 'bag', I.bag, G.orange, 400, 'Guarda 20 itens enquanto fica na bolsa.'), B('Expansão da bolsa', 'bag', I.plus, G.gold, 5000, 'Libera +10 espaços bloqueados da bolsa. Limite de 3 por personagem.', { limit: 3, bought: 1, tag: '1 de 3' }),
+      B('Megafone simples', 'ann', I.mega, G.gray, 50, 'Uma mensagem no chat do mundo, com destaque. Até 60 letras.'), B('Megafone da região', 'ann', I.mega, G.cyan, 500, 'Faixa no topo da tela para toda a região por 8 segundos. Até 90 letras.'),
+      B('Etiqueta de venda', 'week', I.tag, G.teal, 90, 'Coloca o seu anúncio de venda no quadro da cidade por 1 dia.', { tag: 'NOVO', limit: 5 }), B('Pedra do Fogo', 'week', I.star, G.orange, 2500, 'Só nesta semana. Evolui certas criaturas de Fogo.', { tag: '2 DIAS', limit: 1 })
+    ];
+    var SELLITEMS = [['Pena de Criatura 016', I.feather, G.gray, 3, 14, true], ['Cauda de Criatura 019', I.feather, G.gray, 4, 6, true], ['Escama brilhante', I.shield, G.teal, 120, 2, false], ['Fragmento de cristal', I.crystal, G.blue, 18, 9, false], ['Poção', I.potion, G.purple, 10, 5, false], ['Antídoto', I.potion, G.lime, 7, 3, false], ['Garra Roída', I.feather, G.gray, 25, 1, false]];
+    var tab = st.tab, sold = st.sold;
+    var stock = SELLITEMS.map(function (s, i) { var k = 'sell' + i; return { name: s[0], icon: s[1], bg: s[2], price: s[3], have: st.own[k] !== undefined ? st.own[k] : s[4], junk: s[5], key: k }; });
+    var list;
+    if (tab === 0) { var ck = CATS[st.cat][0]; list = BUY.filter(function (b) { return b.cat === ck; }); }
+    else if (tab === 1) list = stock.filter(function (s) { return s.have > 0; });
+    else list = sold;
+    var si = Math.min(st.sel, Math.max(0, list.length - 1)), s = list[si];
+    var free = 47 - st.used;
+    function ownOf(n) { return st.own['b:' + n] || 0; }
+    var max = 0, unit = 0, desc = '', meta = '';
+    if (s) {
+      if (tab === 0) { unit = s.price; var byMoney = Math.floor(st.wallet / unit); var byLimit = s.limit ? s.limit - s.bought - ownOf(s.name) : 99; max = Math.max(0, Math.min(99, byMoney, byLimit)); desc = s.desc; meta = s.lvl ? 'Treinador nível ' + s.lvl : 'Sem limite de nível'; }
+      else if (tab === 1) { unit = s.price; max = s.have; desc = 'O Mark paga metade do preço de loja. Itens com vínculo de personagem não podem ser vendidos.'; meta = 'Você tem ' + s.have; }
+      else { unit = s.price; max = s.qty; desc = 'Vendeu por engano? Recompre pelo mesmo preço até sair da loja.'; meta = 'Vendido agora há pouco'; }
+    }
+    var qty = Math.max(max ? 1 : 0, Math.min(st.qty, max));
+    var bonus = tab === 0 && s && s.name === 'Capture Orb' ? Math.floor(qty / 10) : 0;
+    var total = qty * unit;
+    var locked = tab === 0 && s && s.lvl > 14;
+    var after = tab === 1 ? st.wallet + total : st.wallet - total;
+    var slots = tab === 1 ? 0 : (s && (s.cat === 'bag' && s.name !== 'Expansão da bolsa') ? qty : (s && s.name === 'Expansão da bolsa' ? 0 : 1));
+    var noSpace = tab !== 1 && slots > free;
+    var can = !!s && qty > 0 && !locked && !noSpace && after >= 0;
+    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    function setQ(v) { return function () { self.setState({ qty: Math.max(1, Math.min(max, v)) }); }; }
+    function doIt() {
+      var o = Object.assign({}, st.own), msg;
+      if (tab === 0) { o['b:' + s.name] = ownOf(s.name) + qty; msg = 'Comprou ' + qty + '× ' + s.name + (bonus ? ' e ganhou ' + bonus + '× Premier Ball' : ''); self.setState({ own: o, wallet: after, confirm: false, toast: msg, tick: st.tick + 1, used: st.used + slots }); }
+      else if (tab === 1) { o[s.key] = s.have - qty; var sd = sold.concat([{ name: s.name, icon: s.icon, bg: s.bg, price: s.price, qty: qty }]); self.setState({ own: o, wallet: after, sold: sd, toast: 'Vendeu ' + qty + '× ' + s.name + ' por ' + fmt(total), tick: st.tick + 1, sel: 0 }); }
+      else { var rest = sold.slice(); rest.splice(si, 1); self.setState({ sold: rest, wallet: after, toast: 'Recomprou ' + qty + '× ' + s.name, tick: st.tick + 1, sel: 0 }); }
+    }
+    var junkTotal = stock.filter(function (x) { return x.junk && x.have > 0; }).reduce(function (a, x) { return a + x.price * x.have; }, 0);
+    return {
+      clerkLine: tab === 0 ? 'Bem-vindo! Leve 10 bolas e ganhe uma de brinde.' : tab === 1 ? 'Compro quase tudo pela metade do preço.' : 'Mudou de ideia? Sem problema.',
+      tabs: ['Comprar', 'Vender', 'Recomprar · ' + sold.length].map(function (l, i) { return { label: l, cls: i === tab ? 'tab on' : 'tab', pick: function () { self.setState({ tab: i, sel: 0, qty: 1 }); } }; }),
+      wallet: fmt(st.wallet), bag: st.used + '/47', bagColor: free <= 3 ? '#ff8f8f' : '#c7d2ec',
+      cats: tab === 0 ? CATS.map(function (c, i) { return { label: c[1], icon: c[2], color: c[3], n: String(BUY.filter(function (b) { return b.cat === c[0]; }).length), cls: i === st.cat ? 'cat on' : 'cat', pick: function () { self.setState({ cat: i, sel: 0, qty: 1 }); } }; })
+        : [{ label: tab === 1 ? 'Tudo da mochila' : 'Vendidos agora', icon: I.bag, color: '#4ee3ff', n: String(list.length), cls: 'cat on', pick: function () {} }],
+      sideTitle: tab === 0 ? 'Desconto' : tab === 1 ? 'Vender de uma vez' : 'Atenção',
+      sideText: tab === 0 ? 'Leve 10 Capture Orbs e ganhe 1 Premier Ball. A seção “Da semana” troca toda segunda.' : tab === 1 ? 'Materiais comuns (penas, caudas): ' + fmt(junkTotal) + ' moedas. Segure X para vender todos.' : 'A lista some quando você sai da loja.',
+      items: list.map(function (x, i) {
+        var lk = tab === 0 && x.lvl > 14;
+        return { name: x.name, icon: x.icon, bg: x.bg, price: fmt(x.price), cls: i === si ? 'card on' : 'card', locked: lk, lockText: 'Nível ' + x.lvl,
+          own: tab === 0 ? (ownOf(x.name) ? 'tem ' + ownOf(x.name) : '') : tab === 1 ? '×' + x.have : '×' + x.qty,
+          tag: x.tag || (x.junk ? 'COMUM' : ''), tagShow: (x.tag || x.junk) ? 'block' : 'none', tagBg: x.tag === 'NOVO' || x.tag === '2 DIAS' ? '#c8a8ff' : x.junk ? '#93a3c7' : '#6be08f',
+          pick: function () { self.setState({ sel: i, qty: 1 }); } };
+      }),
+      empty: list.length === 0, emptyText: tab === 2 ? 'Nada vendido ainda. Venda algo na aba Vender para testar.' : 'Nada para vender.',
+      hasSel: !!s, noSel: !s,
+      sel: s ? { name: s.name, icon: s.icon, bg: s.bg, desc: desc, meta: meta, unit: fmt(unit) } : { name: '', icon: '', bg: '', desc: '', meta: '', unit: '' },
+      qty: String(qty), max: String(max), qtyPct: (max ? Math.round(qty / max * 100) : 0) + '%',
+      minus: setQ(qty - 1), plus: setQ(qty + 1), q1: setQ(1), q10: setQ(qty + 10), q10m: setQ(qty - 10), qmax: setQ(max),
+      bonusLabel: tab === 1 ? 'Recebe' : 'Brinde', bonus: tab === 1 ? '+' + fmt(total) + ' moedas' : bonus ? '+' + bonus + ' Premier Ball' : '—',
+      after: fmt(after), afterColor: after < 0 ? '#ff8f8f' : '#f1f3f8',
+      space: tab === 1 ? 'libera espaço' : noSpace ? 'Mochila cheia' : 'usa ' + slots + ' · sobram ' + (free - slots), spaceColor: noSpace ? '#ff8f8f' : '#c7d2ec',
+      total: fmt(total), goLabel: locked ? 'Bloqueado' : noSpace ? 'Sem espaço' : tab === 1 ? 'Vender' : tab === 2 ? 'Recomprar' : 'Comprar',
+      goBg: tab === 1 ? '#6be08f' : '#ffcf4a', goFg: tab === 1 ? '#08301a' : '#1d1500', goOp: can ? 1 : .4,
+      go: function () { if (!can) return; if (tab === 0 && total >= 1000) self.setState({ confirm: true }); else doIt(); },
+      confirm: st.confirm, confirmTitle: s ? qty + '× ' + s.name : '', doBuy: function () { doIt(); }, cancel: function () { self.setState({ confirm: false }); },
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Modelo C · Arcade Pop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@700;800;900&amp;display=swap">
+<style>
+body{margin:0}
+.scene{position:absolute;inset:0;background:radial-gradient(ellipse 230px 140px at 1230px 640px,#38b6ff 0 58%,#1f8be0 59% 64%,#ffe39a 65% 69%,transparent 70%),linear-gradient(118deg,transparent 0 40%,#f2c47a 40% 46.5%,transparent 46.5%),radial-gradient(circle,#8be36a 0 2.5px,transparent 3.5px) 0 0/34px 34px,linear-gradient(170deg,#6fd95a,#3fbf4f)}
+.tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 38% 34%,#8ff07a 0 22%,#3fbf4f 55%,#23943a 100%);box-shadow:0 0 0 4px #14361c,14px 18px 0 rgba(10,40,20,.3)}
+.stk{background:#2a1b52;border:3px solid #120a2b;box-shadow:0 5px 0 #120a2b;border-radius:18px}
+.lil{font-family:'Lilita One',Impact,sans-serif;letter-spacing:.02em}
+.pill{height:12px;border-radius:999px;background:#120a2b;overflow:hidden;border:2px solid #120a2b}
+.pill i{display:block;height:100%;border-radius:999px;background-image:repeating-linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.18) 16px 18px)}
+.face{border-radius:50%;flex:none;border:3px solid #120a2b;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.35)}
+.sk{position:relative;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #120a2b;box-shadow:0 5px 0 #120a2b,inset 0 -7px 0 rgba(0,0,0,.18),inset 0 5px 0 rgba(255,255,255,.3)}
+.kb{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;background:#ffd23f;border:3px solid #120a2b;display:flex;align-items:center;justify-content:center;font:900 12px Nunito,sans-serif;color:#120a2b}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Nunito, 'Trebuchet MS', sans-serif; color: #fff; background: #3fbf4f">
+<div class="scene"></div>
+<div class="tree" style="width: 150px; height: 150px; left: 300px; top: 30px"></div>
+<div class="tree" style="width: 120px; height: 120px; left: 470px; top: 150px"></div>
+<div class="tree" style="width: 170px; height: 170px; left: 1310px; top: 230px"></div>
+<div class="tree" style="width: 140px; height: 140px; left: 560px; top: 600px"></div>
+<div style="position: absolute; left: 700px; top: 440px; width: 40px; height: 40px; border-radius: 50%; background: #3a4566; border: 3px solid #120a2b"></div>
+<div style="position: absolute; left: 760px; top: 402px; width: 36px; height: 36px; border-radius: 50%; background: #ff8a3d; border: 3px solid #120a2b"></div>
+<div style="position: absolute; left: 940px; top: 320px; width: 38px; height: 38px; border-radius: 50%; background: #e0b07a; border: 3px solid #120a2b; box-shadow: 0 0 0 4px #ff4f9a"></div>
+<div style="position: absolute; left: 892px; top: 236px; width: 140px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div class="stk lil" style="padding: 4px 14px; font-size: 16px; border-radius: 14px; transform: rotate(-3deg); background: #ff4f9a">Criatura 016!</div>
+<div class="pill" style="width: 96px; height: 10px"><i style="width: 64%; background-color: #9be15d"></i></div>
+</div>
+
+<div style="position: absolute; left: 22px; top: 20px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{party}}" as="p" hint-placeholder-count="2">
+<div class="stk" style="width: 220px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; transform: skewX(-6deg)">
+<div class="face" style="width: 34px; height: 34px; background: {{p.c}}"></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span class="lil" style="font-size: 16px">{{p.name}}</span><div class="pill" style="height: 8px"><i style="width: {{p.hp}}; background-color: #9be15d"></i></div></div>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; right: 24px; top: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="position: relative; width: 172px; height: 172px; border-radius: 50%; border: 4px solid #120a2b; box-shadow: 0 0 0 6px #ffd23f, 0 0 0 9px #120a2b, 0 9px 0 6px #120a2b; background: radial-gradient(ellipse 34px 22px at 114px 118px, #38b6ff 0 60%, transparent 62%), linear-gradient(118deg, transparent 0 42%, #f2c47a 42% 50%, transparent 50%), #6fd95a">
+<div style="position: absolute; left: 76px; top: 70px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 24px solid #ff4f9a"></div>
+</div>
+<div class="stk lil" style="padding: 5px 16px; font-size: 16px; background: #2ee6d6; color: #120a2b; transform: rotate(2deg)">Rota 1</div>
+<div class="stk" style="width: 260px; box-sizing: border-box; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<span class="lil" style="font-size: 14px; color: #ffd23f">Missão</span>
+<span style="font: 900 16px Nunito, sans-serif">Selvagens agitados</span>
+<div class="pill"><i style="width: 60%; background-color: #ffd23f"></i></div>
+</div>
+</div>
+
+<div style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 0; opacity: {{m.op}}">
+<div class="face" style="width: 54px; height: 54px; background: {{m.c}}; box-shadow: {{m.ring}}; position: relative; z-index: 1"></div>
+<div class="stk" style="width: 136px; margin-left: -12px; padding: 6px 10px 6px 18px; border-radius: 0 16px 16px 0; display: flex; flex-direction: column; gap: 4px; background: {{m.plate}}"><span class="lil" style="font-size: 14px">{{m.name}}</span><div class="pill" style="height: 8px"><i style="width: {{m.hp}}; background-color: {{m.hpc}}"></i></div></div>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 50%; bottom: 14px; width: 720px; height: 260px; transform: translateX(-50%)">
+<div class="stk" style="position: absolute; left: 0; right: 0; bottom: 56px; height: 100px; border-radius: 34px; background: linear-gradient(180deg, #3a2470, #2a1b52)"></div>
+<div style="position: absolute; left: 24px; bottom: 72px; display: flex; gap: 14px">
+<sc-for list="{{left}}" as="s" hint-placeholder-count="3"><div class="sk" style="background: {{s.c}}; margin-top: {{s.drop}}"><span class="kb">{{s.k}}</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#120a2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></div></sc-for>
+</div>
+<div style="position: absolute; right: 24px; bottom: 72px; display: flex; gap: 14px">
+<sc-for list="{{right}}" as="s" hint-placeholder-count="3"><div class="sk" style="background: {{s.c}}"><span class="kb">{{s.k}}</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#120a2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></div></sc-for>
+</div>
+<div style="position: absolute; left: 50%; bottom: 48px; width: 172px; height: 172px; transform: translateX(-50%)">
+<svg width="172" height="172" viewBox="0 0 200 200" style="position: absolute; inset: 0"><circle cx="100" cy="100" r="96" fill="#120a2b"></circle><path d="M100 184 A84 84 0 0 1 100 16" fill="none" stroke="#3a2470" stroke-width="16"></path><path d="M100 184 A84 84 0 0 1 100 16" fill="none" stroke="#9be15d" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="74 100"></path><path d="M100 184 A84 84 0 0 0 100 16" fill="none" stroke="#3a2470" stroke-width="16"></path><path d="M100 184 A84 84 0 0 0 100 16" fill="none" stroke="#2ee6d6" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="62 100"></path></svg>
+<div class="face" style="position: absolute; left: 32px; top: 32px; width: 102px; height: 102px; background: radial-gradient(circle at 34% 28%, #fff 0 7%, #ffb36b 26%, #ff8a3d 60%)"></div>
+</div>
+<div class="stk lil" style="position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%) rotate(-2deg); padding: 3px 14px; font-size: 18px; background: #ff8a3d; color: #120a2b">Criatura 004</div>
+<div style="position: absolute; left: 70px; bottom: 6px; display: flex; gap: 10px">
+<sc-for list="{{utils}}" as="u" hint-placeholder-count="2"><div class="sk" style="width: 44px; height: 44px; background: {{u.bg}}"><span class="kb" style="width: 20px; height: 20px; font-size: 10px; top: -7px; left: -7px">{{u.k}}</span></div></sc-for>
+</div>
+<div style="position: absolute; right: 70px; bottom: 6px; display: flex; gap: 10px">
+<sc-for list="{{utils2}}" as="u" hint-placeholder-count="2"><div class="sk" style="width: 44px; height: 44px; background: {{u.bg}}"><span class="kb" style="width: 20px; height: 20px; font-size: 10px; top: -7px; left: -7px">{{u.k}}</span></div></sc-for>
+</div>
+</div>
+
+<div style="position: absolute; right: 24px; bottom: 26px; display: flex; gap: 10px">
+<sc-for list="{{sys}}" as="s" hint-placeholder-count="3"><div class="stk" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg><span class="lil" style="font-size: 14px; color: #ffd23f">{{s.k}}</span></div></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var I = { claw: 'M6 18 14 6M10 20l8-12M14 21l6-9', fire: 'M12 3c1 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.4 2.9C11 8.3 11 5.8 12 3z', smoke: 'M4 15a4 4 0 0 1 4-4 5 5 0 0 1 9 1 3 3 0 0 1 3 3 3 3 0 0 1-3 3H8a4 4 0 0 1-4-3z', fang: 'M5 6c2 4 2 8 1 13M19 6c-2 4-2 8-1 13M5 6h14', wave: 'M3 12c3-4 6-4 9 0s6 4 9 0' };
+    var T = [['Criatura 004', '#ff8a3d', 74, true], ['Criatura 001', '#9be15d', 100], ['Criatura 007', '#38b6ff', 46], ['Criatura 025', '#ffd23f', 88], ['Criatura 016', '#e0b07a', 20], ['Criatura 019', '#8a8aa6', 0]];
+    var drops = ['14px', '6px', '0px'];
+    var mv = [['1', '#f2e6c8', I.claw], ['2', '#ff8a3d', I.fire], ['3', '#f2e6c8', I.smoke], ['4', '#ff8a3d', I.fang], ['5', '#b49cff', I.wave], ['6', '#ff8a3d', I.fire]].map(function (m, i) { return { k: m[0], c: m[1], icon: m[2], drop: drops[i % 3] }; });
+    return {
+      party: [['Ana', '#38b6ff', '82%'], ['Leo', '#9be15d', '35%']].map(function (p) { return { name: p[0], c: p[1], hp: p[2] }; }),
+      team: T.map(function (t) { return { name: t[0], c: t[1], hp: t[2] + '%', hpc: t[2] > 50 ? '#9be15d' : t[2] > 20 ? '#ffd23f' : '#ff4f6a', op: t[2] === 0 ? .55 : 1, plate: t[3] ? '#ff4f9a' : '#2a1b52', ring: t[3] ? '0 0 0 4px #ffd23f, 0 5px 0 4px #120a2b' : 'inset 0 -6px 0 rgba(0,0,0,.18), inset 0 4px 0 rgba(255,255,255,.35)' }; }),
+      left: mv.slice(0, 3), right: mv.slice(3),
+      utils: [{ k: 'Q', bg: '#ff4f6a' }, { k: 'R', bg: '#b49cff' }], utils2: [{ k: 'F', bg: '#9be15d' }, { k: '+', bg: '#3a2470' }],
+      sys: [{ k: 'I', icon: 'M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2' }, { k: 'M', icon: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14' }, { k: 'Esc', icon: 'M4 7h16M4 12h16M4 17h16' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

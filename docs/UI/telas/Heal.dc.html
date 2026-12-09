@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Centro de cura</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.room{position:absolute;inset:0;background:linear-gradient(180deg,#f6e3ea 0 30%,#e8c6d2 30% 32%,transparent 32%),repeating-conic-gradient(#fbf3f6 0 25%,#f0dde4 0 50%) 0 0/110px 110px}
+.npc{position:absolute;width:52px;height:76px}
+.npc .h{position:absolute;left:10px;top:0;width:32px;height:32px;border-radius:50%;background:#ffd9c2}
+.npc .hat{position:absolute;left:4px;top:-8px;width:44px;height:20px;border-radius:20px 20px 6px 6px}
+.npc .b{position:absolute;left:4px;top:28px;width:44px;height:48px;border-radius:16px 16px 8px 8px}
+.npc .sh{position:absolute;left:0;top:68px;width:52px;height:14px;border-radius:50%;background:rgba(0,0,0,.18)}
+.glass{background:linear-gradient(180deg,rgba(16,24,46,.9),rgba(8,12,26,.92));border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.box{position:absolute;left:50%;bottom:30px;width:1100px;height:200px;transform:translateX(-50%);box-sizing:border-box;border-radius:24px;background:linear-gradient(180deg,rgba(16,24,46,.95),rgba(8,12,26,.97));border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.plate{position:absolute;left:180px;top:-22px;padding:6px 18px;border-radius:12px;font:700 22px Teko,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#08101f;background:#ff9ab0}
+.por{position:absolute;left:24px;bottom:18px;width:136px;height:160px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#ffe0ea,#e07a9a)}
+.slot{position:relative;width:62px;height:62px;border-radius:50%;background:rgba(9,14,30,.85);box-shadow:0 0 0 2px rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;inset:-4px;border-radius:50%}
+.hp{position:absolute;left:6px;right:6px;bottom:-10px;height:5px;border-radius:3px;background:rgba(0,0,0,.5);overflow:hidden}
+.hp i{display:block;height:100%;transition:width 1.4s ease-out,background 1.4s}
+@keyframes spark{0%{opacity:0;transform:translateY(10px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-50px) scale(1.1)}}
+@keyframes glowr{0%,100%{box-shadow:0 0 0 3px #6be08f,0 0 10px #6be08f}50%{box-shadow:0 0 0 3px #b8ffd0,0 0 26px #6be08f}}
+.healing .ring{animation:glowr 1s ease-in-out infinite}
+.sp{position:absolute;width:10px;height:10px;border-radius:50%;background:#b8ffd0;box-shadow:0 0 10px #6be08f;opacity:0}
+.healing .sp{animation:spark 1.6s ease-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.more{animation:bob 1s ease-in-out infinite}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-10px)}12%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:1}}
+.toast{position:absolute;left:50%;top:40px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:14px;background:rgba(9,14,30,.92);border:1px solid #6be08f;animation:pop .6s ease-out forwards}
+</style>
+</helmet>
+<div class="{{fx}}" style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #fbf3f6">
+<div class="room"></div>
+<div style="position: absolute; left: 520px; top: 250px; width: 560px; height: 86px; border-radius: 18px; background: linear-gradient(180deg, #ffffff, #f0d6e0); box-shadow: 0 12px 0 #d79ab0, 0 26px 40px rgba(0,0,0,.18)"></div>
+<div style="position: absolute; left: 520px; top: 250px; width: 560px; height: 12px; border-radius: 18px 18px 0 0; background: #ff5c7a"></div>
+<div style="position: absolute; left: 920px; top: 196px; width: 120px; height: 60px; border-radius: 12px; background: linear-gradient(180deg, #e9eef8, #b9c3d8); display: flex; gap: 6px; align-items: center; justify-content: center"><sc-for list="{{machine}}" as="b" hint-placeholder-count="6"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{b.c}}; box-shadow: {{b.sh}}"></span></sc-for></div>
+<div class="npc" style="left: 774px; top: 176px"><div class="sh"></div><div class="b" style="background: #fff; box-shadow: inset 0 -10px 0 #ffd0dc"></div><div class="h"></div><div class="hat" style="background: #ff8fb0"></div></div>
+<div style="position: absolute; left: 640px; top: 40px; padding: 6px 16px; border-radius: 10px; background: #ff5c7a; font: 700 22px Teko, sans-serif; letter-spacing: .12em; box-shadow: 0 6px 0 #c23a56">CENTRO DE CURA</div>
+
+<div style="position: absolute; left: 774px; top: {{playerY}}; width: 52px; height: 76px; transition: top .6s">
+<div class="npc" style="left: 0; top: 0"><div class="sh"></div><div class="b" style="background: #2a3557; box-shadow: 0 0 0 3px rgba(78,227,255,.5)"></div><div class="h"></div><div class="hat" style="background: #ff4d6d"></div></div>
+<span class="sp" style="left: -10px; top: 30px; animation-delay: 0s"></span><span class="sp" style="left: 50px; top: 20px; animation-delay: .4s"></span><span class="sp" style="left: 20px; top: 50px; animation-delay: .8s"></span><span class="sp" style="left: 60px; top: 56px; animation-delay: 1.2s"></span>
+</div>
+
+<sc-if value="{{showPrompt}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{talk}}" style="position: absolute; left: 800px; top: 128px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(9,14,30,.92); border: 1px solid rgba(255,255,255,.25); color: #f1f3f8; font: 600 15px Barlow, sans-serif; cursor: pointer; white-space: nowrap"><span class="key" style="background: #6be08f; border-radius: 50%">A</span><span class="key">E</span>Falar com a enfermeira</button>
+</sc-if>
+
+<div class="glass" style="position: absolute; left: 22px; top: 22px; padding: 14px 16px 22px; border-radius: 18px; display: flex; flex-direction: column; gap: 12px">
+<span class="lbl">Equipe no HUD</span>
+<div style="display: flex; gap: 12px">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="6">
+<div class="slot" style="opacity: {{m.op}}"><span class="ring"></span><div style="width: 50px; height: 50px"><svg width="50" height="50" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></div><div class="hp"><i style="width: {{m.pct}}; background: {{m.c}}"></i></div></div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div class="toast"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6be08f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><div style="display: flex; flex-direction: column"><span style="font: 700 16px Barlow, sans-serif">Equipe restaurada</span><span style="font-size: 13px; color: #c7d2ec">Vida, energia e estados · ponto de retorno salvo aqui</span></div></div>
+</sc-if>
+
+<sc-if value="{{showBox}}" hint-placeholder-val="{{ false }}">
+<div class="box">
+<div class="plate">Enfermeira do Centro</div>
+<div class="por"><div style="position: absolute; left: 14px; top: 96px; width: 108px; height: 90px; border-radius: 40px 40px 0 0; background: #fff; box-shadow: inset 0 -16px 0 #ffd0dc"></div><div style="position: absolute; left: 34px; top: 30px; width: 68px; height: 68px; border-radius: 50%; background: #ffd9c2"></div><div style="position: absolute; left: 26px; top: 18px; width: 84px; height: 32px; border-radius: 40px 40px 8px 8px; background: #ff8fb0"></div><div style="position: absolute; left: 54px; top: 58px; width: 8px; height: 11px; border-radius: 50%; background: #1a1222"></div><div style="position: absolute; left: 76px; top: 58px; width: 8px; height: 11px; border-radius: 50%; background: #1a1222"></div><div style="position: absolute; left: 58px; top: 78px; width: 20px; height: 8px; border-bottom: 3px solid #c2506a; border-radius: 0 0 12px 12px"></div></div>
+<div style="position: absolute; left: 180px; top: 36px; right: 60px; font-size: 22px; line-height: 1.55">{{line}}</div>
+<button type="button" onClick="{{next}}" style="position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer; border-radius: 24px" aria-label="Continuar"></button>
+<div class="more" style="position: absolute; right: 30px; bottom: 20px; display: flex; align-items: center; gap: 8px; font: 600 14px Barlow, sans-serif; color: #c7d2ec"><span class="key" style="background: #6be08f; border-radius: 50%">A</span>{{nextLabel}}<svg width="16" height="16" viewBox="0 0 24 24" fill="#ffcf4a"><path d="M4 7h16l-8 11z"></path></svg></div>
+</div>
+</sc-if>
+<div style="position: absolute; right: 22px; top: 22px; max-width: 360px; padding: 12px 14px; border-radius: 14px; background: rgba(9,14,30,.85); font-size: 13px; line-height: 1.5; color: #c7d2ec">Sem menu: é só falar. A cura acontece enquanto a fala aparece, e o depósito é outro balcão. Clique no botão “Falar” e na caixa para ver a sequência.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 0 }; }
+  renderVals() {
+    var self = this, st = this.state, s = st.step;
+
+    var PARTS = ['biped', 'quad', 'bird', 'flame', 'curl', 'zig', 'shell', 'ears', 'cheeks', 'bulb', 'bigEars', 'ratTail', 'teeth', 'spots', 'scarfB', 'scarfQ'];
+    function cr(body, parts, pal, scarf) {
+      var on = {}; on[body] = 1; parts.forEach(function (p) { on[p] = 1; });
+      if (scarf) on[body === 'quad' ? 'scarfQ' : 'scarfB'] = 1;
+      var d = {}; PARTS.forEach(function (p) { d[p] = on[p] ? 'inline' : 'none'; });
+      return { d: d, main: pal[0], dark: pal[1], belly: pal[2], accent: pal[3] || pal[1] };
+    }
+
+    var R = [['Criatura 004', 118, 160, 'biped', ['flame', 'curl'], ['#ff8a3d', '#c9531f', '#ffd59a', '#ffcf4a']], ['Criatura 001', 216, 216, 'quad', ['bulb', 'spots'], ['#6fd1b0', '#3a9a80', '#b5f0dc', '#4caf50']], ['Criatura 007', 71, 185, 'biped', ['shell', 'curl'], ['#7cc6ff', '#a0673a', '#ffe2a8', '#5aa9ff']], ['Criatura 025', 182, 208, 'biped', ['ears', 'cheeks', 'zig'], ['#ffd84a', '#c99a00', '#ffe98a', '#ff5c5c']], ['Criatura 016', 26, 130, 'bird', [], ['#c9a27a', '#8a6440', '#f3e2c4', '#e07a5a']], ['Criatura 019', 0, 120, 'quad', ['bigEars', 'ratTail', 'teeth'], ['#a37ad6', '#6a4a9a', '#efe2c8', '#ffb3c7']]];
+    var healed = s >= 1;
+    var LINES = ['', 'Olá! Deixa que eu cuido da sua equipe… só um instante.', 'Prontinho! Sua equipe está restaurada. Volte sempre!'];
+    return {
+      fx: s === 1 ? 'healing' : '',
+      playerY: s === 0 ? '520px' : '360px',
+      showPrompt: s === 0, showBox: s > 0, done: s === 2,
+      line: LINES[s], nextLabel: s === 1 ? 'continuar' : 'fechar',
+      talk: function () { self.setState({ step: 1 }); },
+      next: function () { self.setState({ step: s === 1 ? 2 : 0 }); },
+      machine: R.map(function () { return { c: healed ? '#6be08f' : '#ff5c7a', sh: healed ? '0 0 8px #6be08f' : 'none' }; }),
+      team: R.map(function (r) { var hp = healed ? r[2] : r[1], p = Math.round(hp / r[2] * 100); return { pct: p + '%', c: p > 50 ? '#6be08f' : p > 20 ? '#ffcf4a' : '#ff6b6b', op: p === 0 ? .45 : 1, cr: cr(r[3], r[4], r[5], false) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

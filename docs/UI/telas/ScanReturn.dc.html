@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NPC de Scan e Return</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.win{position:absolute;left:40px;top:28px;right:40px;bottom:28px;transform:scale(.8);transform-origin:right center;border-radius:26px;background:rgba(9,14,30,.96);border:1px solid rgba(78,227,255,.3);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.tab{border:0;background:transparent;color:#c7d2ec;font:600 17px Barlow,sans-serif;padding:10px 20px;border-radius:12px;cursor:pointer}
+.tab.on{background:rgba(78,227,255,.14);color:#fff;box-shadow:inset 0 -3px 0 #4ee3ff}
+.cell{position:relative;height:84px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.cell.on{border-color:#ffcf4a;box-shadow:0 0 0 3px rgba(255,207,74,.22)}
+.cell .ic{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.cell .q{position:absolute;right:6px;bottom:4px;font:700 12px 'JetBrains Mono',monospace;color:#fff;text-shadow:0 1px 2px #000}
+.cell .r{position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%}
+.in{position:relative;width:96px;height:96px;border-radius:20px;border:2px dashed rgba(78,227,255,.35);display:flex;align-items:center;justify-content:center;background:rgba(78,227,255,.04)}
+.in.full{border-style:solid;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+.qb{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#f1f3f8;font:700 20px Barlow,sans-serif;cursor:pointer;padding:0}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font:600 14px Barlow,sans-serif}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;border-radius:14px;border:0;font:700 17px Barlow,sans-serif;cursor:pointer}
+@keyframes scanl{0%{top:0}100%{top:100%}}
+.scanning .sl{animation:scanl .9s ease-in-out infinite alternate}
+@keyframes reveal{0%{transform:scale(.3) rotate(-12deg);opacity:0}60%{transform:scale(1.15) rotate(3deg);opacity:1}100%{transform:scale(1)}}
+.rev{animation:reveal .5s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes rays{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: linear-gradient(180deg, #2a3a4a, #10161f)">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, #3a4a5a 0 36%, #2a3442 36% 38%, transparent 38%), repeating-conic-gradient(#3a4656 0 25%, #323d4c 0 50%) 0 0/90px 90px"></div>
+<div style="position: absolute; left: 60px; top: 150px; width: 210px; height: 220px; border-radius: 18px; background: linear-gradient(180deg, #c9d3ea, #8a96b3); box-shadow: 0 12px 0 #5a6480, 0 30px 40px rgba(0,0,0,.35)"><div style="position: absolute; left: 20px; right: 20px; top: 24px; height: 90px; border-radius: 12px; background: #0b1224; overflow: hidden; box-shadow: inset 0 0 0 3px #4ee3ff"><div style="position: absolute; left: 0; right: 0; top: 40%; height: 3px; background: #4ee3ff; box-shadow: 0 0 14px #4ee3ff"></div></div><div style="position: absolute; left: 30px; right: 30px; bottom: 26px; height: 40px; border-radius: 10px; background: #2a3557"></div><span style="position: absolute; left: 0; right: 0; top: -30px; text-align: center; font: 700 16px Teko, sans-serif; letter-spacing: .12em; color: #4ee3ff">SCANNER</span></div>
+<div style="position: absolute; left: 90px; top: 360px"><svg width="160" height="224" viewBox="0 0 300 420" style="" aria-hidden="true">
+<ellipse cx="150" cy="404" rx="86" ry="12" fill="rgba(0,0,0,.28)"></ellipse>
+<g display="{{bento.d.bag}}"><rect x="186" y="150" width="56" height="88" rx="16" fill="{{bento.acc}}"></rect><rect x="194" y="166" width="40" height="22" rx="7" fill="rgba(0,0,0,.18)"></rect></g>
+<path d="M112 270 L104 380 L140 380 L148 290 Z" fill="{{bento.bottom}}"></path><path d="M188 270 L196 380 L160 380 L152 290 Z" fill="{{bento.bottom}}"></path>
+<path d="M96 372 h48 a6 6 0 0 1 6 6 v10 h-60 v-8 a8 8 0 0 1 6 -8z" fill="{{bento.shoes}}"></path><path d="M204 372 h-48 a6 6 0 0 0 -6 6 v10 h60 v-8 a8 8 0 0 0 -6 -8z" fill="{{bento.shoes}}"></path>
+<path d="M98 150 C98 132 116 124 150 124 C184 124 202 132 202 150 L208 280 L92 280 Z" fill="{{bento.top}}"></path>
+<path d="M136 124 L150 170 L164 124 Z" fill="{{bento.top2}}"></path>
+<rect x="92" y="262" width="116" height="16" rx="6" fill="{{bento.top2}}"></rect>
+<path d="M98 150 C80 160 70 200 72 248" fill="none" stroke="{{bento.top}}" stroke-width="26" stroke-linecap="round"></path><path d="M202 150 C220 160 230 200 228 248" fill="none" stroke="{{bento.top}}" stroke-width="26" stroke-linecap="round"></path>
+<circle cx="72" cy="256" r="13" fill="{{bento.skin}}"></circle><circle cx="228" cy="256" r="13" fill="{{bento.skin}}"></circle>
+<rect x="138" y="104" width="24" height="24" rx="8" fill="{{bento.skin}}"></rect>
+<circle cx="150" cy="74" r="46" fill="{{bento.skin}}"></circle>
+<path d="M104 74 C102 40 124 22 150 22 C178 22 198 40 196 72 C186 56 170 50 150 52 C130 52 112 60 104 74Z" fill="{{bento.hair}}"></path>
+<path d="M104 70 C100 88 102 104 110 116 L114 84Z M196 70 C200 88 198 104 190 116 L186 84Z" fill="{{bento.hair}}"></path>
+<g display="{{bento.d.cap}}"><path d="M102 60 C102 30 124 16 150 16 C176 16 198 30 198 60 Z" fill="{{bento.hat}}"></path><path d="M150 54 C178 52 214 56 222 66 C206 70 176 66 150 64Z" fill="{{bento.hat}}"></path><circle cx="150" cy="38" r="9" fill="#fff" opacity=".9"></circle></g>
+<g display="{{bento.d.hat}}"><ellipse cx="150" cy="44" rx="74" ry="14" fill="{{bento.hat}}"></ellipse><path d="M114 44 C114 12 186 12 186 44Z" fill="{{bento.hat}}"></path><rect x="114" y="34" width="72" height="8" fill="rgba(0,0,0,.2)"></rect></g>
+<ellipse cx="134" cy="80" rx="6" ry="8" fill="#10131c"></ellipse><ellipse cx="166" cy="80" rx="6" ry="8" fill="#10131c"></ellipse><circle cx="136" cy="77" r="2" fill="#fff"></circle><circle cx="168" cy="77" r="2" fill="#fff"></circle>
+<path d="M140 100 Q150 107 160 100" fill="none" stroke="#10131c" stroke-width="3" stroke-linecap="round"></path>
+</svg></div>
+<div style="position: absolute; left: 70px; top: 330px; padding: 4px 12px; border-radius: 10px; background: rgba(9,14,30,.9); border: 1px solid rgba(78,227,255,.5); font: 700 14px Barlow, sans-serif">Seu Bento</div>
+<div style="position: absolute; left: 150px; top: 820px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55)"></div>
+<div class="win">
+<div style="position: absolute; left: 24px; top: 18px; right: 24px; height: 70px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="position: relative; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(160deg,#9aa6c4,#4b5674); overflow: hidden; flex: none"><div style="position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: #e0aa82"></div><div style="position: absolute; left: 12px; top: 20px; width: 32px; height: 8px; border-radius: 4px; background: #4ee3ff; box-shadow: 0 0 8px #4ee3ff"></div><div style="position: absolute; left: 6px; top: 40px; width: 44px; height: 30px; border-radius: 18px 18px 0 0; background: #f1f3f8"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font: 700 34px Teko, sans-serif; text-transform: uppercase; line-height: .8">Seu Bento · reciclador</span><span class="lbl">“{{line}}”</span></div>
+<div style="margin-left: 30px; display: flex; gap: 4px; align-items: center"><span class="key" style="background: #c9d3ea; border-radius: 7px">LB</span><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for><span class="key" style="background: #c9d3ea; border-radius: 7px">RB</span></div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 8px"><svg viewBox="0 0 128 128" width="30" height="30" aria-hidden="true"><defs><linearGradient id="gBc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gBc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gBc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gBc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg><span style="font: 600 28px Teko, sans-serif; line-height: 1">{{wallet}}</span></div>
+</div>
+
+<div style="position: absolute; left: 24px; top: 108px; width: 560px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between"><span class="lbl">Sua mochila</span><span class="lbl" style="letter-spacing: .06em">{{bagHint}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{bag}}" as="b" hint-placeholder-count="18"><button type="button" class="{{b.cls}}" onClick="{{b.pick}}" style="opacity: {{b.op}}" aria-label="{{b.name}}"><span class="r" style="background: {{b.rc}}"></span><span class="ic" style="background: {{b.bg}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.icon}}"></path></svg></span><span class="q">{{b.q}}</span></button></sc-for>
+</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.03); font-size: 13px; line-height: 1.5; color: #c7d2ec">{{bagNote}}</div>
+</div>
+
+<sc-if value="{{isScan}}" hint-placeholder-val="{{ true }}">
+<div class="{{scanCls}}" style="position: absolute; left: 610px; top: 108px; right: 24px; bottom: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span class="lbl">Coloque 5 itens da mesma raridade</span>
+<div style="position: relative; display: flex; gap: 10px; padding: 18px; border-radius: 20px; background: rgba(78,227,255,.04); border: 1px solid rgba(78,227,255,.2); overflow: hidden">
+<span class="sl" style="position: absolute; left: 0; right: 0; height: 3px; background: #4ee3ff; box-shadow: 0 0 16px #4ee3ff; display: {{beamShow}}"></span>
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="5"><button type="button" class="{{s.cls}}" onClick="{{s.pick}}" style="cursor: pointer; padding: 0"><sc-if value="{{s.has}}" hint-placeholder-val="{{ false }}"><span style="width: 58px; height: 58px; border-radius: 15px; background: {{s.bg}}; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></span></sc-if><sc-if value="{{s.empty}}" hint-placeholder-val="{{ true }}"><span style="font: 600 30px Teko, sans-serif; color: rgba(78,227,255,.5)">+</span></sc-if></button></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4ee3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"></path></svg></div>
+<div style="position: relative; height: 230px; border-radius: 22px; background: rgba(255,255,255,.03); border: 1px solid {{res.border}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{res.has}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; width: 360px; height: 360px; border-radius: 50%; background: repeating-conic-gradient({{res.ray}} 0 10deg, transparent 10deg 30deg); animation: rays 8s linear infinite; -webkit-mask: radial-gradient(circle, #000 25%, transparent 65%); mask: radial-gradient(circle, #000 25%, transparent 65%)"></span>
+<div class="rev" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 96px; height: 96px; border-radius: 24px; background: {{res.bg}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px {{res.glow}}"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{res.icon}}"></path></svg></span><span style="font: 700 28px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{res.name}}</span><span class="lbl" style="color: {{res.c}}">{{res.rar}}</span></div>
+</sc-if>
+<sc-if value="{{res.none}}" hint-placeholder-val="{{ true }}"><span style="color: #6f7ea6; font: 600 15px Barlow, sans-serif">{{res.wait}}</span></sc-if>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="lbl">O que pode sair</span>
+<sc-for list="{{odds}}" as="o" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 12px minmax(0, 1fr) 50px; gap: 10px; align-items: center; font: 600 14px Barlow, sans-serif"><span style="width: 12px; height: 12px; border-radius: 4px; background: {{o.c}}"></span><span>{{o.t}}</span><span style="font: 700 13px 'JetBrains Mono', monospace; text-align: right; color: {{o.c}}">{{o.p}}</span></div></sc-for>
+<div><div class="row"><span style="color: #93a3c7">Taxa do scan</span><span style="display: flex; gap: 5px; align-items: center"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gAc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gAc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gAc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gAc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg>50</span></div><div class="row"><span style="color: #93a3c7">Itens colocados</span><span>{{count}} de 5</span></div></div>
+<span style="font-size: 12px; color: #93a3c7; line-height: 1.5">O sorteio é feito no servidor e fica registrado. Os 5 itens somem ao escanear, mesmo se sair o pior resultado.</span>
+<button type="button" class="go" onClick="{{scan}}" style="margin-top: auto; background: #4ee3ff; color: #08101f; opacity: {{scanOp}}"><span class="key" style="background: #08101f; color: #4ee3ff">A</span>{{scanLabel}}</button>
+<button type="button" class="go" onClick="{{clear}}" style="background: rgba(255,255,255,.06); color: #f1f3f8; border: 1px solid rgba(255,255,255,.2)">Tirar tudo</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isRet}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 610px; top: 108px; right: 24px; bottom: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="lbl">Item escolhido</span>
+<div style="display: flex; gap: 16px; align-items: center; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.04)"><span style="width: 76px; height: 76px; border-radius: 20px; background: {{ret.bg}}; display: flex; align-items: center; justify-content: center; flex: none"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ret.icon}}"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font: 700 30px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{ret.name}}</span><span class="lbl" style="color: {{ret.c}}">{{ret.rar}} · você tem {{ret.have}}</span></div></div>
+<span class="lbl">Quantidade</span>
+<div style="display: flex; gap: 10px; align-items: center"><button type="button" class="qb" onClick="{{minus}}" aria-label="Menos">−</button><div style="flex: 1; height: 44px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,207,74,.5); display: flex; align-items: center; justify-content: center; font: 600 30px Teko, sans-serif">{{qty}}</div><button type="button" class="qb" onClick="{{plus}}" aria-label="Mais">+</button><button type="button" class="qb" onClick="{{all}}" style="width: auto; padding: 0 14px; font: 700 12px 'JetBrains Mono', monospace">TUDO</button></div>
+<div><div class="row"><span style="color: #93a3c7">Seu Bento paga cada</span><span style="display: flex; gap: 5px; align-items: center"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gAc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gAc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gAc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gAc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg>{{ret.unit}}</span></div><div class="row"><span style="color: #93a3c7">No Mark pagaria</span><span>{{ret.mark}}</span></div><div class="row"><span style="color: #93a3c7">Você recebe</span><span style="display: flex; gap: 5px; align-items: center; color: #6be08f"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gAc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gAc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gAc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gAc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg>{{ret.total}}</span></div></div>
+<button type="button" class="go" onClick="{{sell}}" style="margin-top: auto; background: #6be08f; color: #08301a; opacity: {{sellOp}}"><span class="key" style="background: #08301a; color: #6be08f">A</span>Devolver por {{ret.total}}</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08)">
+<span class="lbl" style="color: #ffcf4a">Como funciona</span>
+<span style="font-size: 14px; line-height: 1.55; color: #dbe1ee">O Seu Bento aceita quase tudo, até o que o Mark não compra (materiais raros, módulos velhos, itens de evento passados). Em troca, paga pouco: cerca de 1/5 do valor.</span>
+<span style="font-size: 14px; line-height: 1.55; color: #dbe1ee">Itens com vínculo de personagem também podem ser devolvidos aqui. Itens-chave de missão não.</span>
+<span class="lbl" style="margin-top: 8px">Devolvidos agora</span>
+<sc-for list="{{log}}" as="l" hint-placeholder-count="3"><div class="row"><span>{{l.t}}</span><span style="color: #6be08f">+{{l.v}}</span></div></sc-for>
+<span style="font-size: 12px; color: #93a3c7; margin-top: auto">Sem recompra: o que é devolvido aqui não volta.</span>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 0, slots: [0, 0, 1, -1, -1], res: -1, scanning: false, sel: 6, qty: 1, wallet: 12480, used: {}, log: [] }; }
+  renderVals() {
+    var self = this, st = this.state;
+
+    function tr(p, head) { var d = { cap: head === 'cap' ? 'inline' : 'none', hat: head === 'hat' ? 'inline' : 'none', bag: p.bag ? 'inline' : 'none' };
+      return { d: d, skin: p.skin, hair: p.hair, hat: p.hat || '#ff4d6d', top: p.top, top2: p.top2, bottom: p.bottom, shoes: p.shoes, acc: p.acc || '#c98a3a' }; }
+
+    var I = { feather: 'M20 4C11 4 6 9 5 19M5 19l5-5M9 9h6M8 13h5', claw: 'M6 18 14 6M10 20l8-12M14 21l6-9', shield: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', crystal: 'M12 2l5 6-5 14-5-14zM7 8h10', stone: 'M12 3l7 6-3 11H8L5 9z', potion: 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', ball: 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', tm: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z', lantern: 'M9 3h6M8 6h8l-1 12H9zM10 21h4' };
+    var RAR = { c: ['Comum', '#c9d1e0'], i: ['Incomum', '#6be08f'], r: ['Raro', '#5aa9ff'], e: ['Épico', '#b58cff'] };
+    var B = [['Pena de Criatura 016', 'c', I.feather, 'linear-gradient(160deg,#9aa6c4,#4b5674)', 14, 3, '3'], ['Cauda de Criatura 019', 'c', I.claw, 'linear-gradient(160deg,#9aa6c4,#4b5674)', 6, 4, '4'], ['Fragmento de cristal', 'c', I.crystal, 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', 9, 18, '18'], ['Escama brilhante', 'r', I.shield, 'linear-gradient(160deg,#9fe6ff,#2f9ab8)', 2, 120, '120'], ['Garra Roída', 'c', I.claw, 'linear-gradient(160deg,#8e97ab,#4b5368)', 3, 25, 'não compra'], ['Núcleo Simples', 'c', 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z', 'linear-gradient(160deg,#8e97ab,#4b5368)', 2, 30, 'não compra'], ['Lanterna do festival', 'i', I.lantern, 'linear-gradient(160deg,#ffc08a,#c9601a)', 4, 60, 'não compra'], ['Poção', 'c', I.potion, 'linear-gradient(160deg,#c7a6ff,#7c4ce0)', 5, 10, '10'], ['TM Arranhão', 'c', I.tm, 'linear-gradient(160deg,#cfc4a8,#7d7258)', 1, 40, 'não compra'], ['Capture Orb', 'c', I.ball, 'linear-gradient(160deg,#ff8a8a,#d42c36)', 12, 5, '5'], ['Pedra lisa', 'c', I.stone, 'linear-gradient(160deg,#b8a06a,#6a5a3a)', 7, 8, '8'], ['Escama de Casca', 'r', I.shield, 'linear-gradient(160deg,#8fc0ff,#2f5fd6)', 1, 320, '320']];
+    var RES = [['Fragmento de cristal ×3', 'c', I.crystal, 'linear-gradient(160deg,#8fd0ff,#2f7fd6)'], ['Pedra lisa polida', 'i', I.stone, 'linear-gradient(160deg,#8fe0a6,#2f8a4f)'], ['Cristal Arcano · T2', 'r', I.crystal, 'linear-gradient(160deg,#8fc0ff,#2f5fd6)'], ['Pedra do Trovão', 'e', I.stone, 'linear-gradient(160deg,#ffe78a,#e0a800)']];
+    function have(i) { return B[i][4] - (st.used[i] || 0); }
+    var scan = st.tab === 0, ret = st.tab === 1;
+    var count = st.slots.filter(function (x) { return x >= 0; }).length;
+    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    var rs = B[st.sel], unit = Math.max(1, Math.round(rs[5] / 5)), q = Math.max(1, Math.min(st.qty, have(st.sel)));
+    return {
+      bento: tr({ skin: '#e0aa82', hair: '#e8e2d6', top: '#f1f3f8', top2: '#4ee3ff', bottom: '#4b5674', shoes: '#2a3557', bag: 0 }, 'none'),
+      line: scan ? 'Me dá 5 coisas parecidas que eu te devolvo uma melhor… às vezes.' : 'Compro qualquer tralha. Pago pouco, mas pago!',
+      tabs: ['Scan', 'Return'].map(function (l, i) { return { label: l + (i === 0 ? ' · trocar' : ' · vender barato'), cls: i === st.tab ? 'tab on' : 'tab', pick: function () { self.setState({ tab: i, res: -1 }); } }; }),
+      wallet: fmt(st.wallet), isScan: scan, isRet: ret,
+      bagHint: scan ? 'clique: pôr no scan' : 'clique: escolher para devolver',
+      bagNote: scan ? 'Dica: penas e caudas comuns sobram muito. Cinco delas podem virar um material melhor.' : 'Itens raros valem mais no Mark ou na loja de jogador. Aqui é para o que ninguém quer.',
+      bag: B.map(function (b, i) { var h = have(i), inS = st.slots.filter(function (x) { return x === i; }).length; return { name: b[0], icon: b[2], bg: b[3], rc: RAR[b[1]][1], q: String(h - (scan ? inS : 0)), op: h - (scan ? inS : 0) > 0 ? 1 : .3, cls: ret && i === st.sel ? 'cell on' : 'cell',
+        pick: function () { if (scan) { if (count >= 5 || h - inS <= 0) return; var s = st.slots.slice(); s[s.indexOf(-1)] = i; self.setState({ slots: s, res: -1 }); } else self.setState({ sel: i, qty: 1 }); } }; }),
+      scanCls: st.scanning ? 'scanning' : '', beamShow: st.scanning ? 'block' : 'none',
+      slots: st.slots.map(function (x, k) { var b = x >= 0 ? B[x] : null; return { has: !!b, empty: !b, bg: b ? b[3] : '', icon: b ? b[2] : '', cls: b ? 'in full' : 'in', pick: function () { var s = st.slots.slice(); s[k] = -1; self.setState({ slots: s }); } }; }),
+      res: st.res >= 0 ? { has: true, none: false, name: RES[st.res][0], rar: RAR[RES[st.res][1]][0], c: RAR[RES[st.res][1]][1], bg: RES[st.res][3], icon: RES[st.res][2], glow: RAR[RES[st.res][1]][1] + '88', ray: RAR[RES[st.res][1]][1] + '44', border: RAR[RES[st.res][1]][1] + '88' }
+        : { has: false, none: true, wait: st.scanning ? 'Escaneando…' : 'O resultado aparece aqui', border: 'rgba(255,255,255,.1)', name: '', rar: '', c: '', bg: '', icon: '', glow: '', ray: '' },
+      odds: [['Material comum ×3 (o mesmo tipo)', '50%', '#c9d1e0'], ['Material incomum', '35%', '#6be08f'], ['Módulo raro T2', '13%', '#5aa9ff'], ['Pedra de evolução', '2%', '#b58cff']].map(function (o) { return { t: o[0], p: o[1], c: o[2] }; }),
+      count: String(count), scanOp: count === 5 && !st.scanning ? 1 : .4, scanLabel: st.scanning ? 'Escaneando…' : count === 5 ? 'Escanear · 50 moedas' : 'Faltam ' + (5 - count) + ' itens',
+      scan: function () { if (count < 5 || st.scanning) return; var u = Object.assign({}, st.used); st.slots.forEach(function (x) { u[x] = (u[x] || 0) + 1; }); self.setState({ scanning: true, res: -1, used: u, wallet: st.wallet - 50 });
+        setTimeout(function () { self.setState({ scanning: false, res: 1, slots: [-1, -1, -1, -1, -1] }); }, 1600); },
+      clear: function () { self.setState({ slots: [-1, -1, -1, -1, -1], res: -1 }); },
+      ret: { name: rs[0], icon: rs[2], bg: rs[3], rar: RAR[rs[1]][0], c: RAR[rs[1]][1], have: String(have(st.sel)), unit: String(unit), mark: rs[6] === 'não compra' ? 'não compra' : rs[6] + ' cada', total: fmt(unit * q) },
+      qty: String(q), minus: function () { self.setState({ qty: Math.max(1, q - 1) }); }, plus: function () { self.setState({ qty: Math.min(have(st.sel), q + 1) }); }, all: function () { self.setState({ qty: have(st.sel) }); },
+      sellOp: have(st.sel) > 0 ? 1 : .4,
+      sell: function () { if (have(st.sel) <= 0) return; var u = Object.assign({}, st.used); u[st.sel] = (u[st.sel] || 0) + q; self.setState({ used: u, wallet: st.wallet + unit * q, qty: 1, log: [{ t: q + '× ' + rs[0], v: fmt(unit * q) }].concat(st.log).slice(0, 4) }); },
+      log: st.log.length ? st.log : [{ t: 'Nada ainda', v: '0' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

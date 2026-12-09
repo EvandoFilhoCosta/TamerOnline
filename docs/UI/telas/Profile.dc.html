@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Perfil do treinador</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.tab{border:0;background:transparent;color:#c7d2ec;font:600 17px Barlow,sans-serif;padding:10px 18px;border-radius:12px;cursor:pointer}
+.tab.on{background:rgba(255,207,74,.14);color:#fff;box-shadow:inset 0 -3px 0 #ffcf4a}
+.panel{position:absolute;left:720px;top:112px;width:840px;height:752px;box-sizing:border-box;padding:26px 28px;border-radius:24px;background:rgba(9,14,30,.86);border:1px solid rgba(78,227,255,.3);display:flex;flex-direction:column;gap:14px}
+.stat{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04)}
+.stat b{font:600 32px Teko,sans-serif;line-height:.9}
+.st{display:grid;grid-template-columns:140px minmax(0,1fr) 110px;gap:14px;align-items:center;font:600 15px Barlow,sans-serif}
+.stb{height:9px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;display:flex}
+.stb i{display:block;height:100%}
+.slot{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif;box-sizing:border-box}
+.slot.on{border-color:#ffcf4a;background:rgba(255,207,74,.09)}
+.slot i{width:50px;height:50px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center}
+.sub{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06);font:600 14px Barlow,sans-serif}
+.cand{height:64px;border-radius:14px;border:2px solid transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cand.on{box-shadow:0 0 0 3px #ffcf4a}
+.tt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);color:#f1f3f8;font:600 15px Barlow,sans-serif;cursor:pointer;text-align:left;box-sizing:border-box}
+.tt.on{border-color:#ffcf4a;background:rgba(255,207,74,.1)}
+.btn{padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f1f3f8;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500;font-weight:700}
+.tg{display:flex;align-items:center;gap:10px;font:600 14px Barlow,sans-serif;color:#c7d2ec;cursor:pointer;border:0;background:transparent;padding:0}
+.tg i{width:36px;height:20px;border-radius:10px;position:relative;flex:none}
+.tg i b{position:absolute;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse 600px 520px at 340px 480px, rgba(78,227,255,.16), transparent 70%), #0b0f1a">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 92px; display: flex; align-items: center; gap: 18px; padding: 0 40px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.07)">
+<span style="font: 700 44px Teko, sans-serif; text-transform: uppercase; line-height: .8">Perfil</span>
+<div style="flex: 1; display: flex; justify-content: center; gap: 6px; align-items: center"><span class="key">LB</span><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for><span class="key">RB</span></div>
+<a href="Start.dc.html" style="display: flex; gap: 8px; align-items: center; text-decoration: none; color: #c7d2ec; font: 600 15px Barlow, sans-serif"><span class="key" style="background: #ff6b6b; border-radius: 50%">B</span>Voltar</a>
+</div>
+<div style="position: absolute; left: 140px; top: 718px; width: 400px; height: 60px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,255,255,.14), transparent 70%); box-shadow: 0 0 0 2px rgba(78,227,255,.3)"></div>
+<div style="position: absolute; left: 160px; top: 250px"><svg width="360" height="504" viewBox="0 0 300 420" style="" aria-hidden="true">
+<ellipse cx="150" cy="404" rx="86" ry="12" fill="rgba(0,0,0,.28)"></ellipse>
+<g display="{{tr.d.bag}}"><rect x="186" y="150" width="56" height="88" rx="16" fill="{{tr.acc}}"></rect><rect x="194" y="166" width="40" height="22" rx="7" fill="rgba(0,0,0,.18)"></rect></g>
+<path d="M112 270 L104 380 L140 380 L148 290 Z" fill="{{tr.bottom}}"></path><path d="M188 270 L196 380 L160 380 L152 290 Z" fill="{{tr.bottom}}"></path>
+<path d="M96 372 h48 a6 6 0 0 1 6 6 v10 h-60 v-8 a8 8 0 0 1 6 -8z" fill="{{tr.shoes}}"></path><path d="M204 372 h-48 a6 6 0 0 0 -6 6 v10 h60 v-8 a8 8 0 0 0 -6 -8z" fill="{{tr.shoes}}"></path>
+<path d="M98 150 C98 132 116 124 150 124 C184 124 202 132 202 150 L208 280 L92 280 Z" fill="{{tr.top}}"></path>
+<path d="M136 124 L150 170 L164 124 Z" fill="{{tr.top2}}"></path>
+<rect x="92" y="262" width="116" height="16" rx="6" fill="{{tr.top2}}"></rect>
+<path d="M98 150 C80 160 70 200 72 248" fill="none" stroke="{{tr.top}}" stroke-width="26" stroke-linecap="round"></path><path d="M202 150 C220 160 230 200 228 248" fill="none" stroke="{{tr.top}}" stroke-width="26" stroke-linecap="round"></path>
+<circle cx="72" cy="256" r="13" fill="{{tr.skin}}"></circle><circle cx="228" cy="256" r="13" fill="{{tr.skin}}"></circle>
+<rect x="138" y="104" width="24" height="24" rx="8" fill="{{tr.skin}}"></rect>
+<circle cx="150" cy="74" r="46" fill="{{tr.skin}}"></circle>
+<path d="M104 74 C102 40 124 22 150 22 C178 22 198 40 196 72 C186 56 170 50 150 52 C130 52 112 60 104 74Z" fill="{{tr.hair}}"></path>
+<path d="M104 70 C100 88 102 104 110 116 L114 84Z M196 70 C200 88 198 104 190 116 L186 84Z" fill="{{tr.hair}}"></path>
+<g display="{{tr.d.cap}}"><path d="M102 60 C102 30 124 16 150 16 C176 16 198 30 198 60 Z" fill="{{tr.hat}}"></path><path d="M150 54 C178 52 214 56 222 66 C206 70 176 66 150 64Z" fill="{{tr.hat}}"></path><circle cx="150" cy="38" r="9" fill="#fff" opacity=".9"></circle></g>
+<g display="{{tr.d.hat}}"><ellipse cx="150" cy="44" rx="74" ry="14" fill="{{tr.hat}}"></ellipse><path d="M114 44 C114 12 186 12 186 44Z" fill="{{tr.hat}}"></path><rect x="114" y="34" width="72" height="8" fill="rgba(0,0,0,.2)"></rect></g>
+<ellipse cx="134" cy="80" rx="6" ry="8" fill="#10131c"></ellipse><ellipse cx="166" cy="80" rx="6" ry="8" fill="#10131c"></ellipse><circle cx="136" cy="77" r="2" fill="#fff"></circle><circle cx="168" cy="77" r="2" fill="#fff"></circle>
+<path d="M140 100 Q150 107 160 100" fill="none" stroke="#10131c" stroke-width="3" stroke-linecap="round"></path>
+</svg></div>
+<div style="position: absolute; left: 60px; top: 120px; display: flex; flex-direction: column; gap: 6px">
+<span class="lbl" style="color: #ffcf4a">{{title}}</span>
+<span style="font: 700 76px Teko, sans-serif; text-transform: uppercase; line-height: .78">Evando</span>
+<span style="display: flex; gap: 8px; align-items: center; font: 600 14px Barlow, sans-serif; color: #c8a8ff"><svg width="14" height="14" viewBox="0 0 24 24" fill="#c8a8ff"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"></path></svg>Chamas do Norte · Oficial</span>
+</div>
+<div style="position: absolute; left: 60px; top: 790px; width: 620px; display: flex; align-items: center; gap: 14px">
+<div style="width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(160deg, #ffe58a, #d7a21a); color: #1d1500; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none"><span style="font: 700 10px 'JetBrains Mono', monospace">NÍVEL</span><span style="font: 700 32px Teko, sans-serif; line-height: .8">14</span></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between"><span class="lbl" style="letter-spacing: .06em">XP do treinador</span><span style="font: 700 12px 'JetBrains Mono', monospace">6.240 / 10.000 · 62%</span></div><div style="height: 10px; border-radius: 5px; background: rgba(255,255,255,.1); overflow: hidden"><div style="width: 62%; height: 100%; background: linear-gradient(90deg, #4ee3ff, #ffcf4a)"></div></div><span style="font-size: 12px; color: #93a3c7">Nível 15 libera a Ultra Orb no Mark e o Planalto Gelado.</span></div>
+</div>
+
+<div class="panel">
+<sc-if value="{{tab.sum}}" hint-placeholder-val="{{ true }}">
+<span class="lbl">Resumo</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="8"><div class="stat"><span class="lbl" style="letter-spacing: .06em">{{s.k}}</span><b style="color: {{s.c}}">{{s.v}}</b><span style="font-size: 12px; color: #93a3c7">{{s.n}}</span></div></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px"><span class="lbl">Atributos do treinador</span><span style="display: flex; gap: 12px; align-items: center"><span class="lbl">Base</span><span style="width: 24px; height: 8px; border-radius: 4px; background: #4ee3ff"></span><span class="lbl">Roupa de bônus</span><span style="width: 24px; height: 8px; border-radius: 4px; background: #6be08f"></span></span></div>
+<sc-for list="{{attrs}}" as="a" hint-placeholder-count="5"><div class="st"><span style="color: #c7d2ec">{{a.k}}</span><div class="stb"><i style="width: {{a.b}}; background: #4ee3ff"></i><i style="width: {{a.p}}; background: #6be08f"></i></div><span style="font: 700 13px 'JetBrains Mono', monospace; text-align: right">{{a.v}} <span style="color: #6be08f">{{a.plus}}</span></span></div></sc-for>
+<span style="font-size: 13px; color: #93a3c7; margin-top: auto">O treinador não ataca: os atributos dele são de defesa e movimento. O nível do treinador deixa as criaturas mais fortes.</span>
+</sc-if>
+
+<sc-if value="{{tab.gear}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="lbl">Roupa de bônus · 6 espaços</span><button type="button" class="tg" onClick="{{toggleShow}}"><i style="background: {{show.bg}}"><b style="left: {{show.knob}}"></b></i>Mostrar no visual</button></div>
+<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; flex: 1; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="6"><button type="button" class="{{s.cls}}" onClick="{{s.pick}}"><i style="background: {{s.bg}}; border: {{s.border}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{s.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></i><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="lbl" style="color: {{s.lc}}">{{s.slot}}</span><span style="font: 700 15px Barlow, sans-serif">{{s.name}}</span><span style="font-size: 12px; color: #6be08f">{{s.main}}</span></span></button></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="padding: 18px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid {{sel.border}}; display: flex; flex-direction: column; gap: 8px">
+<span style="font: 700 22px Barlow, sans-serif">{{sel.name}}</span><span class="lbl" style="color: {{sel.c}}">{{sel.meta}}</span>
+<sc-for list="{{sel.subs}}" as="x" hint-placeholder-count="3"><div class="sub"><span style="color: #c7d2ec">{{x.k}}</span><span style="color: #6be08f">{{x.v}}</span></div></sc-for>
+<span style="font-size: 13px; color: #93a3c7">{{sel.note}}</span>
+</div>
+<span class="lbl">Na mochila · para {{slotName}}</span>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px"><sc-for list="{{cands}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="background: {{c.bg}}; border-color: {{c.border}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.icon}}"></path></svg></button></sc-for></div>
+<div style="padding: 12px 14px; border-radius: 14px; background: rgba(78,227,255,.06); border: 1px solid rgba(78,227,255,.25); font: 600 14px Barlow, sans-serif; color: #c7d2ec">{{cmp}}</div>
+<div style="display: flex; gap: 10px; margin-top: auto"><button type="button" class="btn main"><span class="key" style="background: #1d1500; color: #ffcf4a; border-radius: 50%">A</span>Equipar</button><button type="button" class="btn">Tirar</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{tab.look}}" hint-placeholder-val="{{ false }}">
+<span class="lbl">Visual (cosmético, não dá bônus)</span>
+<sc-for list="{{look}}" as="l" hint-placeholder-count="6"><div class="sub" style="padding: 11px 0"><span style="color: #c7d2ec">{{l.k}}</span><span style="display: flex; gap: 8px; align-items: center">{{l.v}}<span style="width: 16px; height: 16px; border-radius: 5px; background: {{l.c}}"></span></span></div></sc-for>
+<div style="display: flex; gap: 10px; margin-top: auto"><a class="btn main" href="Wardrobe.dc.html">Abrir o editor de visual</a><a class="btn" href="WardrobeB.dc.html">Modelo B</a><a class="btn" href="WardrobeC.dc.html">Modelo C</a></div>
+</sc-if>
+
+<sc-if value="{{tab.titles}}" hint-placeholder-val="{{ false }}">
+<span class="lbl">Título em cima do nome</span>
+<sc-for list="{{titles}}" as="t" hint-placeholder-count="6"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}" style="opacity: {{t.op}}"><span style="display: flex; flex-direction: column; gap: 2px"><span style="color: {{t.c}}; font: 700 15px 'JetBrains Mono', monospace; letter-spacing: .08em">{{t.name}}</span><span style="font-size: 12px; color: #93a3c7">{{t.how}}</span></span><span class="lbl" style="color: {{t.sc}}">{{t.state}}</span></button></sc-for>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 1, slot: 4, cand: -1, show: false, title: 1 }; }
+  renderVals() {
+    var self = this, st = this.state;
+
+    function tr(p, head) { var d = { cap: head === 'cap' ? 'inline' : 'none', hat: head === 'hat' ? 'inline' : 'none', bag: p.bag ? 'inline' : 'none' };
+      return { d: d, skin: p.skin, hair: p.hair, hat: p.hat || '#ff4d6d', top: p.top, top2: p.top2, bottom: p.bottom, shoes: p.shoes, acc: p.acc || '#c98a3a' }; }
+
+    var IC = { hat: 'M4 16h16M7 16c0-5 2-9 5-9s5 4 5 9', shirt: 'M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z', glove: 'M7 21v-8l-2-3 2-2 2 2V4a1.5 1.5 0 0 1 3 0v5V3a1.5 1.5 0 0 1 3 0v6V4.5a1.5 1.5 0 0 1 3 0V14c0 4-2 7-6 7z', boot: 'M7 3h5v9l7 3v5H5V3', neck: 'M6 3c0 6 3 9 6 9s6-3 6-9M12 12v3M10 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0z', ring: 'M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM9 3h6l-3 6z' };
+    var RAR = { c: ['Comum', '#c9d1e0', 'linear-gradient(160deg,#8e97ab,#4b5368)'], i: ['Incomum', '#6be08f', 'linear-gradient(160deg,#8fe0a6,#2f8a4f)'], r: ['Raro', '#5aa9ff', 'linear-gradient(160deg,#8fc0ff,#2f5fd6)'], e: ['Épico', '#b58cff', 'linear-gradient(160deg,#cdb2ff,#7442d6)'] };
+    var S = [
+      ['Chapéu', IC.hat, ['Chapéu de Explorador', 'i', '+5% XP de captura', [['Vida do treinador', '+10']]]],
+      ['Roupa', IC.shirt, ['Jaqueta de Campo', 'r', '+40 vida do treinador', [['Defesa', '+6'], ['Def. especial', '+4']]]],
+      ['Luvas', IC.glove, ['Luvas de Arremesso', 'r', '+3% chance de captura', [['Alcance da bola', '+1 m']]]],
+      ['Botas', IC.boot, null],
+      ['Colar', IC.neck, ['Colar da Brasa', 'e', 'Criaturas de Fogo: +4% ataque', [['Esquiva do treinador', '+2%'], ['Vínculo', '+1 por hora']]]],
+      ['Anel', IC.ring, ['Anel Simples', 'c', '+2% esquiva', []]]
+    ];
+    var CANDS = { 3: [['Botas de Trilha', 'r', '+6% velocidade fora de combate'], ['Botas de Couro', 'i', '+3% velocidade']], 4: [['Colar da Maré', 'e', 'Criaturas de Água: +4% ataque'], ['Colar Simples', 'c', '+10 vida']] };
+    var k = st.slot, cur = S[k][2], cl = CANDS[k] || [['Peça comum', 'c', 'bônus pequeno'], ['Peça rara', 'r', 'bônus médio']], cp = st.cand >= 0 ? cl[st.cand] : null;
+    var TL = [['NOVATO', 'Comece o jogo', true, '#c7d2ec'], ['MESTRE DA FLORESTA', 'Capture 30 criaturas na Floresta Verde', true, '#6be08f'], ['PESCADOR', 'Top 50 no torneio de pesca', true, '#5aa9ff'], ['CAÇADOR DE BRILHANTES', 'Capture 3 brilhantes', false, '#ffcf4a'], ['LENDA DA GUILDA', 'Ajude a derrotar 10 chefes da guilda', false, '#c8a8ff'], ['CAMPEÃO', 'Top 10 na arena (expansão 2)', false, '#ff8a3d']];
+    return {
+      tabs: ['Resumo', 'Roupa de bônus', 'Visual', 'Títulos'].map(function (l, i) { return { label: l, cls: i === st.tab ? 'tab on' : 'tab', pick: function () { self.setState({ tab: i }); } }; }),
+      tab: { sum: st.tab === 0, gear: st.tab === 1, look: st.tab === 2, titles: st.tab === 3 },
+      title: TL[st.title][0].charAt(0) + TL[st.title][0].slice(1).toLowerCase(),
+      tr: tr({ skin: '#ffd9c2', hair: '#3a2418', hat: st.show ? '#c98a3a' : '#ff4d6d', top: st.show ? '#3a7a5a' : '#2f7fd6', top2: '#fff', bottom: '#2a3557', shoes: '#ff4d6d', bag: 1 }, st.show ? 'hat' : 'cap'),
+      stats: [['Nível', '14', 'treinador', '#ffcf4a'], ['Bestiário', '23/151', '11 capturadas', '#ff6b6b'], ['Conquistas', '12/80', '3 títulos', '#c8a8ff'], ['Arena', 'Ouro II', 'elo 1.420', '#ffcf4a'], ['Pesca', 'Nv 6', 'maior: 2,4 kg', '#5aa9ff'], ['Tempo de jogo', '41 h', 'desde 02/10', '#c7d2ec'], ['Masmorras', '18', 'melhor 6:42', '#b58cff'], ['Brilhantes', '1', 'Criatura 004', '#ffcf4a']].map(function (s) { return { k: s[0], v: s[1], n: s[2], c: s[3] }; }),
+      attrs: [['Vida', 220, 50], ['Defesa', 60, 6], ['Def. especial', 58, 4], ['Esquiva', 8, 4], ['Velocidade', 100, 0]].map(function (a) { return { k: a[0], v: String(a[1] + a[2]), plus: a[2] ? '+' + a[2] : '', b: Math.round(a[1] / 3) + '%', p: Math.round(a[2] / 3) + '%' }; }),
+      show: { bg: st.show ? '#4ee3ff' : 'rgba(255,255,255,.18)', knob: st.show ? '19px' : '3px' }, toggleShow: function () { self.setState({ show: !st.show }); },
+      slots: S.map(function (s, i) { var p = s[2]; return { slot: s[0], icon: s[1], name: p ? p[0] : 'Vazio', main: p ? p[2] : 'Escolha uma peça', bg: p ? RAR[p[1]][2] : 'rgba(255,255,255,.03)', border: p ? '0' : '2px dashed rgba(255,255,255,.18)', ink: p ? '#fff' : '#56648a', lc: p ? RAR[p[1]][1] : '#6f7ea6', cls: i === k ? 'slot on' : 'slot', pick: function () { self.setState({ slot: i, cand: -1 }); } }; }),
+      sel: cur ? { name: cur[0], meta: RAR[cur[1]][0] + ' · ' + S[k][0], c: RAR[cur[1]][1], border: RAR[cur[1]][1] + '88', subs: [{ k: 'Principal', v: cur[2] }].concat(cur[3].map(function (x) { return { k: x[0], v: x[1] }; })), note: 'Cai em masmorras, missões e chefes. Pode ter visual próprio, que só aparece se você ligar “Mostrar no visual”.' }
+        : { name: S[k][0] + ' vazio', meta: 'sem peça', c: '#93a3c7', border: 'rgba(255,255,255,.12)', subs: [], note: 'Botas dão velocidade ou esquiva. Escolha uma da mochila.' },
+      slotName: S[k][0], cands: cl.map(function (c, j) { return { cls: j === st.cand ? 'cand on' : 'cand', bg: RAR[c[1]][2], border: RAR[c[1]][1], icon: S[k][1], pick: function () { self.setState({ cand: j }); } }; }),
+      cmp: cp ? cp[0] + ': ' + cp[2] + (cur ? ' (no lugar de: ' + cur[2] + ')' : '') : 'Clique numa peça da mochila para comparar.',
+      look: [['Chapéu', 'Boné clássico', '#ff4d6d'], ['Parte de cima', 'Jaqueta azul', '#2f7fd6'], ['Parte de baixo', 'Calça escura', '#2a3557'], ['Calçado', 'Tênis vermelho', '#ff4d6d'], ['Mochila', 'Mochila de couro', '#c98a3a'], ['Cabelo', 'Curto · castanho', '#3a2418']].map(function (l) { return { k: l[0], v: l[1], c: l[2] }; }),
+      titles: TL.map(function (t, i) { var on = i === st.title; return { name: t[0], how: t[1], c: t[3], op: t[2] ? 1 : .5, state: on ? 'Em uso' : t[2] ? 'Liberado' : 'Bloqueado', sc: on ? '#ffcf4a' : t[2] ? '#6be08f' : '#93a3c7', cls: on ? 'tt on' : 'tt', pick: function () { if (t[2]) self.setState({ title: i }); } }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

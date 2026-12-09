@@ -1,0 +1,91 @@
+item_id,key,icon_file,manifest_name,confidence,note
+1,Potion,08704_small_health_potion.png,small health potion,close,Generic first-tier health potion
+2,SuperPotion,12347_super_potion.png,super potion,exact,Normalized name match
+3,Ether,07620_mana_potion.png,mana potion,close,Matches the restore-mana function rather than the name
+4,OranBerry,02677_blueberry.png,blueberry,guess,No Oran Berry entry; closest standalone berry by name
+10,capture-orb,11826_capture-orb.png,capture-orb,exact,Normalized name match
+11,GreatOrb,02391_great_ball.png,great ball,exact,Normalized name match
+12,UltraOrb,02392_ultra_ball.png,ultra ball,exact,Normalized name match
+20,FireStone,11447_fire_stone.png,Fire Stone,exact,Normalized name match
+21,WaterStone,11442_water_stone.png,Water Stone,exact,Normalized name match
+22,LeafStone,11441_leaf_stone.png,Leaf Stone,exact,Normalized name match
+30,SmallBackpack,01987_creature_trainer_backpack.png,creature trainer backpack,close,Thematic trainer backpack; manifest has no size label
+31,LargeBackpack,02365_backpack_of_holding.png,backpack of holding,close,Best large-capacity backpack name
+40,TestRelic,07383_relic_sword.png,relic sword,guess,Only relic-named portable item is weapon-shaped
+50,FlameScale,05882_red_dragon_scale.png,red dragon scale,close,Red dragon scale is the closest fire-scale name
+51,LeafFiber,07248_leaf.png,leaf,close,Leaf match; manifest has no fiber item
+52,AquaShell,12235_shell.png,shell,close,Shell match; manifest has no aqua qualifier
+53,SoftFeather,12200_feather.png,feather,close,Feather match; manifest has no soft qualifier
+54,StaticFur,12181_fur.png,fur,close,Fur match; manifest has no electric qualifier
+1000,BugThread,05879_giant_spider_silk.png,giant spider silk,close,Bug-produced fiber is closer than the scenery item named thread tree
+1001,FairyDust,09633_dust_of_arthei.png,dust of arthei,guess,Dust-shaped candidate; no fairy dust entry
+1002,ToughFur,05883_ape_fur.png,ape fur,close,Fur from a sturdy creature is the closest named match
+1003,PsiShard,07290_shard.png,shard,close,Shard match; manifest has no psychic qualifier
+1004,RockFragment,12337_small_stone.png,small stone,close,Small rock-like material
+1005,Ectoplasm,04864_ectoplasm_container.png,ectoplasm container,close,Full ectoplasm container
+1006,StonePlate,02035_plate.png,plate,close,Plate match; manifest has no stone qualifier
+1007,ToxicResidue,10556_poisonous_slime.png,poisonous slime,close,Poisonous residue-like material
+1008,HornFragment,02079_horn.png,horn,close,Horn match; manifest has no fragment qualifier
+1009,FrostHair,04843_giant_ape_s_hair.png,giant ape's hair,guess,Hair match; manifest has no frost-hair item
+1010,SoftFur,06804_fur.png,fur,close,Fur match; separate sprite from StaticFur
+1011,DragonScale,12417_dragon_scale.png,Dragon Scale,exact,Normalized name match
+2000,NormalBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2001,NormalMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2002,NormalUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2003,NormalMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2010,FireBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2011,FireMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2012,FireUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2013,FireMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2020,WaterBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2021,WaterMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2022,WaterUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2023,WaterMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2030,GrassBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2031,GrassMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2032,GrassUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2033,GrassMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2040,ElectricBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2041,ElectricMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2042,ElectricUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2043,ElectricMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2050,IceBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2051,IceMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2052,IceUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2053,IceMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2060,FightingBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2061,FightingMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2062,FightingUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2063,FightingMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2070,PoisonBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2071,PoisonMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2072,PoisonUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2073,PoisonMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2080,GroundBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2081,GroundMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2082,GroundUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2083,GroundMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2090,PsychicBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2091,PsychicMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2092,PsychicUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2093,PsychicMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2100,BugBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2101,BugMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2102,BugUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2103,BugMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2110,RockBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2111,RockMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2112,RockUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2113,RockMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2120,GhostBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2121,GhostMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2122,GhostUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2123,GhostMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2130,DragonBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2131,DragonMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2132,DragonUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2133,DragonMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2140,FairyBasicCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2141,FairyMediumCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2142,FairyUltraCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment
+2143,FairyMegaCube,,,none,Cube row appeared during the audit; no owner-approved element-tier assignment

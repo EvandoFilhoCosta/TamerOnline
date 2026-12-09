@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Saquear criatura derrotada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.scene{position:absolute;inset:0;background:linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.glass{background:linear-gradient(180deg,rgba(16,24,46,.92),rgba(8,12,26,.95));border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.win{position:absolute;left:760px;top:150px;width:520px;border-radius:22px;padding:18px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;animation:winIn .22s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes winIn{from{opacity:0;transform:translateX(-14px) scale(.96)}to{opacity:1;transform:none}}
+.it{display:grid;grid-template-columns:26px 50px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif;box-sizing:border-box}
+.it.on{border-color:rgba(255,207,74,.6);background:rgba(255,207,74,.08)}
+.it.gone{opacity:.3;cursor:default}
+.ck{width:22px;height:22px;border-radius:7px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 10px rgba(0,0,0,.3)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:13px;border:0;font:700 15px Barlow,sans-serif;cursor:pointer;flex:1}
+@keyframes spark{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.sp{position:absolute;width:10px;height:10px;background:#ffcf4a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spark 1.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.fab{animation:bob 1.6s ease-in-out infinite}
+@keyframes toast{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.tg{display:flex;align-items:center;gap:10px;font:600 13px Barlow,sans-serif;color:#c7d2ec;border:0;background:transparent;cursor:pointer;padding:0}
+.tg i{width:34px;height:18px;border-radius:9px;position:relative;flex:none}
+.tg i b{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div style="position: absolute; left: 520px; top: 470px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55)"></div>
+<div style="position: absolute; left: 470px; top: 430px; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb36b, #f26a1b)"></div>
+
+<div style="position: absolute; left: 600px; top: 300px; width: 140px; height: 140px; opacity: {{corpseOp}}; transition: opacity .6s">
+<div style="position: absolute; left: 10px; top: 96px; width: 120px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,207,74,{{glowA}}), transparent 70%)"></div>
+<div style="transform: rotate(90deg) translateX(10px); filter: grayscale(.5) brightness(.8)"><svg width="140" height="140" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></div>
+<span class="sp" style="left: 20px; top: 40px; display: {{spark}}"></span><span class="sp" style="left: 110px; top: 30px; animation-delay: .5s; display: {{spark}}"></span><span class="sp" style="left: 70px; top: 10px; animation-delay: .9s; display: {{spark}}"></span>
+</div>
+<div style="position: absolute; left: 610px; top: 270px; font: 700 13px Barlow, sans-serif; text-shadow: 0 1px 3px #000; color: #ffcf4a; display: {{spark}}">Criatura 019 · {{leftN}} itens</div>
+<button type="button" class="fab" onClick="{{open}}" style="position: absolute; left: 610px; top: 452px; display: {{fabShow}}; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 1px solid rgba(255,207,74,.7); background: rgba(9,14,30,.9); color: #fff; font: 700 13px Barlow, sans-serif; cursor: pointer; white-space: nowrap"><span class="key" style="background: #6be08f">A</span>Saquear</button>
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="win glass">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,.05); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffcf4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v11H3zM3 9l2-5h14l2 5M10 13h4"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 3px"><span style="font: 700 26px Teko, sans-serif; text-transform: uppercase; line-height: .9">Criatura 019 derrotado</span><span class="lbl" style="color: #6be08f">seu · você causou 72% do dano</span></div>
+<button type="button" onClick="{{close}}" style="margin-left: auto; display: flex; gap: 6px; align-items: center; border: 0; background: transparent; color: #c7d2ec; font: 600 13px Barlow, sans-serif; cursor: pointer"><span class="key" style="background: #ff6b6b">B</span>Fechar</button>
+</div>
+<sc-for list="{{items}}" as="i" hint-placeholder-count="5">
+<button type="button" class="{{i.cls}}" onClick="{{i.pick}}">
+<span class="ck" style="background: {{i.ckBg}}; border: 2px solid {{i.ckBd}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#08101f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" style="display: {{i.tick}}"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span class="ic" style="background: {{i.bg}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{i.icon}}"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font: 700 15px Barlow, sans-serif; color: {{i.nc}}">{{i.name}}</span><span style="font-size: 12px; color: #93a3c7">{{i.sub}}</span></span>
+<span style="font: 700 14px 'JetBrains Mono', monospace">{{i.q}}</span>
+</button>
+</sc-for>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 2px"><span style="display: flex; gap: 6px; align-items: center; font: 600 13px Barlow, sans-serif; color: {{bagC}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"></path></svg>Mochila {{bag}}</span><span class="tg" style="opacity: .55; cursor: default" title="Só para VIP"><i style="background: rgba(255,255,255,.18)"><b style="left: 2px"></b></i>Pegar tudo sozinho <span style="display: inline-flex; gap: 4px; align-items: center; padding: 2px 7px; border-radius: 6px; background: rgba(255,207,74,.16); color: #ffcf4a; font: 700 10px 'JetBrains Mono', monospace"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#ffcf4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg>VIP</span></span></div>
+<div style="display: flex; gap: 8px">
+<button type="button" class="btn" onClick="{{takeAll}}" style="background: #ffcf4a; color: #1d1500; opacity: {{allOp}}"><span class="key" style="background: #1d1500; color: #ffcf4a">A</span>Pegar tudo</button>
+<button type="button" class="btn" onClick="{{takeSel}}" style="background: rgba(255,255,255,.08); color: #f1f3f8; border: 1px solid rgba(255,255,255,.2); opacity: {{selOp}}"><span class="key" style="background: #4ea4ff">X</span>Pegar {{selN}}</button>
+</div>
+<span style="font-size: 12px; color: #93a3c7; line-height: 1.45">O que você deixar fica no corpo por 60 s, só para você (ou para o seu grupo). Depois some. Moedas vão direto para a carteira.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="glass" style="position: absolute; left: 50%; bottom: 140px; transform: translateX(-50%); padding: 10px 16px; border-radius: 14px; border-color: #6be08f; display: flex; gap: 10px; align-items: center; font: 600 14px Barlow, sans-serif; animation: toast .3s ease-out both"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6be08f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>{{toast}}</div></sc-if>
+
+<div class="glass" style="position: absolute; right: 26px; bottom: 120px; display: {{chipShow}}; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border-radius: 999px; border-color: rgba(255,207,74,.5)"><span class="key" style="background: #6be08f">A</span><span style="font: 600 13px Barlow, sans-serif">2 criaturas para saquear por perto</span></div>
+<div style="position: absolute; left: 22px; top: 14px; max-width: 560px; padding: 10px 14px; border-radius: 12px; background: rgba(9,14,30,.85); font-size: 13px; line-height: 1.5; color: #c7d2ec">Chegue perto do corpo brilhando: aparece o botão “Saquear”. A janela abre ao lado e mostra o que caiu. No controle: A pega tudo, X pega só os marcados.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: true, sel: { 0: true, 1: true, 2: true, 3: false, 4: true }, gone: {}, auto: false, toast: '', used: 35 }; }
+  renderVals() {
+    var self = this, st = this.state;
+
+    var PARTS = ['biped', 'quad', 'bird', 'flame', 'curl', 'zig', 'shell', 'ears', 'cheeks', 'bulb', 'bigEars', 'ratTail', 'teeth', 'spots', 'scarfB', 'scarfQ'];
+    function cr(body, parts, pal, scarf) {
+      var on = {}; on[body] = 1; parts.forEach(function (p) { on[p] = 1; });
+      if (scarf) on[body === 'quad' ? 'scarfQ' : 'scarfB'] = 1;
+      var d = {}; PARTS.forEach(function (p) { d[p] = on[p] ? 'inline' : 'none'; });
+      return { d: d, main: pal[0], dark: pal[1], belly: pal[2], accent: pal[3] || pal[1] };
+    }
+
+    var IT = [['520 moedas', 'vai para a carteira', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5', 'linear-gradient(160deg,#ffe58a,#d7a21a)', '', '#ffcf4a', 0], ['Cauda de Criatura 019', 'material comum', 'M6 18 14 6M10 20l8-12M14 21l6-9', 'linear-gradient(160deg,#9aa6c4,#4b5674)', '×2', '#f1f3f8', 1], ['Baga Oran', 'consumível', 'M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 9c0-3 2-5 5-5', 'linear-gradient(160deg,#8fe08a,#2f9a47)', '×1', '#f1f3f8', 1], ['Pena de Criatura 016', 'material comum', 'M20 4C11 4 6 9 5 19M5 19l5-5M9 9h6M8 13h5', 'linear-gradient(160deg,#9aa6c4,#4b5674)', '×3', '#f1f3f8', 1], ['Garra Roída · T1', 'módulo comum', 'M6 18 14 6M10 20l8-12M14 21l6-9', 'linear-gradient(160deg,#8fc0ff,#2f5fd6)', '×1', '#5aa9ff', 1]];
+    var left = IT.filter(function (x, i) { return !st.gone[i]; });
+    var selIdx = IT.map(function (x, i) { return i; }).filter(function (i) { return st.sel[i] && !st.gone[i]; });
+    function take(idx, msg) { var g = Object.assign({}, st.gone), slots = 0; idx.forEach(function (i) { g[i] = true; slots += IT[i][6]; }); var all = IT.every(function (x, i) { return g[i]; }); self.setState({ gone: g, open: !all, toast: msg + (all ? ' · corpo vazio' : ''), used: st.used + slots }); }
+    var allGone = left.length === 0;
+    return {
+      cr: cr('quad', ['bigEars', 'ratTail', 'teeth'], ['#a37ad6', '#6a4a9a', '#efe2c8', '#ffb3c7'], false),
+      corpseOp: allGone ? .25 : 1, glowA: allGone ? '0' : '.55', spark: allGone ? 'none' : 'block', leftN: String(left.length),
+      fabShow: !st.open && !allGone ? 'flex' : 'none', chipShow: !st.open && !allGone ? 'flex' : 'none',
+      isOpen: st.open, open: function () { self.setState({ open: true, toast: '' }); }, close: function () { self.setState({ open: false }); },
+      items: IT.map(function (x, i) { var g = !!st.gone[i], on = !!st.sel[i] && !g; return { name: x[0], sub: g ? 'pego' : x[1], icon: x[2], bg: x[3], q: x[4], nc: x[5], cls: g ? 'it gone' : on ? 'it on' : 'it',
+        ckBg: on ? '#ffcf4a' : 'transparent', ckBd: on ? '#ffcf4a' : '#56648a', tick: on ? 'block' : 'none', pick: function () { if (g) return; var s = Object.assign({}, st.sel); s[i] = !s[i]; self.setState({ sel: s }); } }; }),
+      bag: st.used + '/47', bagC: st.used > 44 ? '#ff8f8f' : '#c7d2ec',
+      auto: { bg: st.auto ? '#4ee3ff' : 'rgba(255,255,255,.18)', knob: st.auto ? '18px' : '2px' }, toggleAuto: function () { self.setState({ auto: !st.auto }); },
+      takeAll: function () { if (left.length) take(IT.map(function (x, i) { return i; }).filter(function (i) { return !st.gone[i]; }), 'Pegou tudo'); }, allOp: left.length ? 1 : .4,
+      takeSel: function () { if (selIdx.length) take(selIdx, 'Pegou ' + selIdx.length + (selIdx.length > 1 ? ' itens' : ' item')); }, selOp: selIdx.length ? 1 : .4, selN: selIdx.length ? selIdx.length + ' marcados' : 'marcados',
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

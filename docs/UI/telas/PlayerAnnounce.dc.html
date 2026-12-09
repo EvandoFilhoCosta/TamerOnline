@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Anúncio de jogador</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.scene{position:absolute;inset:0;background:radial-gradient(ellipse 230px 140px at 1230px 690px,#3f8fd0 0 58%,#2c6aa8 59% 64%,#d9c48c 65% 69%,transparent 70%),linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.glass{background:linear-gradient(180deg,rgba(16,24,46,.9),rgba(8,12,26,.92));border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.seg{border:0;background:transparent;color:#c7d2ec;font:600 12px Barlow,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg.on{background:#ffcf4a;color:#1d1500}
+.av{border-radius:50%;flex:none;background:linear-gradient(160deg,#5a6890,#232c48);position:relative;overflow:hidden}
+.av:before{content:'';position:absolute;left:30%;top:20%;width:40%;height:40%;border-radius:50%;background:#ffd9c2}
+.av:after{content:'';position:absolute;left:15%;top:62%;width:70%;height:60%;border-radius:50% 50% 0 0;background:#2a3557}
+.tm{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%}
+.run .tm{animation:timer 8s linear infinite}
+@keyframes timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+.shine{position:absolute;top:0;bottom:0;width:120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.run .shine{animation:shine 3s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rb{position:absolute;inset:-60%;background:conic-gradient(#ff5c7a,#ffcf4a,#6be08f,#4ee3ff,#b58cff,#ff5c7a)}
+.run .rb{animation:spin 4s linear infinite}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(160px) rotate(360deg);opacity:0}}
+.cf{position:absolute;width:8px;height:12px;border-radius:2px;top:0}
+.run .cf{animation:fall 2.4s linear infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.run .tw{animation:tw 1.6s ease-in-out infinite}
+.mi{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif}
+.mi.on{border-color:#ffcf4a;background:rgba(255,207,74,.1)}
+.mi .ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.fact{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid rgba(255,255,255,.07);font:600 13px Barlow,sans-serif}
+.tg{display:flex;align-items:center;gap:10px;font:600 14px Barlow,sans-serif;color:#c7d2ec}
+.tg i{width:34px;height:18px;border-radius:9px;position:relative;flex:none}
+.tg i b{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+</style>
+</helmet>
+<div class="{{runCls}}" style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div style="position: absolute; left: 760px; top: 560px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55)"></div>
+
+<div class="glass" style="position: absolute; left: 50%; top: 16px; width: 760px; height: 40px; margin-left: -380px; border-radius: 12px; display: flex; align-items: center; overflow: hidden; border-color: #ff6b6b; opacity: .92">
+<span style="height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #ff6b6b; color: #08101f; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em">SERVIDOR</span>
+<span style="padding: 0 14px; font: 700 15px Barlow, sans-serif; white-space: nowrap">Manutenção às 4h · o jogo fica fora por 20 minutos</span>
+<span class="lbl" style="margin-left: auto; padding-right: 12px">aviso oficial · sem jogador</span>
+</div>
+
+<sc-if value="{{show.t1}}" hint-placeholder-val="{{ true }}">
+<div class="glass" style="position: absolute; left: 22px; bottom: 22px; width: 470px; padding: 12px 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<span class="lbl">Chat · Mundo</span>
+<div><span style="color: #8fd0ff; font-weight: 700">Rafa:</span> alguém pra masmorra?</div>
+<div style="position: relative; padding: 8px 10px 8px 12px; border-radius: 10px; background: rgba(255,154,77,.14); border-left: 4px solid #ff9a4d; display: flex; gap: 8px; align-items: flex-start">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9a4d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M3 10v4h3l7 5V5L6 10zM16 9a4 4 0 0 1 0 6"></path></svg>
+<span><span style="color: #ff9a4d; font-weight: 700">[Anúncio] {{p.name}}:</span> {{msg1}}</span>
+</div>
+<div><span style="color: #c8a8ff; font-weight: 700">[Guilda] Ana:</span> boa!</div>
+<span class="lbl" style="color: #ff9a4d; letter-spacing: .06em">Megafone simples · fica destacado no chat</span>
+</div>
+</sc-if>
+
+<sc-if value="{{show.t2}}" hint-placeholder-val="{{ true }}">
+<div class="glass" style="position: absolute; left: 50%; top: 70px; width: 760px; height: 50px; margin-left: -380px; border-radius: 14px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 6px; box-sizing: border-box; overflow: hidden; border-color: #4ee3ff; background: linear-gradient(90deg, rgba(20,60,80,.95), rgba(9,14,30,.92))">
+<div class="av" style="width: 38px; height: 38px; box-shadow: 0 0 0 2px #4ee3ff"></div>
+<span style="font: 700 15px Barlow, sans-serif; color: #4ee3ff; white-space: nowrap">{{p.name}}</span>
+<span style="font: 600 15px Barlow, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{msg2}}</span>
+<span style="margin-left: auto; display: flex; gap: 6px; align-items: center; font: 700 10px 'JetBrains Mono', monospace; color: #4ee3ff; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ee3ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l7 5V5L6 10zM16 9a4 4 0 0 1 0 6"></path></svg>FLORESTA VERDE</span>
+<span class="tm" style="background: #4ee3ff"></span>
+</div>
+</sc-if>
+
+<sc-if value="{{show.t3}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 50%; top: 134px; width: 900px; height: 76px; margin-left: -450px; border-radius: 18px; padding: 2px; box-sizing: border-box; background: linear-gradient(90deg, #8a5a08, #ffe58a, #c98a12, #ffe58a, #8a5a08); box-shadow: 0 10px 30px rgba(255,190,60,.35)">
+<div style="position: relative; height: 100%; border-radius: 16px; overflow: hidden; display: flex; align-items: center; gap: 14px; padding: 0 18px 0 10px; background: linear-gradient(90deg, #2a1c06, #3a2808 50%, #2a1c06)">
+<span class="shine"></span>
+<div class="av" style="width: 52px; height: 52px; box-shadow: 0 0 0 3px #ffcf4a, 0 0 18px rgba(255,207,74,.6)"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<div style="display: flex; gap: 8px; align-items: center"><span style="font: 700 22px Teko, sans-serif; letter-spacing: .04em; line-height: 1; color: #ffe58a">{{p.name}}</span><span style="font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #c9a24a">{{p.title}}</span><span style="display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: rgba(200,168,255,.18); font: 700 10px 'JetBrains Mono', monospace; color: #c8a8ff"><svg width="12" height="12" viewBox="0 0 24 24" fill="#c8a8ff"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"></path></svg>{{p.guild}}</span></div>
+<span style="font: 600 17px Barlow, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{msg3}}</span>
+</div>
+<span style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #ffcf4a">MEGAFONE DOURADO</span><span style="font: 700 10px 'JetBrains Mono', monospace; color: #c9a24a">SERVIDOR INTEIRO</span></span>
+<span class="tw" style="position: absolute; left: 70px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #fff"></span><span class="tw" style="position: absolute; right: 200px; bottom: 10px; width: 5px; height: 5px; border-radius: 50%; background: #ffe58a; animation-delay: .6s"></span>
+<span class="tm" style="background: #ffcf4a"></span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{show.t4}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 50%; top: 226px; width: 1000px; height: 130px; margin-left: -500px; border-radius: 24px; padding: 3px; box-sizing: border-box; overflow: hidden; box-shadow: 0 16px 50px rgba(180,120,255,.45)">
+<span class="rb"></span>
+<div style="position: relative; height: 100%; border-radius: 21px; overflow: hidden; display: flex; align-items: center; gap: 18px; padding: 0 24px 0 6px; background: radial-gradient(ellipse at 15% 50%, rgba(255,138,61,.35), transparent 50%), linear-gradient(90deg, #1a0f2e, #120a24)">
+<sc-for list="{{confetti}}" as="c" hint-placeholder-count="14"><span class="cf" style="left: {{c.x}}; background: {{c.c}}; animation-delay: {{c.d}}"></span></sc-for>
+<div style="width: 130px; height: 130px; flex: none; margin-top: 8px"><svg width="130" height="130" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></div>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="display: flex; gap: 10px; align-items: center"><span style="font: 700 34px Teko, sans-serif; letter-spacing: .04em; line-height: .9; background: linear-gradient(90deg, #ffcf4a, #ff9ac9, #4ee3ff); -webkit-background-clip: text; background-clip: text; color: transparent">{{p.name}}</span><span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #d6c2ff">{{p.title}}</span></div>
+<span style="font: 600 21px Barlow, sans-serif; line-height: 1.3">{{msg4}}</span>
+<span style="font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #b58cff">MEGAFONE LENDÁRIO · SERVIDOR INTEIRO · 15 S</span>
+</div>
+<span style="margin-left: auto; padding: 6px 12px; border-radius: 10px; background: linear-gradient(90deg, #ff5c7a, #b58cff); font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #fff; white-space: nowrap">LENDÁRIO</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{compose}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(4,6,14,.6)"></div>
+<div class="glass" style="position: absolute; left: 50%; top: 80px; width: 1180px; height: 760px; margin-left: -590px; box-sizing: border-box; padding: 26px; border-radius: 26px; border-color: rgba(78,227,255,.3); display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font: 700 44px Teko, sans-serif; text-transform: uppercase; line-height: .85">Fazer um anúncio</span>
+<span class="lbl">Escolha o megafone da mochila</span>
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="4">
+<button type="button" class="{{t.cls}}" onClick="{{t.pick}}" style="opacity: {{t.op}}">
+<span class="ic" style="background: {{t.bg}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l7 5V5L6 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font: 700 16px Barlow, sans-serif">{{t.name}}</span><span style="font-size: 12px; color: #93a3c7">{{t.reach}}</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px"><span style="font: 700 13px 'JetBrains Mono', monospace; color: {{t.haveColor}}">×{{t.have}}</span><span style="font-size: 11px; color: #93a3c7">{{t.cost}}</span></span>
+</button>
+</sc-for>
+<div style="margin-top: auto; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #c7d2ec; line-height: 1.45">
+<span class="lbl" style="color: #ff8f8f">Regras</span>
+<span>Sem links, telefone ou palavrões (filtro automático).</span>
+<span>1 anúncio a cada 2 minutos por jogador. Os anúncios entram numa fila.</span>
+<span>Anúncio denunciado e confirmado pela equipe tira o direito de anunciar.</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; justify-content: space-between"><span class="lbl">Mensagem</span><span class="lbl" style="color: {{countColor}}">{{count}}</span></div>
+<div style="min-height: 92px; padding: 14px 16px; box-sizing: border-box; border-radius: 14px; background: rgba(0,0,0,.35); border: 1px solid rgba(78,227,255,.4); font: 500 18px Barlow, sans-serif; line-height: 1.5">{{draft}}<span style="display: inline-block; width: 2px; height: 20px; background: #4ee3ff; vertical-align: -3px; margin-left: 2px"></span></div>
+<div style="display: flex; gap: 22px; flex-wrap: wrap">
+<span class="tg" style="opacity: {{opt.crestOp}}"><i style="background: {{opt.crestBg}}"><b style="left: {{opt.crestKnob}}"></b></i>Mostrar o brasão da guilda</span>
+<span class="tg" style="opacity: {{opt.monOp}}"><i style="background: {{opt.monBg}}"><b style="left: {{opt.monKnob}}"></b></i>Mostrar a criatura ativa</span>
+<span class="tg"><i style="background: #4ee3ff"><b style="left: 18px"></b></i>Quem pode responder: todos</span>
+</div>
+<span class="lbl" style="margin-top: 6px">Como vai aparecer</span>
+<div style="padding: 16px; border-radius: 16px; background: linear-gradient(170deg, #57b65a, #3f9a49); min-height: 130px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<div style="width: 100%; padding: 12px 16px; box-sizing: border-box; border-radius: 14px; background: {{pv.bg}}; border: 2px solid {{pv.border}}; box-shadow: {{pv.shadow}}; display: flex; align-items: center; gap: 12px">
+<div class="av" style="width: 40px; height: 40px; box-shadow: 0 0 0 2px {{pv.accent}}"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font: 700 16px Barlow, sans-serif; color: {{pv.accent}}">{{p.name}} <span style="font: 700 10px 'JetBrains Mono', monospace; color: #c7d2ec">{{pv.tag}}</span></span><span style="font: 600 15px Barlow, sans-serif; color: #f1f3f8">{{draft}}</span></div>
+</div>
+</div>
+<div>
+<div class="fact"><span style="color: #93a3c7">Alcance</span><span>{{sel.reach}}</span></div>
+<div class="fact"><span style="color: #93a3c7">Tempo na tela</span><span>{{sel.time}}</span></div>
+<div class="fact"><span style="color: #93a3c7">Fila agora</span><span style="color: #ffcf4a">{{sel.queue}}</span></div>
+<div class="fact"><span style="color: #93a3c7">Onde conseguir</span><span>{{sel.source}}</span></div>
+</div>
+<div style="display: flex; gap: 10px; margin-top: auto">
+<button type="button" onClick="{{send}}" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px; border-radius: 14px; border: 0; background: {{sel.btnBg}}; color: #08101f; font: 700 17px Barlow, sans-serif; cursor: pointer; opacity: {{sel.btnOp}}"><span class="key" style="background: #08101f; color: #fff; border-radius: 50%">A</span>{{sel.btn}}</button>
+<button type="button" onClick="{{close}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #f1f3f8; font: 600 16px Barlow, sans-serif; cursor: pointer">Cancelar</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 22px; top: 70px; display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 16px; background: rgba(9,14,30,.82); border: 1px solid rgba(255,255,255,.12)">
+<span class="lbl" style="padding: 4px 8px">Prévia</span>
+<sc-for list="{{views}}" as="v" hint-placeholder-count="6"><button type="button" class="{{v.cls}}" onClick="{{v.pick}}" style="text-align: left">{{v.label}}</button></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"animate":{"editor":"boolean","default":true,"section":"Prévia"},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { view: 0, tier: 2, sent: false }; }
+  renderVals() {
+    var self = this, st = this.state;
+
+    var PARTS = ['biped', 'quad', 'bird', 'flame', 'curl', 'zig', 'shell', 'ears', 'cheeks', 'bulb', 'bigEars', 'ratTail', 'teeth', 'spots', 'scarfB', 'scarfQ'];
+    function cr(body, parts, pal, scarf) {
+      var on = {}; on[body] = 1; parts.forEach(function (p) { on[p] = 1; });
+      if (scarf) on[body === 'quad' ? 'scarfQ' : 'scarfB'] = 1;
+      var d = {}; PARTS.forEach(function (p) { d[p] = on[p] ? 'inline' : 'none'; });
+      return { d: d, main: pal[0], dark: pal[1], belly: pal[2], accent: pal[3] || pal[1] };
+    }
+
+    var T = [
+      { name: 'Megafone simples', reach: 'Chat do mundo da região · 60 letras', cost: '50 moedas · Mark', have: 4, bg: 'linear-gradient(160deg,#ffc08a,#c9601a)', ink: '#fff', time: 'fica no chat', queue: 'sem fila', source: 'Mark, 50 moedas', limit: 60, pv: { bg: 'rgba(40,24,10,.92)', border: '#ff9a4d', shadow: 'none', accent: '#ff9a4d', tag: '[ANÚNCIO]' }, btnBg: '#ff9a4d' },
+      { name: 'Megafone da região', reach: 'Faixa no topo · só esta região · 90 letras', cost: '500 moedas · Mark', have: 2, bg: 'linear-gradient(160deg,#9ff4ff,#1f9ac8)', ink: '#08101f', time: '8 segundos', queue: '1 na frente · ~8 s', source: 'Mark, 500 moedas', limit: 90, pv: { bg: 'linear-gradient(90deg, rgba(20,60,80,.95), rgba(9,14,30,.92))', border: '#4ee3ff', shadow: 'none', accent: '#4ee3ff', tag: 'FLORESTA VERDE' }, btnBg: '#4ee3ff' },
+      { name: 'Megafone dourado', reach: 'Faixa dourada · servidor inteiro · 120 letras', cost: '20 diamantes · loja ou guilda', have: 1, bg: 'linear-gradient(160deg,#ffe58a,#c98a12)', ink: '#3a2400', time: '12 segundos', queue: '2 na frente · ~24 s', source: 'Loja premium ou loja da guilda', limit: 120, crest: true, pv: { bg: 'linear-gradient(90deg, #2a1c06, #3a2808)', border: '#ffcf4a', shadow: '0 0 20px rgba(255,207,74,.4)', accent: '#ffe58a', tag: 'SERVIDOR' }, btnBg: '#ffcf4a' },
+      { name: 'Megafone lendário', reach: 'Cartão animado com a criatura · servidor · 120 letras', cost: 'Passe nível 50 ou evento', have: 0, bg: 'conic-gradient(#ff5c7a,#ffcf4a,#6be08f,#4ee3ff,#b58cff,#ff5c7a)', ink: '#fff', time: '15 segundos · fila com prioridade', queue: 'passa na frente dos outros', source: 'Passe da temporada (nível 50) e eventos', limit: 120, crest: true, mon: true, pv: { bg: 'linear-gradient(90deg, #1a0f2e, #120a24)', border: '#b58cff', shadow: '0 0 24px rgba(181,140,255,.5)', accent: '#ffcf4a', tag: 'LENDÁRIO' }, btnBg: '#b58cff' }
+    ];
+    var MSG = 'Vendo Criatura 004 brilhante com potencial perfeito! Chama no privado, aceito troca.';
+    function cut(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+    var VIEWS = ['Todos juntos', 'Simples (chat)', 'Região', 'Dourado', 'Lendário', 'Escrever anúncio'];
+    var v = st.view, all = v === 0;
+    var t = T[st.tier], draft = cut(MSG, t.limit);
+    var cnt = Math.min(MSG.length, t.limit);
+    return {
+      runCls: (this.props.animate ?? true) ? 'run' : '',
+      views: VIEWS.map(function (l, i) { return { label: l, cls: i === v ? 'seg on' : 'seg', pick: function () { self.setState({ view: i }); } }; }),
+      show: { t1: all || v === 1, t2: all || v === 2, t3: all || v === 3, t4: all || v === 4 },
+      compose: v === 5,
+      p: { name: 'Leo', title: 'MESTRE DA FLORESTA', guild: 'Chamas do Norte' },
+      msg1: cut(MSG, 60), msg2: cut(MSG, 90), msg3: MSG, msg4: MSG,
+      cr: cr('biped', ['flame', 'curl'], ['#ffc94a', '#d6941a', '#fff0b3', '#ff6b3d'], false),
+      confetti: [40, 110, 170, 240, 330, 400, 470, 560, 630, 700, 760, 830, 900, 960].map(function (x, i) { return { x: x + 'px', c: ['#ff5c7a', '#ffcf4a', '#6be08f', '#4ee3ff', '#b58cff'][i % 5], d: (i * 0.17).toFixed(2) + 's' }; }),
+      tiers: T.map(function (x, i) { return { name: x.name, reach: x.reach, cost: x.cost, have: String(x.have), haveColor: x.have ? '#6be08f' : '#ff8f8f', bg: x.bg, ink: x.ink, op: x.have ? 1 : .6, cls: i === st.tier ? 'mi on' : 'mi', pick: function () { self.setState({ tier: i, sent: false }); } }; }),
+      draft: draft, count: cnt + ' / ' + t.limit + ' letras', countColor: MSG.length > t.limit ? '#ff8f8f' : '#93a3c7',
+      opt: { crestOp: t.crest ? 1 : .4, crestBg: t.crest ? '#4ee3ff' : 'rgba(255,255,255,.18)', crestKnob: t.crest ? '18px' : '2px', monOp: t.mon ? 1 : .4, monBg: t.mon ? '#4ee3ff' : 'rgba(255,255,255,.18)', monKnob: t.mon ? '18px' : '2px' },
+      pv: t.pv,
+      sel: { reach: t.reach.split(' · ').slice(0, 2).join(' · '), time: t.time, queue: t.queue, source: t.source, btnBg: t.btnBg, btnOp: t.have ? 1 : .4,
+        btn: !t.have ? 'Você não tem este megafone' : st.sent ? 'Na fila! Saindo em instantes' : 'Anunciar · gasta 1 ' + t.name },
+      send: function () { if (t.have) self.setState({ sent: true }); },
+      close: function () { self.setState({ view: 0 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

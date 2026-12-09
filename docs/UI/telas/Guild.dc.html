@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guilda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.side{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:0;background:transparent;color:#c7d2ec;font:600 17px Barlow,sans-serif;cursor:pointer;text-align:left}
+.side.on{background:rgba(78,227,255,.12);color:#fff;box-shadow:inset 3px 0 0 #4ee3ff}
+.panel{background:rgba(9,14,30,.82);border:1px solid rgba(78,227,255,.3);border-radius:24px}
+.card{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px}
+.big{font:600 34px Teko,sans-serif;line-height:.9}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#f1f3f8;font:700 15px Barlow,sans-serif;cursor:pointer}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500}
+.btn.off{opacity:.45;cursor:default}
+.mr{display:grid;grid-template-columns:44px minmax(0,1.4fr) 120px 90px 130px 120px 40px;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.03);font:600 14.5px Barlow,sans-serif}
+.dot{width:40px;height:40px;border-radius:50%;position:relative}
+.dot i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;border:2px solid #0d1328}
+.rk{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:4px 9px;border-radius:999px;text-align:center}
+.seg{border:0;background:transparent;color:#c7d2ec;font:600 13px Barlow,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer}
+.seg.on{background:#ffcf4a;color:#1d1500}
+.don{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 14px;border-radius:18px;background:rgba(255,255,255,.04);cursor:pointer;color:#f1f3f8;font-family:Barlow,sans-serif}
+.perk{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03)}
+.perk .ic{width:42px;height:42px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.ib{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#c7d2ec;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 15% 10%, rgba(194,48,42,.18), transparent 50%), #0b0f1a">
+<div style="position: absolute; left: 60px; top: 40px; display: flex; gap: 18px; align-items: center">
+<svg width="66" height="79" viewBox="0 0 200 240" aria-label="Brasão da guilda"><path d="M100 8 L188 34 V112 C188 170 148 206 100 228 C52 206 12 170 12 112 V34 Z" fill="#d7a22a" stroke="#7a5408" stroke-width="4"></path><path d="M100 8 L188 34 V112 C188 170 148 206 100 228 C52 206 12 170 12 112 V34 Z" fill="#c2302a" transform="translate(100 118) scale(.86) translate(-100 -118)"></path><path d="M100 54c8 26 42 40 42 82a42 42 0 0 1-84 0c0-20 9-33 18-42 3 16 11 25 22 28-6-28-4-48 2-68z" fill="#ffcf4a"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 700 52px Teko, sans-serif; text-transform: uppercase; line-height: .8">Chamas do Norte</span><span class="lbl">Guilda nível 7 · 18 de 30 membros · você é Oficial</span></div>
+</div>
+<a href="Social.dc.html" style="position: absolute; right: 60px; top: 54px; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #c7d2ec; font: 600 15px Barlow, sans-serif"><span class="pad" style="background: #ff6b6b">B</span>Voltar</a>
+
+<div style="position: absolute; left: 60px; top: 150px; width: 250px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.icon}}"></path></svg>{{t.label}}</button></sc-for>
+<div class="card" style="margin-top: 14px"><span class="lbl">Seus pontos de guilda</span><div style="display: flex; gap: 8px; align-items: center"><svg viewBox="0 0 128 128" width="30" height="30" aria-hidden="true"><defs><linearGradient id="gDc2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4d4ff"></stop><stop offset=".5" stop-color="#9b6bff"></stop><stop offset="1" stop-color="#4a1fa8"></stop></linearGradient></defs><path d="M64 8 112 24v38c0 30-20 50-48 60C36 112 16 92 16 62V24z" fill="#1a1222" opacity=".35" transform="translate(0 4)"></path><path d="M64 8 112 24v38c0 30-20 50-48 60C36 112 16 92 16 62V24z" fill="url(#gDc2g)" stroke="#1a1222" stroke-width="4" stroke-linejoin="round"></path><path d="M38 82 34 46l16 12 14-22 14 22 16-12-4 36z" fill="#ffcf4a" stroke="#6b4206" stroke-width="3" stroke-linejoin="round"></path><path d="M38 90h52" stroke="#ffcf4a" stroke-width="6" stroke-linecap="round"></path></svg><span class="big">1.240</span></div></div>
+</div>
+
+<div class="panel" style="position: absolute; left: 340px; top: 150px; right: 60px; bottom: 50px; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div class="card"><span class="lbl">Nível da guilda</span><span class="big">7</span><div class="bar"><i style="width: 62%; background: linear-gradient(90deg,#ff8a3d,#ffcf4a)"></i></div><span style="font-size: 13px; color: #93a3c7">6.200 / 10.000 XP</span></div>
+<div class="card"><span class="lbl">Membros</span><span class="big">18 / 30</span><span style="font-size: 13px; color: #6be08f">7 online agora</span></div>
+<div class="card"><span class="lbl">Chefe da guilda</span><span class="big" style="color: #ff8f9f">Disponível</span><span style="font-size: 13px; color: #93a3c7">reseta em 9 h</span></div>
+<div class="card"><span class="lbl">Ranking semanal</span><span class="big">7º</span><span style="font-size: 13px; color: #6be08f">subiu 2 posições</span></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 16px; flex: 1; min-height: 0">
+<div class="card"><span class="lbl">Mural do líder</span><span style="font-size: 16px; line-height: 1.55; color: #dbe1ee">Caçada ao chefe toda sexta às 21h. Doem o que puderem até domingo para chegarmos ao nível 8 e liberar mais 5 vagas!</span><span style="font-size: 13px; color: #93a3c7">Rafa · ontem</span>
+<span class="lbl" style="margin-top: 10px">Atividade</span>
+<sc-for list="{{feed}}" as="f" hint-placeholder-count="5"><div style="display: flex; gap: 10px; align-items: center; font-size: 14px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.06)"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{f.c}}; flex: none"></span><span style="color: #c7d2ec; flex: 1">{{f.t}}</span><span class="lbl" style="letter-spacing: .04em">{{f.when}}</span></div></sc-for>
+</div>
+<div class="card"><span class="lbl">Bônus ativos da guilda</span>
+<sc-for list="{{perksOn}}" as="p" hint-placeholder-count="3"><div class="perk"><div class="ic" style="background: {{p.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{p.icon}}"></path></svg></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font: 700 15px Barlow, sans-serif">{{p.name}}</span><span style="font-size: 13px; color: #93a3c7">{{p.desc}}</span></div></div></sc-for>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: auto"><button type="button" class="btn main" onClick="{{toDonate}}">Doar</button><button type="button" class="btn" onClick="{{toBoss}}">Chefe da guilda</button><a href="GuildCrest.dc.html" class="btn" style="text-decoration: none">Editar brasão</a><button type="button" class="btn">Baú da guilda</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMembers}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.12)"><sc-for list="{{mfilters}}" as="m" hint-placeholder-count="3"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
+<div style="display: flex; gap: 10px"><button type="button" class="btn main">Convidar jogador</button><button type="button" class="btn">Pedidos para entrar · 2</button></div>
+</div>
+<div class="mr" style="background: transparent; padding-top: 0; padding-bottom: 0"><span></span><span class="lbl">Nome</span><span class="lbl">Cargo</span><span class="lbl">Nível</span><span class="lbl">Doou na semana</span><span class="lbl">Visto</span><span></span></div>
+<sc-for list="{{members}}" as="m" hint-placeholder-count="8">
+<div class="mr" style="opacity: {{m.op}}">
+<div class="dot" style="background: {{m.grad}}"><i style="background: {{m.on}}"></i></div>
+<span>{{m.name}}</span>
+<span class="rk" style="background: {{m.rbg}}; color: {{m.rc}}">{{m.rank}}</span>
+<span style="font: 700 13px 'JetBrains Mono', monospace">{{m.lvl}}</span>
+<span style="display: flex; gap: 6px; align-items: center"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gCc2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4d4ff"></stop><stop offset=".5" stop-color="#9b6bff"></stop><stop offset="1" stop-color="#4a1fa8"></stop></linearGradient></defs><path d="M64 8 112 24v38c0 30-20 50-48 60C36 112 16 92 16 62V24z" fill="#1a1222" opacity=".35" transform="translate(0 4)"></path><path d="M64 8 112 24v38c0 30-20 50-48 60C36 112 16 92 16 62V24z" fill="url(#gCc2g)" stroke="#1a1222" stroke-width="4" stroke-linejoin="round"></path><path d="M38 82 34 46l16 12 14-22 14 22 16-12-4 36z" fill="#ffcf4a" stroke="#6b4206" stroke-width="3" stroke-linejoin="round"></path><path d="M38 90h52" stroke="#ffcf4a" stroke-width="6" stroke-linecap="round"></path></svg>{{m.don}}</span>
+<span style="font-size: 13px; color: #93a3c7">{{m.seen}}</span>
+<button type="button" class="ib" aria-label="Ações do membro: promover, rebaixar, expulsar"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"></path></svg></button>
+</div>
+</sc-for>
+<span style="font-size: 13px; color: #93a3c7">Líder e Oficiais convidam, aceitam pedidos e mudam cargos. Só o Líder expulsa Oficiais.</span>
+</sc-if>
+
+<sc-if value="{{isLevel}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 18px; flex: 1; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="card"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font: 600 30px Teko, sans-serif; text-transform: uppercase">Nível 7 → 8</span><span style="font: 700 13px 'JetBrains Mono', monospace; color: #ffcf4a">{{xpText}}</span></div><div class="bar" style="height: 14px"><i style="width: {{xpPct}}; background: linear-gradient(90deg,#ff8a3d,#ffcf4a)"></i></div></div>
+<span class="lbl">Doar para a guilda · cada doação vira XP da guilda e pontos para você</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{donations}}" as="d" hint-placeholder-count="3"><button type="button" class="don" onClick="{{d.give}}" style="border: {{d.border}}; opacity: {{d.op}}"><sc-if value="{{d.coin}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 128 128" width="44" height="44" aria-hidden="true"><defs><linearGradient id="gBc0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"></stop><stop offset=".5" stop-color="#f2b52a"></stop><stop offset="1" stop-color="#9a6208"></stop></linearGradient><linearGradient id="gBc0r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"></stop><stop offset=".5" stop-color="#c98a12"></stop><stop offset="1" stop-color="#6b4206"></stop></linearGradient></defs><circle cx="64" cy="68" r="54" fill="#1a1222" opacity=".35"></circle><circle cx="64" cy="64" r="54" fill="url(#gBc0r)" stroke="#1a1222" stroke-width="4"></circle><circle cx="64" cy="64" r="42" fill="url(#gBc0g)"></circle><circle cx="64" cy="64" r="42" fill="none" stroke="#fff6cc" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5"></circle><circle cx="64" cy="64" r="26" fill="none" stroke="#9a6208" stroke-width="5"></circle><path d="M45 83 83 45" stroke="#9a6208" stroke-width="7" stroke-linecap="round"></path><path d="M64 52l3.5 9 9 3-9 3-3.5 9-3.5-9-9-3 9-3z" fill="#fff8d6" stroke="#9a6208" stroke-width="2"></path><ellipse cx="46" cy="38" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 46 38)"></ellipse></svg></sc-if><sc-if value="{{d.dia}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 128 128" width="44" height="44" aria-hidden="true"><defs><linearGradient id="gFc1g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fdff"></stop><stop offset=".5" stop-color="#4ee3ff"></stop><stop offset="1" stop-color="#1366a8"></stop></linearGradient></defs><path d="M30 30h68l22 26-56 62L8 56z" fill="#1a1222" opacity=".35" transform="translate(0 4)"></path><path d="M30 30h68l22 26-56 62L8 56z" fill="url(#gFc1g)" stroke="#1a1222" stroke-width="4" stroke-linejoin="round"></path><path d="M8 56h112M30 30l16 26 18-26 18 26 16-26M46 56l18 62 18-62" fill="none" stroke="#0d4a7a" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round"></path><path d="M36 36l8 14h-18z" fill="#fff" opacity=".7"></path></svg></sc-if><span style="font: 600 26px Teko, sans-serif">{{d.cost}}</span><span style="font-size: 13px; color: #c7d2ec">+{{d.xp}} XP da guilda · +{{d.gp}} pontos</span><span class="lbl" style="color: {{d.leftColor}}">{{d.left}}</span></button></sc-for>
+</div>
+<div style="font-size: 14px; color: {{msgColor}}">{{msg}}</div>
+<span class="lbl">Quem mais doou na semana</span>
+<sc-for list="{{top}}" as="t" hint-placeholder-count="3"><div style="display: flex; gap: 12px; align-items: center; font: 600 15px Barlow, sans-serif; padding: 6px 0"><span style="font: 700 22px Teko, sans-serif; width: 26px; color: {{t.c}}">{{t.pos}}</span><span style="flex: 1">{{t.name}}</span><span style="display: flex; gap: 6px; align-items: center"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gCc2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4d4ff"></stop><stop offset=".5" stop-color="#9b6bff"></stop><stop offset="1" stop-color="#4a1fa8"></stop></linearGradient></defs><path d="M64 8 112 24v38c0 30-20 50-48 60C36 112 16 92 16 62V24z" fill="#1a1222" opacity=".35" transform="translate(0 4)"></path><path d="M64 8 112 24v38c0 30-20 50-48 60C36 112 16 92 16 62V24z" fill="url(#gCc2g)" stroke="#1a1222" stroke-width="4" stroke-linejoin="round"></path><path d="M38 82 34 46l16 12 14-22 14 22 16-12-4 36z" fill="#ffcf4a" stroke="#6b4206" stroke-width="3" stroke-linejoin="round"></path><path d="M38 90h52" stroke="#ffcf4a" stroke-width="6" stroke-linecap="round"></path></svg>{{t.v}}</span></div></sc-for>
+</div>
+<div class="card" style="gap: 10px"><span class="lbl">O que cada nível libera</span>
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="6"><div class="perk" style="opacity: {{l.op}}; border: {{l.border}}"><span style="font: 700 26px Teko, sans-serif; width: 34px; text-align: center; color: {{l.c}}">{{l.n}}</span><div style="display: flex; flex-direction: column; gap: 2px"><span style="font: 700 15px Barlow, sans-serif">{{l.name}}</span><span style="font-size: 13px; color: #93a3c7">{{l.desc}}</span></div></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isBoss}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 18px; flex: 1; min-height: 0">
+<div style="position: relative; border-radius: 20px; overflow: hidden; background: radial-gradient(ellipse at 50% 70%, rgba(255,92,122,.35), transparent 60%), radial-gradient(ellipse at 50% 120%, #3a0f1a, #0a0610 70%); border: 1px solid rgba(255,92,122,.35); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; gap: 10px">
+<div style="position: absolute; left: 50%; top: 70px; width: 220px; height: 220px; margin-left: -110px; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #ffb36b, #c2302a 55%, #4a0a12); box-shadow: 0 0 80px rgba(255,92,122,.6), 0 0 0 6px rgba(255,92,122,.3)"></div>
+<span class="lbl" style="color: #ff9aa9">Chefe da semana · nível da guilda 7</span>
+<span style="font: 700 56px Teko, sans-serif; text-transform: uppercase; line-height: .8">Dragão de Brasa</span>
+<div style="display: flex; gap: 8px"><span class="rk" style="background: #ff8a3d; color: #2b1200">FOGO</span><span class="rk" style="background: #6f35fc; color: #fff">DRAGÃO</span><span class="rk" style="background: rgba(255,255,255,.1); color: #f1f3f8">ATÉ 10 JOGADORES</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font: 700 13px 'JetBrains Mono', monospace"><span>Vida que sobrou na semana</span><span style="color: #ff8f9f">38%</span></div><div class="bar" style="height: 14px"><i style="width: 38%; background: linear-gradient(90deg,#ff5c7a,#ff8a5c)"></i></div></div>
+<span style="font-size: 14px; color: #c7d2ec">O dano de toda a guilda soma durante a semana. Cada membro tem 3 tentativas por dia.</span>
+<div style="display: flex; gap: 10px"><a href="GuildBossHud.dc.html" class="btn main" style="text-decoration: none"><span class="pad" style="background: #1d1500; color: #ffcf4a">A</span>Entrar na luta · 2 de 3 tentativas</a><button type="button" class="btn">Recompensas</button></div>
+</div>
+<div class="card"><span class="lbl">Ranking de dano da guilda</span>
+<sc-for list="{{dmg}}" as="d" hint-placeholder-count="6"><div style="display: grid; grid-template-columns: 28px minmax(0, 1fr) 90px; gap: 10px; align-items: center; padding: 6px 0"><span style="font: 700 22px Teko, sans-serif; color: {{d.c}}">{{d.pos}}</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font: 700 14px Barlow, sans-serif">{{d.name}}</span><div class="bar" style="height: 6px"><i style="width: {{d.pct}}; background: {{d.bar}}"></i></div></div><span style="font: 700 12px 'JetBrains Mono', monospace; text-align: right">{{d.v}}</span></div></sc-for>
+<span class="lbl" style="margin-top: 8px">Prêmios ao derrotar</span>
+<span style="font-size: 14px; color: #c7d2ec; line-height: 1.5">Módulos do conjunto Brasa Antiga para quem participou, pontos de guilda pelo dano e XP para a guilda.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isShop}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="lbl">Loja da guilda · compre com pontos de guilda</span><span style="display: flex; gap: 8px; align-items: center; font: 600 24px Teko, sans-serif"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gCc2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4d4ff"></stop><stop offset=".5" stop-color="#9b6bff"></stop><stop offset="1" stop-color="#4a1fa8"></stop></linearGradient></defs><path d="M64 8 112 24v38c0 30-20 50-48 60C36 112 16 92 16 62V24z" fill="#1a1222" opacity=".35" transform="translate(0 4)"></path><path d="M64 8 112 24v38c0 30-20 50-48 60C36 112 16 92 16 62V24z" fill="url(#gCc2g)" stroke="#1a1222" stroke-width="4" stroke-linejoin="round"></path><path d="M38 82 34 46l16 12 14-22 14 22 16-12-4 36z" fill="#ffcf4a" stroke="#6b4206" stroke-width="3" stroke-linejoin="round"></path><path d="M38 90h52" stroke="#ffcf4a" stroke-width="6" stroke-linecap="round"></path></svg> 1.240</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{shop}}" as="s" hint-placeholder-count="8"><div class="card" style="align-items: center; text-align: center; opacity: {{s.op}}"><div style="width: 64px; height: 64px; border-radius: 16px; background: {{s.bg}}; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></div><span style="font: 700 15px Barlow, sans-serif">{{s.name}}</span><span class="lbl" style="color: {{s.lc}}">{{s.need}}</span><span style="display: flex; gap: 6px; align-items: center; font: 600 22px Teko, sans-serif"><svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true"><defs><linearGradient id="gCc2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4d4ff"></stop><stop offset=".5" stop-color="#9b6bff"></stop><stop offset="1" stop-color="#4a1fa8"></stop></linearGradient></defs><path d="M64 8 112 24v38c0 30-20 50-48 60C36 112 16 92 16 62V24z" fill="#1a1222" opacity=".35" transform="translate(0 4)"></path><path d="M64 8 112 24v38c0 30-20 50-48 60C36 112 16 92 16 62V24z" fill="url(#gCc2g)" stroke="#1a1222" stroke-width="4" stroke-linejoin="round"></path><path d="M38 82 34 46l16 12 14-22 14 22 16-12-4 36z" fill="#ffcf4a" stroke="#6b4206" stroke-width="3" stroke-linejoin="round"></path><path d="M38 90h52" stroke="#ffcf4a" stroke-width="6" stroke-linecap="round"></path></svg>{{s.cost}}</span></div></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 0, mf: 0, xp: 6200, used: [0, 0, 1], msg: '' }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var TABS = [['Visão geral', 'M3 12l9-8 9 8M5 10v10h14V10'], ['Membros', 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a2.5 2.5 0 1 0 0-5M18 14c2 .6 3 2.6 3 5'], ['Nível e doação', 'M12 3v12M6 9l6-6 6 6M5 21h14'], ['Chefe da guilda', 'M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3zM9.5 11h.01M14.5 11h.01'], ['Loja da guilda', 'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0']];
+    var RK = { 'Líder': ['rgba(255,207,74,.18)', '#ffe7a0'], 'Oficial': ['rgba(181,140,255,.18)', '#dccbff'], 'Membro': ['rgba(255,255,255,.08)', '#dbe1ee'], 'Recruta': ['rgba(255,255,255,.04)', '#93a3c7'] };
+    var MB = [['Rafa', 'Líder', 22, '3.400', 'online', '#ffb36b'], ['Você', 'Oficial', 16, '1.200', 'online', '#5a6890'], ['Ana', 'Oficial', 18, '2.100', 'online', '#8fd0ff'], ['Bia', 'Oficial', 17, '900', 'há 2 h', '#ffb0d0'], ['Leo', 'Membro', 15, '600', 'online', '#8fe08a'], ['Duda', 'Membro', 17, '450', 'ontem', '#ffe78a'], ['Caio', 'Membro', 12, '0', 'há 6 dias', '#c8d6ff'], ['Mel', 'Recruta', 9, '120', 'online', '#d6a8ff']];
+    var mf = st.mf;
+    var members = MB.filter(function (m) { return mf === 0 || (mf === 1 && m[4] === 'online') || (mf === 2 && m[1] === 'Recruta'); }).map(function (m) { return { name: m[0], rank: m[1].toUpperCase(), rbg: RK[m[1]][0], rc: RK[m[1]][1], lvl: 'Nv ' + m[2], don: ' ' + m[3], seen: m[4], on: m[4] === 'online' ? '#6be08f' : '#56648a', grad: 'linear-gradient(160deg,' + m[5] + ',#2a3350)', op: m[4] === 'online' ? 1 : .65 }; });
+    var DON = [['Doação pequena', '500 moedas', 100, 20, 3], ['Doação média', '2.000 moedas', 450, 90, 2], ['Doação grande', '10 diamantes', 1200, 240, 1]];
+    var used = st.used;
+    var donations = DON.map(function (d, i) { var left = d[4] - used[i]; return { cost: d[1], xp: String(d[2]), gp: String(d[3]), coin: i < 2, dia: i === 2, left: left > 0 ? left + ' de ' + d[4] + ' hoje' : 'volta amanhã', leftColor: left > 0 ? '#93a3c7' : '#ff8f8f', op: left > 0 ? 1 : .45, border: '1px solid ' + (i === 2 ? 'rgba(78,227,255,.4)' : 'rgba(255,207,74,.35)'),
+      give: function () { if (left <= 0) return; var u = used.slice(); u[i]++; self.setState({ used: u, xp: Math.min(10000, st.xp + d[2]), msg: 'Obrigado! +' + d[2] + ' XP para a guilda e +' + d[3] + ' pontos para você.' }); } }; });
+    var LV = [[6, 'Baú da guilda maior', '100 espaços no baú'], [7, 'Chefe da guilda', 'Dragão de Brasa toda semana'], [8, '+5 vagas', '35 membros'], [9, '+5% XP do treinador', 'para todos os membros'], [10, 'Brasão animado', 'brilho na borda do brasão'], [12, 'Chefe difícil', 'Dragão de Brasa ancestral']];
+    return {
+      tabs: TABS.map(function (t, i) { return { label: t[0], icon: t[1], cls: i === st.tab ? 'side on' : 'side', pick: function () { self.setState({ tab: i }); } }; }),
+      isHome: st.tab === 0, isMembers: st.tab === 1, isLevel: st.tab === 2, isBoss: st.tab === 3, isShop: st.tab === 4,
+      toDonate: function () { self.setState({ tab: 2 }); }, toBoss: function () { self.setState({ tab: 3 }); },
+      feed: [['Ana doou 2.000 moedas', '#ffcf4a', '10 min'], ['Mel entrou na guilda', '#6be08f', '1 h'], ['A guilda subiu para o 7º no ranking', '#4ee3ff', '3 h'], ['Leo causou 48 mil de dano no chefe', '#ff8f9f', 'ontem'], ['Bia virou Oficial', '#b58cff', 'ontem']].map(function (f) { return { t: f[0], c: f[1], when: f[2] }; }),
+      perksOn: [['Baú da guilda', '100 espaços', 'M4 10h16v10H4zM4 10l2-5h12l2 5M10 14h4', '#7a4a24'], ['Chefe da guilda', 'liberado no nível 7', 'M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3z', '#c2302a'], ['+3% de moedas', 'em drops de todos', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5', '#d7a21a']].map(function (p) { return { name: p[0], desc: p[1], icon: p[2], bg: p[3] }; }),
+      mfilters: ['Todos · 18', 'Online · 7', 'Recrutas · 3'].map(function (l, i) { return { label: l, cls: i === mf ? 'seg on' : 'seg', pick: function () { self.setState({ mf: i }); } }; }),
+      members: members,
+      xpText: st.xp.toLocaleString('pt-BR') + ' / 10.000 XP', xpPct: Math.round(st.xp / 100) + '%', donations: donations,
+      msg: st.msg || 'Cada membro pode doar um limite por dia.', msgColor: st.msg ? '#b8f5c9' : '#93a3c7',
+      top: [['1', 'Rafa', '3.400', '#ffcf4a'], ['2', 'Ana', '2.100', '#c7d2ec'], ['3', 'Você', '1.200', '#d9925a']].map(function (t) { return { pos: t[0], name: t[1], v: ' ' + t[2], c: t[3] }; }),
+      levels: LV.map(function (l) { var got = l[0] <= 7, next = l[0] === 8; return { n: String(l[0]), name: l[1], desc: l[2], c: got ? '#6be08f' : next ? '#ffcf4a' : '#93a3c7', op: got || next ? 1 : .55, border: next ? '1px solid rgba(255,207,74,.5)' : '1px solid transparent' }; }),
+      dmg: [['1', 'Leo', '48.200', 100], ['2', 'Rafa', '41.900', 87], ['3', 'Ana', '35.300', 73], ['4', 'Você', '22.800', 47], ['5', 'Bia', '18.100', 38], ['6', 'Duda', '9.600', 20]].map(function (d, i) { return { pos: d[0], name: d[1], v: d[2], pct: d[3] + '%', c: i === 0 ? '#ffcf4a' : i < 3 ? '#c7d2ec' : '#93a3c7', bar: d[1] === 'Você' ? '#4ee3ff' : '#ff8a5c' }; }),
+      shop: [['Módulo Brasa Antiga', 'nível 7', 800, 'M6 18 14 6M10 20l8-12M14 21l6-9', 'linear-gradient(160deg,#ffd6a0,#9a2a0c)', true], ['Reviver ×5', 'nível 1', 150, 'M12 3l2 5h5l-4 3.5 1.5 5.5L12 14l-4.5 3 1.5-5.5L5 8h5z', 'linear-gradient(160deg,#ffe58a,#d7a21a)', true], ['Ultra Orb ×5', 'nível 3', 300, 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'linear-gradient(160deg,#ffe78a,#3a3a48)', true], ['Capa da guilda', 'nível 5', 600, 'M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z', 'linear-gradient(160deg,#ff8a8a,#8c1d12)', true], ['Pedra do Fogo', 'nível 6', 900, 'M12 3l7 6-3 11H8L5 9z', 'linear-gradient(160deg,#ffb36b,#e9531a)', true], ['Emote Bandeira', 'nível 7', 400, 'M5 21V4M5 4h12l-3 4 3 4H5', 'linear-gradient(160deg,#ff9ac9,#d6489c)', true], ['Moldura da guilda', 'nível 10', 1500, 'M4 4h16v16H4zM8 8h8v8H8z', 'linear-gradient(160deg,#cdb2ff,#7442d6)', false], ['Módulo lendário', 'nível 12', 4000, 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z', 'linear-gradient(160deg,#ffd68a,#d7841a)', false]].map(function (s) { return { name: s[0], need: s[5] ? 'liberado · ' + s[1] : 'bloqueado · ' + s[1], cost: ' ' + s[2], icon: s[3], bg: s[4], op: s[5] ? 1 : .5, lc: s[5] ? '#6be08f' : '#ff8f8f' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

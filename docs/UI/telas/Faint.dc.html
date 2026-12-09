@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Desmaio do treinador</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.scene{position:absolute;inset:0;background:radial-gradient(ellipse 230px 140px at 1230px 690px,#3f8fd0 0 58%,#2c6aa8 59% 64%,#d9c48c 65% 69%,transparent 70%),linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49);filter:grayscale(1) brightness(.55)}
+.tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5fc46a 0 22%,#2f8a3f 55%,#236b31 100%);filter:grayscale(1) brightness(.55)}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.08);font:600 16px Barlow,sans-serif}
+.ring{animation:count 3s linear infinite}
+@keyframes count{from{stroke-dashoffset:0}to{stroke-dashoffset:100}}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #1b1d22">
+<div class="scene"></div>
+<div class="tree" style="width: 150px; height: 150px; left: 300px; top: 30px"></div>
+<div class="tree" style="width: 170px; height: 170px; left: 1310px; top: 230px"></div>
+<div style="position: absolute; left: 760px; top: 520px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #6b6f78, #2a2c31); transform: scaleY(.6)"></div>
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(120,10,30,.55) 100%)"></div>
+<div style="position: absolute; left: 50%; top: 50%; width: 620px; transform: translate(-50%, -50%); box-sizing: border-box; padding: 30px 34px; border-radius: 26px; background: rgba(12,10,16,.88); border: 1px solid rgba(255,92,122,.45); box-shadow: 0 30px 80px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 14px">
+<span class="lbl" style="color: #ff9aa9">Sem criaturas de pé</span>
+<span style="font: 700 92px Teko, sans-serif; text-transform: uppercase; line-height: .78; color: #ffe0e5">Você desmaiou</span>
+<span style="font-size: 16px; line-height: 1.5; color: #d6d0da">Todas as suas criaturas desmaiaram e o treinador ficou sem proteção.</span>
+<div>
+<div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9aa9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11M10 20v-6h4v6"></path></svg>Você volta no último Centro de Criaturas: Cidade Inicial</div>
+<div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9aa9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14M6 11l6 6 6-6M5 21h14"></path></svg>Pequena perda de XP do treinador</div>
+<div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6be08f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"></path></svg>Nenhum item é perdido</div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; margin-top: 6px">
+<div style="position: relative; width: 64px; height: 64px">
+<svg width="64" height="64" viewBox="0 0 64 64" style="position: absolute; inset: 0"><circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"></circle><circle class="ring" cx="32" cy="32" r="28" fill="none" stroke="#ff9aa9" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 32 32)"></circle></svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 28px Teko, sans-serif">3</span>
+</div>
+<span style="font: 600 18px Barlow, sans-serif">Renascendo em 3 segundos…</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

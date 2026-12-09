@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mochila rápida</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.scene{position:absolute;inset:0;background:radial-gradient(ellipse 230px 140px at 1230px 640px,#3f8fd0 0 58%,#2c6aa8 59% 64%,#d9c48c 65% 69%,transparent 70%),linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5fc46a 0 22%,#2f8a3f 55%,#236b31 100%);box-shadow:18px 22px 0 rgba(10,40,20,.35)}
+.glass{background:linear-gradient(180deg,rgba(16,24,46,.82),rgba(8,12,26,.86));border:1px solid rgba(255,255,255,.1)}
+.win{background:rgba(9,14,30,.94);border:1px solid rgba(78,227,255,.35);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 24px 60px rgba(0,0,0,.55)}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.seg{border:0;background:transparent;color:#c7d2ec;font:600 12px Barlow,sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer}
+.seg.on{background:rgba(78,227,255,.16);color:#fff}
+.cell{position:relative;width:60px;height:60px;box-sizing:border-box;border-radius:12px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.qty{position:absolute;right:4px;bottom:2px;font:700 11px 'JetBrains Mono',monospace;color:#fff;text-shadow:0 1px 2px #000}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:6px;background:#0b1224;border:1px solid #3c4b74;border-bottom-width:2px;font:700 10px 'JetBrains Mono',monospace;color:#e8eefc}
+.mi{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:transparent;color:#f1f3f8;font:600 13px Barlow,sans-serif;cursor:pointer;text-align:left}
+.mi:hover{background:rgba(78,227,255,.12)}
+.mi.main{background:rgba(255,207,74,.14);color:#ffe7a0}
+.who{width:34px;height:34px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pill{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px 0 4px;border-radius:999px;background:rgba(9,14,30,.62);border:1px solid rgba(255,255,255,.1)}
+</style>
+</helmet>
+<div onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onUp}}" style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div class="tree" style="width: 150px; height: 150px; left: 300px; top: 30px"></div>
+<div class="tree" style="width: 170px; height: 170px; left: 1310px; top: 230px"></div>
+<div class="tree" style="width: 140px; height: 140px; left: 560px; top: 600px"></div>
+<div style="position: absolute; left: 700px; top: 440px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55)"></div>
+<div style="position: absolute; left: 760px; top: 402px; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb36b, #f26a1b)"></div>
+
+<div style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; opacity: .9">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="6">
+<div class="pill" style="width: 190px; opacity: {{m.op}}">
+<div style="width: 36px; height: 36px; border-radius: 50%; background: {{m.grad}}"></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 5px"><span style="font: 600 13px Barlow, sans-serif">{{m.name}}</span><div style="height: 3px; border-radius: 2px; background: rgba(255,255,255,.12)"><div style="width: {{m.hp}}; height: 100%; border-radius: 2px; background: {{m.hpc}}"></div></div></div>
+</div>
+</sc-for>
+</div>
+<div class="glass" style="position: absolute; left: 50%; bottom: 74px; width: 640px; height: 92px; transform: translateX(-50%); border-radius: 28px; opacity: .85"></div>
+<div style="position: absolute; left: 50%; bottom: 46px; width: 150px; height: 150px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 36% 28%, #c9ffdc 0 7%, #5fe08a 28%, #1f8a4c 70%); box-shadow: 0 0 0 10px rgba(8,12,26,.92); opacity: .9"></div>
+
+<div class="win" style="position: absolute; left: {{x}}; top: {{y}}; width: 372px">
+<div onPointerDown="{{onDown}}" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 8px 14px; cursor: grab; border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ee3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+<span style="font: 600 24px Teko, sans-serif; text-transform: uppercase; line-height: 1">Mochila</span>
+<span class="lbl">{{capacity}}</span>
+</div>
+<a href="Main.dc.html" aria-label="Fechar a mochila" style="display: flex; align-items: center; gap: 6px; text-decoration: none; color: #c7d2ec; font: 600 12px Barlow, sans-serif"><span class="key">I</span>fechar</a>
+</div>
+<div style="display: flex; gap: 4px; padding: 10px 12px 0">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 10px 12px 12px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="20">
+<button type="button" class="cell" onClick="{{c.pick}}" aria-label="{{c.name}}" style="border: {{c.border}}; box-shadow: {{c.shadow}}">
+<sc-if value="{{c.has}}" hint-placeholder-val="{{ true }}">
+<div style="width: 38px; height: 38px; border-radius: 10px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -5px 8px rgba(0,0,0,.3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.icon}}"></path></svg></div>
+<span class="qty">{{c.qty}}</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 14px 11px; border-top: 1px solid rgba(255,255,255,.08)">
+<div style="display: flex; align-items: center; gap: 8px">
+<div style="width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffe58a, #e0a800); box-shadow: inset 0 0 0 3px #b98a00"></div>
+<span style="font: 600 20px Teko, sans-serif; letter-spacing: .04em">12.480</span>
+</div>
+<a href="BagFull.dc.html" style="font: 600 12px Barlow, sans-serif; text-decoration: none">Mochila completa →</a>
+</div>
+<div style="padding: 0 14px 12px; font-size: 11.5px; color: #93a3c7">Clique: ações · arraste: mover · clique direito: usar na criatura ativa</div>
+</div>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<div class="win" style="position: absolute; left: {{menuX}}; top: {{menuY}}; width: 250px; padding: 12px; display: flex; flex-direction: column; gap: 8px; border-color: {{sel.color}}">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font: 700 16px Barlow, sans-serif">{{sel.name}}</span>
+<span class="lbl" style="color: {{sel.color}}">{{sel.meta}}</span>
+</div>
+<div style="font-size: 13px; line-height: 1.45; color: #c7d2ec">{{sel.desc}}</div>
+<sc-if value="{{sel.usable}}" hint-placeholder-val="{{ true }}">
+<span class="lbl" style="margin-top: 2px">Usar em</span>
+<div style="display: flex; gap: 6px">
+<sc-for list="{{targets}}" as="w" hint-placeholder-count="6">
+<button type="button" class="who" onClick="{{w.use}}" aria-label="{{w.label}}" style="background: {{w.grad}}; border-color: {{w.ring}}; opacity: {{w.op}}"></button>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 2px; margin-top: 2px">
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="3"><button type="button" class="{{a.cls}}" onClick="{{a.run}}">{{a.label}}</button></sc-for>
+</div>
+<sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 10px; border-radius: 10px; background: rgba(107,224,143,.14); color: #b8f5c9; font: 600 12.5px Barlow, sans-serif">{{msg}}</div></sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 0, sel: 0, x: 1180, y: 150, drag: false, lx: 0, ly: 0, msg: '' }; }
+  renderVals() {
+    var self = this;
+    var I = {
+      potion: 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', revive: 'M12 3l2 5h5l-4 3.5 1.5 5.5L12 14l-4.5 3 1.5-5.5L5 8h5z',
+      ball: 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', stone: 'M12 3l7 6-3 11H8L5 9z',
+      berry: 'M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 9c0-3 2-5 5-5', bag: 'M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2',
+      map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14', claw: 'M6 18 14 6M10 20l8-12M14 21l6-9', shield: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z',
+      spray: 'M9 8h6v12H9zM10 8V5h4v3M16 6h3M16 9l2 1'
+    };
+    var RAR = { c: ['Comum', '#c9d1e0'], i: ['Incomum', '#6be08f'], r: ['Raro', '#5aa9ff'], e: ['Épico', '#b58cff'], l: ['Lendário', '#ffb547'] };
+    function it(n, k, r, icon, bg, q, desc, use) { return { name: n, kind: k, r: r, icon: icon, bg: bg, qty: q, desc: desc, use: use || '' }; }
+    var bag = [
+      it('Poção', 'Cura', 'c', I.potion, 'linear-gradient(160deg,#c7a6ff,#7c4ce0)', 5, 'Recupera 50 de vida de uma criatura.', 'heal'),
+      it('Super Poção', 'Cura', 'i', I.potion, 'linear-gradient(160deg,#ffb0d0,#e04c8c)', 2, 'Recupera 120 de vida de uma criatura.', 'heal'),
+      it('Reviver', 'Cura', 'r', I.revive, 'linear-gradient(160deg,#ffe58a,#d7a21a)', 2, 'Acorda uma criatura desmaiada com metade da vida. Tem recarga própria.', 'revive'),
+      it('Éter', 'Energia', 'c', I.potion, 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', 3, 'Recupera 30 de energia de uma criatura.', 'heal'),
+      it('Antídoto', 'Cura', 'c', I.potion, 'linear-gradient(160deg,#c3f08a,#5f9a2f)', 3, 'Tira o envenenamento.', 'heal'),
+      it('Capture Orb', 'Captura', 'c', I.ball, 'linear-gradient(160deg,#ff8a8a,#d42c36)', 12, 'Lance numa criatura selvagem enfraquecida para tentar capturá-la.'),
+      it('Great Orb', 'Captura', 'i', I.ball, 'linear-gradient(160deg,#8fb6ff,#2f5fd6)', 4, 'Uma bola com chance maior de captura.'),
+      it('Baga Oran', 'Cura', 'c', I.berry, 'linear-gradient(160deg,#8fe08a,#2f9a47)', 8, 'A criatura come sozinha quando a vida cai abaixo da metade.', 'heal'),
+      it('Pedra do Fogo', 'Evolução', 'r', I.stone, 'linear-gradient(160deg,#ffb36b,#e9531a)', 1, 'Faz certas criaturas do tipo Fogo evoluírem.'),
+      it('Garra da Brasa Antiga', 'Módulo · Garra · T3', 'e', I.claw, 'linear-gradient(160deg,#cdb2ff,#7442d6)', 1, '+38 Ataque. Conjunto Brasa Antiga.'),
+      it('Escama de Casca', 'Módulo · Escama · T2', 'r', I.shield, 'linear-gradient(160deg,#8fc0ff,#2f5fd6)', 1, '+22 Defesa.'),
+      it('Repelente', 'Campo', 'c', I.spray, 'linear-gradient(160deg,#9aa6c4,#4b5674)', 2, 'Criaturas selvagens fracas não atacam por 2 minutos.'),
+      it('Mochila pequena', 'Mochila · 7 espaços', 'c', I.bag, 'linear-gradient(160deg,#d9b07a,#8a5a2c)', 1, 'Guarda até 7 itens enquanto fica na bolsa.'),
+      it('Mapa da Região', 'Item-chave', 'i', I.map, 'linear-gradient(160deg,#9fe6ff,#2f9ab8)', 1, 'Mostra a região no mapa expandido.')
+    ];
+    var small = [bag[0], bag[5], bag[7]];
+    var list = this.state.tab === 0 ? bag : small, size = this.state.tab === 0 ? 20 : 7;
+    var cells = [];
+    for (var i = 0; i < size; i++) {
+      (function (k) {
+        var t = list[k], on = k === self.state.sel;
+        cells.push({ has: !!t, name: t ? t.name : 'Espaço vazio', icon: t ? t.icon : '', bg: t ? t.bg : '', qty: t && t.qty > 1 ? String(t.qty) : '',
+          border: on ? '2px solid #ffcf4a' : t ? '1px solid ' + RAR[t.r][1] + '77' : '1px solid rgba(255,255,255,.08)',
+          shadow: on ? '0 0 0 3px rgba(255,207,74,.25)' : 'none', pick: function () { self.setState({ sel: k, msg: '' }); } });
+      })(i);
+    }
+    var team = [
+      { name: 'Criatura 004', grad: 'linear-gradient(160deg,#ffb36b,#e9531a)', hp: 74 }, { name: 'Criatura 001', grad: 'linear-gradient(160deg,#8fe08a,#2f9a47)', hp: 100 },
+      { name: 'Criatura 007', grad: 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', hp: 46 }, { name: 'Criatura 025', grad: 'linear-gradient(160deg,#ffe78a,#e0a800)', hp: 88 },
+      { name: 'Criatura 016', grad: 'linear-gradient(160deg,#c8d6ff,#6f86d6)', hp: 20 }, { name: 'Criatura 019', grad: 'linear-gradient(160deg,#6b7285,#3a4052)', hp: 0 }
+    ];
+    var s = list[this.state.sel];
+    var usable = !!(s && s.use);
+    var targets = team.map(function (m, i) {
+      var ok = s && (s.use === 'revive' ? m.hp === 0 : m.hp > 0 && m.hp < 100);
+      return { label: m.name, grad: m.grad, ring: i === 0 ? '#ffcf4a' : 'rgba(255,255,255,.2)', op: ok ? 1 : .3,
+        use: function () { if (ok) self.setState({ msg: s.name + ' usada em ' + m.name + '.' }); } };
+    });
+    var actions = !s ? [] : (usable ? [{ label: 'Usar na ativa (Criatura 004)', main: true, run: function () { self.setState({ msg: s.name + ' usada em Criatura 004.' }); } }] : [])
+      .concat([{ label: 'Pôr no atalho rápido', run: function () { self.setState({ msg: s.name + ' no atalho rápido (R).' }); } }, { label: 'Dividir pilha', run: function () {} }, { label: 'Descartar', run: function () {} }]);
+    var wx = this.state.x, wy = this.state.y;
+    return {
+      team: team.map(function (m) { return { name: m.name, grad: m.grad, hp: m.hp + '%', hpc: m.hp > 50 ? '#6be08f' : m.hp > 20 ? '#ffcf4a' : '#ff6b6b', op: m.hp === 0 ? .55 : 1 }; }),
+      tabs: ['Bolsa', 'Mochila pequena'].map(function (l, k) { return { label: l, cls: k === self.state.tab ? 'seg on' : 'seg', pick: function () { self.setState({ tab: k, sel: 0, msg: '' }); } }; }),
+      cells: cells, capacity: list.length + '/' + size, hasSel: !!s, targets: targets,
+      sel: s ? { name: s.name, meta: RAR[s.r][0] + ' · ' + s.kind, color: RAR[s.r][1], desc: s.desc, usable: usable } : { name: '', meta: '', color: '#4ee3ff', desc: '', usable: false },
+      actions: actions.map(function (a) { return { label: a.label, cls: a.main ? 'mi main' : 'mi', run: a.run }; }),
+      hasMsg: !!this.state.msg, msg: this.state.msg,
+      x: wx + 'px', y: wy + 'px', menuX: (wx > 300 ? wx - 262 : wx + 384) + 'px', menuY: (wy + 40) + 'px',
+      onDown: function (e) { self.setState({ drag: true, lx: e.clientX, ly: e.clientY }); },
+      onMove: function (e) { if (!self.state.drag) return; var dx = e.clientX - self.state.lx, dy = e.clientY - self.state.ly; self.setState({ x: Math.max(0, Math.min(1228, self.state.x + dx)), y: Math.max(0, Math.min(390, self.state.y + dy)), lx: e.clientX, ly: e.clientY }); },
+      onUp: function () { if (self.state.drag) self.setState({ drag: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

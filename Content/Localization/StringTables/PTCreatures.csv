@@ -1,0 +1,609 @@
+Key,SourceString
+Species.Creature004,Creature004
+Species.Creature005,Creature005
+Species.Creature006,Creature006
+Species.Creature001,Creature001
+Species.Creature002,Creature002
+Species.Creature003,Creature003
+Species.Creature007,Creature007
+Species.Creature008,Creature008
+Species.Creature009,Creature009
+Species.Creature013,Creature013
+Species.Creature016,Creature016
+Species.Creature017,Creature017
+Species.Creature025,Creature025
+Species.Creature069,Creature069
+Species.Creature129,Creature129
+Species.Creature014,Creature014
+Species.Creature015,Creature015
+Species.Creature018,Creature018
+Species.Creature026,Creature026
+Species.Creature070,Creature070
+Species.Creature071,Creature071
+Species.Creature130,Creature130
+Species.Creature035,Creature035
+Species.Creature056,Creature056
+Species.Creature063,Creature063
+Species.Creature074,Creature074
+Species.Creature081,Creature081
+Species.Creature092,Creature092
+Species.Creature095,Creature095
+Species.Creature109,Creature109
+Species.Creature111,Creature111
+Species.Creature124,Creature124
+Species.Creature133,Creature133
+Species.Creature147,Creature147
+Species.Creature021,Creature021
+Species.Creature022,Creature022
+Species.Creature023,Creature023
+Species.Creature024,Creature024
+Species.Creature039,Creature039
+Species.Creature041,Creature041
+Species.Creature042,Creature042
+Species.Creature064,Creature064
+Species.Creature066,Creature066
+Species.Creature079,Creature079
+Species.Creature093,Creature093
+Species.Creature094,Creature094
+Species.Creature104,Creature104
+Species.Creature120,Creature120
+Species.Creature123,Creature123
+Species.Creature134,Creature134
+Species.Creature135,Creature135
+Species.Creature136,Creature136
+Species.Creature142,Creature142
+Species.Creature148,Creature148
+Species.Creature057,Creature057
+Species.Creature065,Creature065
+Species.Creature067,Creature067
+Species.Creature036,Creature036
+Species.Creature040,Creature040
+Species.Creature068,Creature068
+Species.Creature080,Creature080
+Species.Creature105,Creature105
+Species.Creature115,Creature115
+Species.Creature121,Creature121
+Species.Creature127,Creature127
+Species.Creature149,Creature149
+Species.Creature169,Creature169
+Species.Creature172,Creature172
+Species.Creature179,Creature179
+Species.Creature180,Creature180
+Species.Creature181,Creature181
+Species.Creature158,Creature158
+Species.Creature159,Creature159
+Species.Creature160,Creature160
+Species.Creature196,Creature196
+Species.Creature197,Creature197
+Species.Creature246,Creature246
+Move.Scratch,Scratch
+Move.Ember,Ember
+Move.FireFang,Fire Fang
+Move.DragonRage,Dragon Rage
+Move.WingAttack,Wing Attack
+Move.Flamethrower,Flamethrower
+Move.FireSpin,Fire Spin
+Move.DragonBreath,Dragon Breath
+Move.Rest,Rest
+Move.TailSwipe,Tail Swipe
+Move.Tackle,Tackle
+Move.WaterGun,Water Gun
+Move.Bite,Bite
+Move.Bubble,Bubble
+Move.HydroPump,Hydro Pump
+Move.VineWhip,Vine Whip
+Move.RazorLeaf,Razor Leaf
+Move.PoisonPowder,Poison Powder
+Move.SolarBeam,Solar Beam
+Move.Gust,Gust
+Move.PoisonSting,Poison Sting
+Move.ThunderShock,Thunder Shock
+Move.QuickAttack,Quick Attack
+Move.Thunderbolt,Thunderbolt
+Move.Twineedle,Twineedle
+Move.Confusion,Confusion
+Move.KarateChop,Karate Chop
+Move.RockThrow,Rock Throw
+Move.MudSlap,Mud-Slap
+Move.MetalClaw,Metal Claw
+Move.Lick,Lick
+Move.IceShard,Ice Shard
+Move.FairyWind,Fairy Wind
+Variant.Leader.Name,{0} (Leader)
+Variant.Shiny.Name,{0} (Shiny)
+Variant.MiniBoss.Name,{0} (Mini-boss)
+Variant.CaptainShadow.Name,Shadow Captain {0}
+Variant.Ancient.Name,Ancient {0}
+Move.Harden,Harden
+Move.SwordsDance,Swords Dance
+Move.Agility,Agility
+Move.Sing,Sing
+Move.ThunderWave,Thunder Wave
+Move.Growl,Growl
+Move.Leer,Leer
+Move.SleepPowder,Sleep Powder
+Variant.Possessed.Name,Possessed {0}
+Species.Creature004.Kind,"Lizard creature"
+Species.Creature004.Desc,"The flame on its tail shows how it feels; it burns brighter when it is happy."
+Species.Creature005.Kind,"Flame creature"
+Species.Creature005.Desc,"Hot-headed and proud, it slashes with claws that glow from the heat inside."
+Species.Creature006.Kind,"Flame creature"
+Species.Creature006.Desc,"It flies high above the clouds and only breathes its hottest fire at a strong rival."
+Species.Creature001.Kind,"Seed creature"
+Species.Creature001.Desc,"The seed on its back drinks the sunlight and grows with it."
+Species.Creature002.Kind,"Seed creature"
+Species.Creature002.Desc,"The bud on its back grows heavy; it stays out in the sun to make it bloom."
+Species.Creature003.Kind,"Seed creature"
+Species.Creature003.Desc,"Its great flower gives off a calm scent that slows down anyone who breathes it."
+Species.Creature007.Kind,"Turtle creature"
+Species.Creature007.Desc,"It hides in its round shell and sprays water from the safety inside."
+Species.Creature008.Kind,"Turtle creature"
+Species.Creature008.Desc,"Its furry tail and ears help it swim fast and steer in strong currents."
+Species.Creature009.Kind,"Shellfish creature"
+Species.Creature009.Desc,"The cannons on its shell shoot water hard enough to break stone."
+Species.Creature013.Kind,"Hairy bug creature"
+Species.Creature013.Desc,"A small stinger on its head keeps hungry birds away from the leaves it eats."
+Species.Creature014.Kind,"Cocoon creature"
+Species.Creature014.Desc,"It hangs still from branches while its body changes inside the hard shell."
+Species.Creature015.Kind,"Poison bee creature"
+Species.Creature015.Desc,"It flies in swarms and strikes fast with the stingers on its arms."
+Species.Creature016.Kind,"Tiny bird creature"
+Species.Creature016.Desc,"Calm and common on the routes; it kicks up sand with its wings to blind a foe."
+Species.Creature017.Kind,"Bird creature"
+Species.Creature017.Desc,"It guards a wide territory and dives on anyone who comes near its nest."
+Species.Creature018.Kind,"Bird creature"
+Species.Creature018.Desc,"Its shining crest is the pride of the skies; it flies faster than the wind."
+Species.Creature025.Kind,"Mouse creature"
+Species.Creature025.Desc,"It stores electricity in its cheeks and lets sparks fly when it is nervous."
+Species.Creature026.Kind,"Mouse creature"
+Species.Creature026.Desc,"Its long tail grounds the lightning it carries so it does not hurt itself."
+Species.Creature069.Kind,"Flower creature"
+Species.Creature069.Desc,"It roots itself in the ground to drink and walks off when the water runs out."
+Species.Creature070.Kind,"Flycatcher creature"
+Species.Creature070.Desc,"It hangs from branches and waits for prey to come close to its leaves."
+Species.Creature071.Kind,"Flycatcher creature"
+Species.Creature071.Desc,"A sweet smell draws prey into its wide mouth, deep in the forest."
+Species.Creature129.Kind,"Fish creature"
+Species.Creature129.Desc,"It splashes about and seems weak, but it is far tougher than it looks."
+Species.Creature130.Kind,"Atrocious creature"
+Species.Creature130.Desc,"Once roused it rages for days and can stir up storms over the sea."
+Species.Creature035.Kind,"Fairy creature"
+Species.Creature035.Desc,"Shy and rare, it is said to dance on quiet mountains on bright nights."
+Species.Creature056.Kind,"Pig monkey creature"
+Species.Creature056.Desc,"It flies into a rage in a moment and calms down just as fast."
+Species.Creature063.Kind,"Psi creature"
+Species.Creature063.Desc,"It sleeps most of the day and teleports away when it senses danger."
+Species.Creature074.Kind,"Rock creature"
+Species.Creature074.Desc,"It looks like a stone by the path until someone steps on it."
+Species.Creature081.Kind,"Magnet creature"
+Species.Creature081.Desc,"It floats on magnetism and gathers where there are power lines."
+Species.Creature092.Kind,"Gas creature"
+Species.Creature092.Desc,"Its body is mostly gas; a strong wind can blow it away."
+Species.Creature095.Kind,"Rock snake creature"
+Species.Creature095.Desc,"It digs long tunnels underground and its body grows smoother with age."
+Species.Creature109.Kind,"Poison gas creature"
+Species.Creature109.Desc,"It floats where the air is dirty and swells up before it lets out its gas."
+Species.Creature111.Kind,"Spikes creature"
+Species.Creature111.Desc,"It runs straight ahead and forgets why it started running."
+Species.Creature124.Kind,"Human shape creature"
+Species.Creature124.Desc,"It speaks in a language of its own and moves as if it were dancing."
+Species.Creature133.Kind,"Evolution creature"
+Species.Creature133.Desc,"Its body changes easily to fit the place where it lives."
+Species.Creature147.Kind,"Dragon creature"
+Species.Creature147.Desc,"Long thought to be a legend, it lives deep in clear water and sheds its skin often."
+Species.Creature021.Kind,"Tiny bird creature"
+Species.Creature021.Desc,"It darts between coastal shrubs and keeps watch from the highest twigs."
+Species.Creature022.Kind,"Long beak creature"
+Species.Creature022.Desc,"Its broad wings carry it between islands while it scans the surf for food."
+Species.Creature023.Kind,"Snake creature"
+Species.Creature023.Desc,"It slips through warm grass and coils beneath stones when the sea breeze cools."
+Species.Creature024.Kind,"Cobra creature"
+Species.Creature024.Desc,"It raises its patterned hood to warn intruders away from its forest shelter."
+Species.Creature039.Kind,"Balloon creature"
+Species.Creature039.Desc,"Its soft evening song drifts across the hills and lulls nearby creatures to sleep."
+Species.Creature041.Kind,"Bat creature"
+Species.Creature041.Desc,"It follows echoes through dark caves and emerges when the rocks lose their warmth."
+Species.Creature042.Kind,"Large bat creature"
+Species.Creature042.Desc,"It circles the northern cliffs with steady wingbeats before returning to its cave."
+Species.Creature064.Kind,"Psi creature"
+Species.Creature064.Desc,"It balances a spoon in the air while quietly sensing movement beyond the trees."
+Species.Creature066.Kind,"Muscle creature"
+Species.Creature066.Desc,"It trains on the hillside by lifting stones and stacking them beside the trail."
+Species.Creature079.Kind,"Dopey creature"
+Species.Creature079.Desc,"It rests in the shallows and watches the tide creep around its dangling tail."
+Species.Creature093.Kind,"Ghost creature"
+Species.Creature093.Desc,"Its floating hands peek around ruined walls before the rest of it appears."
+Species.Creature094.Kind,"Shadow creature"
+Species.Creature094.Desc,"It waits in the shade of old ruins and greets unwary visitors with a sudden grin."
+Species.Creature104.Kind,"Lonely creature"
+Species.Creature104.Desc,"It taps its bone against stones and listens to the rhythm echo through the rocks."
+Species.Creature120.Kind,"Star creature"
+Species.Creature120.Desc,"Its central gem glimmers beneath clear water as it turns with the coastal current."
+Species.Creature123.Kind,"Mantis creature"
+Species.Creature123.Desc,"It parts dense leaves with swift blades and vanishes into the forest canopy."
+Species.Creature134.Kind,"Water fin creature"
+Species.Creature134.Desc,"It glides through island lagoons and surfaces beside rocks warmed by the sun."
+Species.Creature135.Kind,"Lightning creature"
+Species.Creature135.Desc,"Its pointed fur crackles as it races across the northern grasslands."
+Species.Creature136.Kind,"Flame creature"
+Species.Creature136.Desc,"It curls its warm tail around itself when cold winds sweep across the island."
+Species.Creature142.Kind,"Fossil creature"
+Species.Creature142.Desc,"It rides the winds above the highest peaks and lands on narrow rocky ledges."
+Species.Creature148.Kind,"Dragon creature"
+Species.Creature148.Desc,"Its long body traces silver ripples as it swims between the northern islands."
+Species.Creature057.Kind,"Pig monkey creature"
+Species.Creature057.Desc,"Its anger never fully fades; it chases whatever woke it across the rocks."
+Species.Creature065.Kind,"Psi creature"
+Species.Creature065.Desc,"Its mind outruns any machine; it holds two spoons and remembers everything it has seen."
+Species.Creature067.Kind,"Superpower creature"
+Species.Creature067.Desc,"A belt keeps its strength in check while it hauls boulders up the trail."
+Species.Creature036.Kind,"Fairy creature"
+Species.Creature036.Desc,"It follows moonlit paths and rests where the mountain breeze is gentle."
+Species.Creature040.Kind,"Balloon creature"
+Species.Creature040.Desc,"Its round body swells as a soft song rolls across the meadow."
+Species.Creature068.Kind,"Superpower creature"
+Species.Creature068.Desc,"Four powerful arms lift fallen boulders from the mountain trail."
+Species.Creature080.Kind,"Hermit creature"
+Species.Creature080.Desc,"It waits in the shallows while the shell on its tail grips firmly."
+Species.Creature105.Kind,"Bone keeper creature"
+Species.Creature105.Desc,"It swings a polished bone to guard the rocky paths around its den."
+Species.Creature115.Kind,"Parent creature"
+Species.Creature115.Desc,"It carries its young safely while crossing the rough island trails."
+Species.Creature121.Kind,"Mysterious creature"
+Species.Creature121.Desc,"Its central gem glows as it spins through clear coastal waters."
+Species.Creature127.Kind,"Stag beetle creature"
+Species.Creature127.Desc,"Its curved horns grip branches as it pushes through the dense forest."
+Species.Creature149.Kind,"Dragon creature"
+Species.Creature149.Desc,"It crosses open seas on broad wings and guides lost swimmers toward shore."
+Species.Creature169.Kind,"Bat creature"
+Species.Creature169.Desc,"Four silent wings carry it swiftly along the shadowed northern cliffs."
+Species.Creature172.Kind,"Tiny mouse creature"
+Species.Creature172.Desc,"Small sparks jump from its cheeks when it plays in the grass."
+Species.Creature179.Kind,"Wool creature"
+Species.Creature179.Desc,"Its wool crackles softly as it grazes on the windy hillside."
+Species.Creature180.Kind,"Wool creature"
+Species.Creature180.Desc,"Its fluffy collar stores the charge gathered while wandering through the forest."
+Species.Creature181.Kind,"Light creature"
+Species.Creature181.Desc,"Its bright tail marks a safe path through the mist on the northern hills."
+Species.Creature158.Kind,"Big jaw creature"
+Species.Creature158.Desc,"It splashes through shallow pools and snaps playfully at drifting leaves."
+Species.Creature159.Kind,"Big jaw creature"
+Species.Creature159.Desc,"Strong jaws hold its catch while it swims against the coastal current."
+Species.Creature160.Kind,"Big jaw creature"
+Species.Creature160.Desc,"Its powerful tail drives it through deep channels between the northern islands."
+Species.Creature196.Kind,"Sun creature"
+Species.Creature196.Desc,"It watches the forest edge and senses tiny movements through its fine fur."
+Species.Creature197.Kind,"Moonlight creature"
+Species.Creature197.Desc,"Golden rings glow faintly as it follows quiet trails beneath the moon."
+Species.Creature246.Kind,"Rock skin creature"
+Species.Creature246.Desc,"It digs into the hillside and eats loose earth beneath the stones."
+Species.Creature152,Creature152
+Species.Creature153,Creature153
+Species.Creature252,Creature252
+Species.Creature253,Creature253
+Species.Creature254,Creature254
+Species.Creature255,Creature255
+Species.Creature256,Creature256
+Species.Creature257,Creature257
+Species.Creature258,Creature258
+Species.Creature259,Creature259
+Species.Creature260,Creature260
+Species.Creature247,Creature247
+Species.Creature248,Creature248
+Species.Creature208,Creature208
+Species.Creature212,Creature212
+Species.Creature199,Creature199
+Species.Creature228,Creature228
+Species.Creature229,Creature229
+Species.Creature280,Creature280
+Species.Creature281,Creature281
+Species.Creature282,Creature282
+Species.Creature304,Creature304
+Species.Creature305,Creature305
+Species.Creature306,Creature306
+Species.Creature333,Creature333
+Species.Creature334,Creature334
+Species.Creature349,Creature349
+Species.Creature350,Creature350
+Species.Creature214,Creature214
+Species.Creature359,Creature359
+Species.Creature152.Kind,"Leaf creature"
+Species.Creature152.Desc,"It tests the warm breeze with its leaf before settling in the meadow."
+Species.Creature153.Kind,"Scented leaf creature"
+Species.Creature153.Desc,"A fresh scent drifts from its neck buds as it walks beneath the trees."
+Species.Creature252.Kind,"Wood gecko creature"
+Species.Creature252.Desc,"Its gripping toes let it watch the forest from smooth trunks."
+Species.Creature253.Kind,"Leaf blade creature"
+Species.Creature253.Desc,"It springs between branches and parts hanging vines with its arm leaves."
+Species.Creature254.Kind,"Forest guardian creature"
+Species.Creature254.Desc,"It surveys the canopy from a high branch before darting through the leaves."
+Species.Creature255.Kind,"Chick creature"
+Species.Creature255.Desc,"It warms its feet on sunny stones and follows moving shadows with tiny steps."
+Species.Creature256.Kind,"Fighting fowl creature"
+Species.Creature256.Desc,"It practices quick kicks on the forest floor until dust coats its feathers."
+Species.Creature257.Kind,"Blaze fighter creature"
+Species.Creature257.Desc,"Heat shimmers around its legs as it leaps across gaps in the cliffs."
+Species.Creature258.Kind,"Mud fish creature"
+Species.Creature258.Desc,"Its head fin senses ripples while it searches the shallow shore for food."
+Species.Creature259.Kind,"Marsh dweller creature"
+Species.Creature259.Desc,"It plants its feet in wet sand and pushes steadily against the tide."
+Species.Creature260.Kind,"Marsh giant creature"
+Species.Creature260.Desc,"Broad arms clear driftwood from the channels where it swims between islands."
+Species.Creature247.Kind,"Hard shell creature"
+Species.Creature247.Desc,"It rocks inside its stone shell before launching itself up a steep slope."
+Species.Creature248.Kind,"Armored giant creature"
+Species.Creature248.Desc,"Heavy footsteps shake loose stones as it patrols the northern ruins."
+Species.Creature208.Kind,"Iron serpent creature"
+Species.Creature208.Desc,"Its metal body grinds through deep rock and leaves a smooth tunnel behind."
+Species.Creature212.Kind,"Pincer creature"
+Species.Creature212.Desc,"It tests its heavy pincers on fallen branches before crossing the clearing."
+Species.Creature199.Kind,"Royal sage creature"
+Species.Creature199.Desc,"It studies the rolling waves in silence beneath its spiraled crown."
+Species.Creature228.Kind,"Dark hound creature"
+Species.Creature228.Desc,"It trades low calls with its pack while tracking scents along the cliffs."
+Species.Creature229.Kind,"Horned hound creature"
+Species.Creature229.Desc,"Its horns rise above the tall grass as it leads its pack along the ridge."
+Species.Creature280.Kind,"Feeling creature"
+Species.Creature280.Desc,"It peeks from the hillside grass when it senses a calm traveler nearby."
+Species.Creature281.Kind,"Dancing creature"
+Species.Creature281.Desc,"It turns lightly among broken pillars as faint lights gather around its hands."
+Species.Creature282.Kind,"Watchful guardian creature"
+Species.Creature282.Desc,"It stands beside the ancient walls and senses approaching footsteps through the air."
+Species.Creature304.Kind,"Iron eater creature"
+Species.Creature304.Desc,"It noses through gravel to find the metal hidden inside small stones."
+Species.Creature305.Kind,"Iron armor creature"
+Species.Creature305.Desc,"Its armored back scrapes low rocks as it searches the cliffs for ore."
+Species.Creature306.Kind,"Iron guardian creature"
+Species.Creature306.Desc,"It braces its plated body against fallen pillars to reopen the mountain path."
+Species.Creature333.Kind,"Cotton bird creature"
+Species.Creature333.Desc,"It brushes dust from its soft wings while resting above the open field."
+Species.Creature334.Kind,"Humming dragon creature"
+Species.Creature334.Desc,"Its gentle song drifts down from the clouds as it circles the northern peak."
+Species.Creature349.Kind,"Rough scale creature"
+Species.Creature349.Desc,"It slips between muddy stones where shallow waves hide its mottled scales."
+Species.Creature350.Kind,"Graceful swimmer creature"
+Species.Creature350.Desc,"Its long fins draw bright ribbons through the clear water beside the ruins."
+Species.Creature214.Kind,"Single horn creature"
+Species.Creature214.Desc,"It hooks its horn beneath fallen logs to uncover the sweet sap below."
+Species.Creature359.Kind,"Disaster watcher creature"
+Species.Creature359.Desc,"It pauses on a quiet ledge and watches dark clouds gather beyond the island."
+Species.Creature037,"Creature037"
+Species.Creature037.Kind,"Six tailed fox creature"
+Species.Creature037.Desc,"It curls its warm tails around dry leaves to keep its woodland den cozy."
+Species.Creature083,"Creature083"
+Species.Creature083.Kind,"Leek bearing bird creature"
+Species.Creature083.Desc,"It taps its sturdy stalk against branches before choosing a sheltered perch."
+Species.Creature122,"Creature122"
+Species.Creature122.Kind,"Invisible wall creature"
+Species.Creature122.Desc,"It traces careful shapes in the air until travelers feel a barrier across the path."
+Species.Creature137,"Creature137"
+Species.Creature137.Kind,"Geometric traveler creature"
+Species.Creature137.Desc,"Its angular body glides through narrow corridors without disturbing the dust."
+Species.Creature233,"Creature233"
+Species.Creature233.Kind,"Smooth virtual creature"
+Species.Creature233.Desc,"It tilts its rounded head to study reflections dancing across old stone floors."
+Species.Creature167,"Creature167"
+Species.Creature167.Kind,"Thread weaving creature"
+Species.Creature167.Desc,"It stretches fine threads between low branches and waits for a gentle tremor."
+Species.Creature168,"Creature168"
+Species.Creature168.Kind,"Patient web hunter creature"
+Species.Creature168.Desc,"It follows a single silk strand back to its hidden nest after each hunt."
+Species.Creature173,"Creature173"
+Species.Creature173.Kind,"Tiny star creature"
+Species.Creature173.Desc,"It gathers on quiet hilltops where the brightest stars shine above the meadow."
+Species.Creature174,"Creature174"
+Species.Creature174.Kind,"Soft singing creature"
+Species.Creature174.Desc,"It sways on the grass and practices a soft tune with every evening breeze."
+Species.Creature211,"Creature211"
+Species.Creature211.Kind,"Spiny balloon creature"
+Species.Creature211.Desc,"It puffs up among the seaweed when a shadow passes over its shallow pool."
+Species.Creature225,"Creature225"
+Species.Creature225.Kind,"Snow courier creature"
+Species.Creature225.Desc,"It carries small bundles over icy ridges and shares them at sheltered resting spots."
+Species.Creature227,"Creature227"
+Species.Creature227.Kind,"Armored wing creature"
+Species.Creature227.Desc,"Its metal wings ring softly as it banks above the northern cliffs."
+Species.Creature302,"Creature302"
+Species.Creature302.Kind,"Gem eyed cave creature"
+Species.Creature302.Desc,"Its jewel eyes catch the faintest light while it searches cracks in the cavern."
+Species.Creature303,"Creature303"
+Species.Creature303.Kind,"Hidden jaw creature"
+Species.Creature303.Desc,"It stands calmly near glittering ore while its great rear jaws guard the passage."
+Species.Creature307,"Creature307"
+Species.Creature307.Kind,"Quiet meditation creature"
+Species.Creature307.Desc,"It balances on a warm stone and steadies its breathing above the volcanic trail."
+Species.Creature308,"Creature308"
+Species.Creature308.Kind,"Flowing stance creature"
+Species.Creature308.Desc,"It turns each measured breath into a flowing stance that keeps its footing sure."
+Species.Creature309,"Creature309"
+Species.Creature309.Kind,"Spark fur creature"
+Species.Creature309.Desc,"Its fur crackles as it races through the meadow after a sudden summer shower."
+Species.Creature310,"Creature310"
+Species.Creature310.Kind,"Storm mane creature"
+Species.Creature310.Desc,"Blue sparks gather along its tall mane as thunder rolls beyond the hills."
+Species.Creature315,"Creature315"
+Species.Creature315.Kind,"Twin bloom creature"
+Species.Creature315.Desc,"It lifts its blossoms toward the morning sun and leaves a sweet scent on the path."
+Species.Creature316,"Creature316"
+Species.Creature316.Kind,"Round gulp creature"
+Species.Creature316.Desc,"It inches across damp cave stones and swallows scraps left beside the trail."
+Species.Creature317,"Creature317"
+Species.Creature317.Kind,"Wide mouth creature"
+Species.Creature317.Desc,"It stretches its broad mouth around fallen debris and clears a resting place."
+Species.Creature318,"Creature318"
+Species.Creature318.Kind,"Sharp toothed fish creature"
+Species.Creature318.Desc,"It darts between submerged roots with quick flashes of its sharp teeth."
+Species.Creature319,"Creature319"
+Species.Creature319.Kind,"Reef hunter creature"
+Species.Creature319.Desc,"It cuts through deep channels and leaves a narrow wake behind its dorsal fin."
+Species.Creature322,"Creature322"
+Species.Creature322.Kind,"Drowsy hump creature"
+Species.Creature322.Desc,"It dozes beside warm rocks while a faint heat rises from its small hump."
+Species.Creature323,"Creature323"
+Species.Creature323.Kind,"Volcanic hump creature"
+Species.Creature323.Desc,"Its heavy steps shake loose pebbles as smoke curls from the humps on its back."
+Species.Creature325,"Creature325"
+Species.Creature325.Kind,"Spring tail creature"
+Species.Creature325.Desc,"It bounces along mossy paths and keeps the pearl on its head carefully balanced."
+Species.Creature326,"Creature326"
+Species.Creature326.Kind,"Pearl dancer creature"
+Species.Creature326.Desc,"It circles slowly around its companions while its dark pearls gleam in the shade."
+Species.Creature335,"Creature335"
+Species.Creature335.Kind,"Scarred claw creature"
+Species.Creature335.Desc,"It sharpens its long claws on weathered stone before patrolling the ruined walls."
+Species.Creature336,"Creature336"
+Species.Creature336.Kind,"Blade tail creature"
+Species.Creature336.Desc,"It slides through fallen masonry with its bladed tail held clear of the rubble."
+Species.Creature353,"Creature353"
+Species.Creature353.Kind,"Drifting cloth creature"
+Species.Creature353.Desc,"It drifts beneath abandoned rafters and turns toward every whispered complaint."
+Species.Creature354,"Creature354"
+Species.Creature354.Kind,"Forgotten doll creature"
+Species.Creature354.Desc,"It sits among discarded keepsakes and watches the doorway with a crooked smile."
+Species.Creature358,"Creature358"
+Species.Creature358.Kind,"Wind chime creature"
+Species.Creature358.Desc,"Its clear notes echo between high ledges whenever the mountain breeze returns."
+Species.Creature361,"Creature361"
+Species.Creature361.Kind,"Snow cloak creature"
+Species.Creature361.Desc,"It huddles under its pointed cloak beside frost covered stones near the water."
+Species.Creature362,"Creature362"
+Species.Creature362.Kind,"Frozen mask creature"
+Species.Creature362.Desc,"It floats over the cold shore and coats the surrounding rocks in a thin frost."
+Species.Creature371,"Creature371"
+Species.Creature371.Kind,"Cliff dreaming creature"
+Species.Creature371.Desc,"It climbs the lower volcanic ledges and gazes at the open sky above."
+Species.Creature372,"Creature372"
+Species.Creature372.Kind,"Sheltered shell creature"
+Species.Creature372.Desc,"It rests inside its sturdy shell while quiet movements stir beneath the plates."
+Species.Creature373,"Creature373"
+Species.Creature373.Kind,"Soaring dragon creature"
+Species.Creature373.Desc,"It sweeps above the northern islands and folds its broad wings to land on stone."
+Species.Creature374,"Creature374"
+Species.Creature374.Kind,"Magnetic core creature"
+Species.Creature374.Desc,"It floats near buried metal and gently turns toward the pull beneath the cavern floor."
+Species.Creature375,"Creature375"
+Species.Creature375.Kind,"Twin core creature"
+Species.Creature375.Desc,"Its paired claws hover above the ground as it searches the ruins for metal traces."
+Species.Creature376,"Creature376"
+Species.Creature376.Kind,"Iron mind creature"
+Species.Creature376.Desc,"It plants four heavy legs among the ruins and studies every approach in silence."
+Species.Creature010,"Creature010"
+Species.Creature010.Kind,"Leaf crawler creature"
+Species.Creature010.Desc,"It follows fresh leaf edges and curls beneath the stems when rain arrives."
+Species.Creature011,"Creature011"
+Species.Creature011.Kind,"Quiet cocoon creature"
+Species.Creature011.Desc,"Its firm casing rocks gently as the body within prepares for open skies."
+Species.Creature012,"Creature012"
+Species.Creature012.Kind,"Meadow butterfly creature"
+Species.Creature012.Desc,"It drifts between flowers and fans fine dust across the grove with each wingbeat."
+Species.Creature019,"Creature019"
+Species.Creature019.Kind,"Burrow runner creature"
+Species.Creature019.Desc,"It slips through narrow tunnels and gathers fallen seeds before dawn."
+Species.Creature020,"Creature020"
+Species.Creature020.Kind,"Sturdy gnawer creature"
+Species.Creature020.Desc,"Its strong teeth open paths through driftwood along the rocky shore."
+Species.Creature027,"Creature027"
+Species.Creature027.Kind,"Sand burrower creature"
+Species.Creature027.Desc,"It packs loose sand around its den and rolls tight when startled."
+Species.Creature028,"Creature028"
+Species.Creature028.Kind,"Spined digger creature"
+Species.Creature028.Desc,"It braces its curved claws against hard soil and clears a sheltered passage."
+Species.Creature029,"Creature029"
+Species.Creature029.Kind,"Watchful thorn creature"
+Species.Creature029.Desc,"It tilts its broad ears toward rustling grass while keeping its young companions close."
+Species.Creature030,"Creature030"
+Species.Creature030.Kind,"Thicket guardian creature"
+Species.Creature030.Desc,"It rests among dense shrubs and raises its back spines at unfamiliar footsteps."
+Species.Creature031,"Creature031"
+Species.Creature031.Kind,"Armored den creature"
+Species.Creature031.Desc,"It stands beside the burrow entrance and presses loose stones into a protective wall."
+Species.Creature032,"Creature032"
+Species.Creature032.Kind,"Alert horn creature"
+Species.Creature032.Desc,"Its ears turn separately to trace faint sounds beyond the tall grass."
+Species.Creature033,"Creature033"
+Species.Creature033.Kind,"Bristling horn creature"
+Species.Creature033.Desc,"It tests fallen branches with its horn before pushing deeper into the grove."
+Species.Creature034,"Creature034"
+Species.Creature034.Kind,"Heavy horn creature"
+Species.Creature034.Desc,"Its sweeping tail clears broken stone as it patrols the northern paths."
+Species.Creature038,"Creature038"
+Species.Creature038.Kind,"Golden tails creature"
+Species.Creature038.Desc,"Its flowing tails catch the evening light as it walks silently between warm rocks."
+Species.Creature043,"Creature043"
+Species.Creature043.Kind,"Moonlit sprout creature"
+Species.Creature043.Desc,"It buries its feet in damp soil by day and wanders beneath the moon at night."
+Species.Creature044,"Creature044"
+Species.Creature044.Kind,"Drowsy blossom creature"
+Species.Creature044.Desc,"A thick scent hangs around its flower as it sways beside shaded roots."
+Species.Creature045,"Creature045"
+Species.Creature045.Kind,"Broad petal creature"
+Species.Creature045.Desc,"It shakes its broad petals and settles a veil of pollen over the forest floor."
+Species.Creature046,"Creature046"
+Species.Creature046.Kind,"Mushroom gatherer creature"
+Species.Creature046.Desc,"It searches beneath fallen bark while the small mushrooms on its back soak up moisture."
+Species.Creature047,"Creature047"
+Species.Creature047.Kind,"Mushroom shell creature"
+Species.Creature047.Desc,"Its broad mushroom shelters its body as it crosses the damp roots of old trees."
+Species.Creature060,"Creature060"
+Species.Creature060.Kind,"Spiral swimmer creature"
+Species.Creature060.Desc,"It paddles through shallow pools and rests its round belly on smooth stones."
+Species.Creature061,"Creature061"
+Species.Creature061.Kind,"Spiral wader creature"
+Species.Creature061.Desc,"It wades between tidepools and keeps its skin wet with quick splashes."
+Species.Creature062,"Creature062"
+Species.Creature062.Kind,"Current wrestler creature"
+Species.Creature062.Desc,"It trains against the surf and pushes heavy rocks away from the inlet."
+Species.Creature072,"Creature072"
+Species.Creature072.Kind,"Drifting bell creature"
+Species.Creature072.Desc,"Its clear body rises with the tide while thin feelers trail through the shallows."
+Species.Creature073,"Creature073"
+Species.Creature073.Kind,"Deep tendril creature"
+Species.Creature073.Desc,"It spreads long tendrils beneath the surface and glides past submerged cliffs."
+Species.Creature075,"Creature075"
+Species.Creature075.Kind,"Four armed stone creature"
+Species.Creature075.Desc,"It grips the slope with four arms before rolling toward the rocks below."
+Species.Creature076,"Creature076"
+Species.Creature076.Kind,"Boulder shell creature"
+Species.Creature076.Desc,"Its layered shell gathers dust as it rolls between the northern stone pillars."
+Species.Creature077,"Creature077"
+Species.Creature077.Kind,"Ember mane creature"
+Species.Creature077.Desc,"Its burning mane flickers as it trots over the warm paths beside the grove."
+Species.Creature078,"Creature078"
+Species.Creature078.Kind,"Blazing gallop creature"
+Species.Creature078.Desc,"It crosses the open ridge in long strides with its fiery mane streaming behind."
+Species.Creature084,"Creature084"
+Species.Creature084.Kind,"Twin lookout creature"
+Species.Creature084.Desc,"Its two heads watch opposite sides of the field while its feet keep a steady pace."
+Species.Creature085,"Creature085"
+Species.Creature085.Kind,"Three headed runner creature"
+Species.Creature085.Desc,"Three sharp calls rise above the grass before it races along the northern trails."
+Species.Creature102,"Creature102"
+Species.Creature102.Kind,"Clustered seed creature"
+Species.Creature102.Desc,"The little cluster gathers beneath broad leaves and turns together toward passing sounds."
+Species.Creature103,"Creature103"
+Species.Creature103.Kind,"Palm canopy creature"
+Species.Creature103.Desc,"Its leafy crown sways above the grove while its faces scan the paths below."
+Species.Creature106,"Creature106"
+Species.Creature106.Kind,"Springing kick creature"
+Species.Creature106.Desc,"It plants one foot on the arena floor and extends the other in a sweeping kick."
+Species.Creature107,"Creature107"
+Species.Creature107.Kind,"Guarded fist creature"
+Species.Creature107.Desc,"It keeps its fists close and practices quick strikes beside the arena stones."
+Species.Creature110,"Creature110"
+Species.Creature110.Kind,"Twin fumes creature"
+Species.Creature110.Desc,"Its paired bodies drift above the ruins while slow wisps curl from their vents."
+Species.Creature150,"Creature150"
+Species.Creature150.Kind,"Silent mind creature"
+Species.Creature150.Desc,"It hovers above the northern arena and moves loose stones with a steady gaze."
+Species.Creature380,"Creature380"
+Species.Creature380.Kind,"Gentle sky creature"
+Species.Creature380.Desc,"It circles the islands in smooth arcs and disappears into the bright sea mist."
+Species.Creature381,"Creature381"
+Species.Creature381.Kind,"Swift sky creature"
+Species.Creature381.Desc,"It folds its forelimbs close and cuts a quiet path through the northern clouds."
+Species.Creature382,"Creature382"
+Species.Creature382.Kind,"Ocean expanse creature"
+Species.Creature382.Desc,"Its broad fins stir deep currents beneath the dark waters beyond the islands."
+Species.Creature383,"Creature383"
+Species.Creature383.Kind,"Ancient land creature"
+Species.Creature383.Desc,"It crosses the bare northern rock and leaves deep tracks between the ridges."

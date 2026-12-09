@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Subiu de nível (discreto)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.scene{position:absolute;inset:0;background:linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.glass{background:linear-gradient(180deg,rgba(16,24,46,.9),rgba(8,12,26,.92));border:1px solid rgba(255,255,255,.12)}
+.b{padding:7px 12px;border-radius:999px;border:0;background:rgba(9,14,30,.85);color:#c7d2ec;font:600 12px Barlow,sans-serif;cursor:pointer}
+@keyframes xpup{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:none}80%{opacity:1;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes fill{from{width:94%}50%{width:100%}51%{width:0}to{width:4%}}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(255,207,74,0)}30%{box-shadow:0 0 18px 4px rgba(255,207,74,.9)}}
+@keyframes cardIn{0%{opacity:0;transform:translateX(-30px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes burst{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+@keyframes badgeIn{0%{transform:scale(.3) rotate(-20deg)}60%{transform:scale(1.2) rotate(6deg)}100%{transform:scale(1)}}
+@keyframes ray{to{transform:rotate(360deg)}}
+.run .xp{animation:xpup 1.6s ease-out .2s both}
+.run .bar{animation:fill 1.6s ease-in-out both}
+.run .barwrap{animation:flash 1.2s ease-out .8s both}
+.run .card{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) .9s both}
+.run .bst{animation:burst 1s ease-out 1s both}
+.run .bdg{animation:badgeIn .5s cubic-bezier(.2,.9,.3,1.4) 1s both}
+.ray{animation:ray 6s linear infinite}
+</style>
+</helmet>
+<div class="{{runCls}}" style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div style="position: absolute; left: 760px; top: 430px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55)"></div>
+<div style="position: absolute; left: 820px; top: 392px; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb36b, #f26a1b)"></div>
+<div style="position: absolute; left: 900px; top: 360px; width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #c9a2ff, #6a4a9a); opacity: .45"></div>
+<div style="position: absolute; left: 890px; top: 320px; font: 700 18px Teko, sans-serif; color: #ff9a9a">DESMAIOU</div>
+<div class="glass" style="position: absolute; left: 50%; bottom: 74px; width: 640px; height: 92px; transform: translateX(-50%); border-radius: 28px; opacity: .85"></div>
+
+<div class="barwrap" style="position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(6,9,18,.75)"><div class="bar" style="width: 4%; height: 100%; background: linear-gradient(90deg, #4ee3ff, #ffcf4a)"></div></div>
+<div class="xp" style="position: absolute; left: 330px; bottom: 16px; font: 700 18px Teko, sans-serif; color: #ffcf4a; text-shadow: 0 1px 3px #000">+380 XP</div>
+<div style="position: absolute; left: 22px; bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 3px 10px 3px 3px; border-radius: 999px; background: rgba(9,14,30,.8); border: 1px solid rgba(255,207,74,.35); font: 700 11px 'JetBrains Mono', monospace; color: #c7d2ec"><span class="bdg" style="min-width: 24px; height: 24px; padding: 0 5px; box-sizing: border-box; border-radius: 50%; background: linear-gradient(160deg, #ffe58a, #d7a21a); color: #1d1500; display: flex; align-items: center; justify-content: center; font: 700 15px Teko, sans-serif">15</span>Treinador · 400 / 12.000 XP</div>
+
+<div class="card glass" style="position: absolute; left: 22px; bottom: 54px; width: 340px; padding: 12px 14px; border-radius: 16px; border-color: rgba(255,207,74,.5); display: flex; gap: 12px; align-items: center; overflow: hidden">
+<div style="position: relative; width: 56px; height: 56px; flex: none">
+<div class="ray" style="position: absolute; inset: -14px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,207,74,.35) 0 12deg, transparent 12deg 30deg); -webkit-mask: radial-gradient(circle, #000 35%, transparent 70%); mask: radial-gradient(circle, #000 35%, transparent 70%)"></div>
+<div class="bst" style="position: absolute; inset: 0; border-radius: 50%; border: 3px solid #ffcf4a"></div>
+<div style="position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(160deg, #ffe58a, #d7a21a); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #1d1500"><span style="font: 700 9px 'JetBrains Mono', monospace">NÍVEL</span><span style="font: 700 30px Teko, sans-serif; line-height: .8">15</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font: 700 20px Teko, sans-serif; text-transform: uppercase; line-height: .9; color: #ffcf4a">Subiu de nível!</span>
+<span style="font-size: 13px; color: #dbe1ee">Criaturas +3% mais fortes · Ultra Orb no Mark</span>
+<span style="font-size: 12px; color: #93a3c7">Y ou clique: ver tudo · some sozinho</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 22px; top: 14px; display: flex; gap: 6px; align-items: center"><button type="button" class="b" onClick="{{replay}}">Mostrar de novo</button><a class="b" href="LevelUp.dc.html" style="text-decoration: none">Ver a versão grande (guardada)</a></div>
+<div style="position: absolute; right: 22px; top: 14px; width: 360px; padding: 12px 14px; border-radius: 14px; background: rgba(9,14,30,.85); font-size: 13px; line-height: 1.5; color: #c7d2ec">Em combate: só o cartãozinho no canto, 5 segundos, sem pausar nada. A tela grande fica guardada: abre por Y/clique no cartão, ou depois, pelo correio ("Resumo do nível 15").</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { run: 1 }; }
+  renderVals() {
+    var self = this;
+    return { runCls: this.state.run ? 'run' : '', replay: function () { self.setState({ run: 0 }); setTimeout(function () { self.setState({ run: 1 }); }, 40); } };
+  }
+}
+</script>
+</body>
+</html>

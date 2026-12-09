@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Equipe e criatura</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+.chip{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:4px 10px;border-radius:999px;color:#08101f}
+.pc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 20px;border-radius:24px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg,rgba(18,26,50,.9),rgba(9,14,30,.92));color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif;overflow:hidden;box-sizing:border-box;transition:transform .15s,border-color .15s,box-shadow .15s}
+.pc:hover,.pc:focus-visible{transform:translateY(-4px);border-color:#ffcf4a;box-shadow:0 0 0 3px rgba(255,207,74,.25),0 18px 40px rgba(0,0,0,.4);outline:none}
+.pc .art{position:absolute;right:-6px;bottom:-14px;transition:transform .2s}
+.pc:hover .art{transform:scale(1.06) translateY(-4px)}
+.tab{border:0;background:transparent;color:#c7d2ec;font:600 17px Barlow,sans-serif;padding:10px 18px;border-radius:12px;cursor:pointer}
+.tab.on{background:rgba(255,207,74,.14);color:#fff;box-shadow:inset 0 -3px 0 #ffcf4a}
+.panel{position:absolute;left:770px;top:112px;width:790px;height:752px;box-sizing:border-box;padding:26px 28px;border-radius:24px;background:rgba(9,14,30,.84);border:1px solid rgba(78,227,255,.3);display:flex;flex-direction:column;gap:16px}
+.btn{padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f1f3f8;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500;font-weight:700}
+.btn[disabled]{opacity:.4;cursor:default}
+.srow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif;box-sizing:border-box}
+.srow.on{border-color:#ffcf4a;background:rgba(255,207,74,.09);box-shadow:0 0 0 2px rgba(255,207,74,.18)}
+.mbox{width:52px;height:52px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 10px rgba(0,0,0,.3)}
+.sub{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06);font:600 14px Barlow,sans-serif}
+.cand{position:relative;height:74px;border-radius:14px;border:2px solid transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cand.on{box-shadow:0 0 0 3px #ffcf4a}
+.cand .t{position:absolute;right:5px;top:4px;font:700 9px 'JetBrains Mono',monospace;color:#fff}
+.cand .dot{position:absolute;left:6px;bottom:6px;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.st{display:grid;grid-template-columns:130px minmax(0,1fr) 100px;align-items:center;gap:14px;font:600 15px Barlow,sans-serif}
+.stb{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;display:flex}
+.stb i{display:block;height:100%}
+.info{display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04);font:600 14px Barlow,sans-serif}
+.mv{display:grid;grid-template-columns:30px 10px minmax(0,1fr) 90px 70px 92px;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);font:600 15px Barlow,sans-serif}
+.pip{display:inline-block;width:12px;height:12px;border-radius:4px;margin-left:3px}
+.look{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#f1f3f8;cursor:pointer;font:600 14px Barlow,sans-serif}
+.look.on{border-color:#ffcf4a;background:rgba(255,207,74,.1)}
+.look .lk{position:absolute;inset:0;border-radius:18px;background:rgba(6,9,18,.55);display:flex;align-items:center;justify-content:center}
+.evo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.evo.on{border-color:#ffcf4a;background:rgba(255,207,74,.08)}
+.dotc{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.giant{animation:bob 3.6s ease-in-out infinite}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #0b0f1a">
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(255,207,74,.1), transparent 55%)"></div>
+<div style="position: absolute; left: 60px; top: 46px; display: flex; align-items: baseline; gap: 18px">
+<div style="font: 700 58px Teko, sans-serif; text-transform: uppercase; line-height: .8">Equipe</div>
+<span class="lbl">6 de 6 · escolha uma criatura</span>
+</div>
+<a href="Start.dc.html" style="position: absolute; right: 60px; top: 52px; text-decoration: none; color: #93a3c7; font: 600 15px Barlow, sans-serif; display: flex; gap: 8px; align-items: center"><span class="key" style="background: #ff6b6b; border-radius: 50%">B</span>Voltar ao menu</a>
+<div style="position: absolute; left: 60px; top: 130px; width: 1480px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 336px; gap: 20px">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="6">
+<button type="button" class="pc" onClick="{{m.open}}" aria-label="{{m.aria}}" style="opacity: {{m.opacity}}">
+<div style="position: absolute; right: -40px; bottom: -70px; width: 380px; height: 260px; border-radius: 50%; background: radial-gradient(ellipse, {{m.glow}}, transparent 65%)"></div>
+<div class="art"><svg width="250" height="250" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></div>
+<span class="lbl" style="color: {{m.tagColor}}">{{m.tag}}</span>
+<span style="font: 700 46px Teko, sans-serif; text-transform: uppercase; line-height: .8">{{m.name}}</span>
+<div style="display: flex; gap: 6px"><sc-for list="{{m.types}}" as="t" hint-placeholder-count="2"><span class="chip" style="background: {{t.color}}">{{t.label}}</span></sc-for></div>
+<div style="margin-top: auto; width: 170px; display: flex; flex-direction: column; gap: 6px">
+<span class="lbl" style="letter-spacing: .06em">Vida {{m.hpText}}</span>
+<div style="height: 7px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden"><div style="width: {{m.hpPct}}; height: 100%; background: {{m.hpColor}}"></div></div>
+<div style="display: flex; gap: 4px; align-items: center; margin-top: 4px"><sc-for list="{{m.gear}}" as="g" hint-placeholder-count="5"><span style="width: 22px; height: 7px; border-radius: 3px; background: {{g.c}}"></span></sc-for></div>
+<span class="lbl" style="letter-spacing: .06em">{{m.gearText}}</span>
+</div>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; left: 60px; bottom: 22px; display: flex; gap: 22px; font: 600 14px Barlow, sans-serif; color: #c7d2ec">
+<span style="display: flex; gap: 8px; align-items: center"><span class="key" style="background: #6be08f; border-radius: 50%">A</span>Abrir a criatura · clique</span>
+<span style="display: flex; gap: 8px; align-items: center"><span class="key" style="background: #4ea4ff; border-radius: 50%">X</span>Definir como ativa</span>
+<span style="display: flex; gap: 8px; align-items: center"><span class="key" style="background: #ffcf4a; border-radius: 50%">Y</span>Mudar a ordem</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse 620px 520px at 380px 470px, {{sel.glow}}, transparent 70%), radial-gradient(ellipse at 80% 0%, rgba(78,227,255,.08), transparent 50%)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 92px; display: flex; align-items: center; gap: 18px; padding: 0 40px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(6,9,18,.7), transparent)">
+<button type="button" class="btn" onClick="{{back}}"><span class="key" style="background: #ff6b6b; border-radius: 50%">B</span>Equipe</button>
+<div style="flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px">
+<span class="key">LB</span>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+<span class="key">RB</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px"><span class="key">LT</span><sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><button type="button" class="dotc" onClick="{{d.pick}}" aria-label="{{d.name}}" style="background: {{d.c}}; box-shadow: {{d.ring}}; opacity: {{d.op}}"></button></sc-for><span class="key">RT</span></div>
+</div>
+
+<div style="position: absolute; left: 140px; top: 690px; width: 500px; height: 90px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,255,255,.16), rgba(255,255,255,.03) 60%, transparent 72%); box-shadow: 0 0 0 2px {{sel.ringSoft}}"></div>
+<div style="position: absolute; left: 190px; top: 706px; width: 400px; height: 60px; border-radius: 50%; border: 2px dashed {{sel.ringSoft}}; animation: spin 30s linear infinite"></div>
+<div class="giant" style="position: absolute; left: 80px; top: 112px; width: 620px; height: 620px"><svg width="620" height="620" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></div>
+<div style="position: absolute; left: 60px; top: 116px; display: flex; flex-direction: column; gap: 8px">
+<span class="lbl" style="color: {{sel.tagColor}}">{{sel.tag}}</span>
+<span style="font: 700 84px Teko, sans-serif; text-transform: uppercase; line-height: .78; text-shadow: 0 4px 20px rgba(0,0,0,.6)">{{sel.name}}</span>
+<div style="display: flex; gap: 8px; align-items: center"><sc-for list="{{sel.types}}" as="t" hint-placeholder-count="2"><span class="chip" style="background: {{t.color}}">{{t.label}}</span></sc-for><span class="lbl" style="color: #ffcf4a; margin-left: 6px">Potencial {{sel.pot}}</span></div>
+</div>
+<div style="position: absolute; left: 60px; top: 790px; width: 640px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl" style="letter-spacing: .06em">Vida {{sel.hpText}}</span><div style="height: 8px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden"><div style="width: {{sel.hpPct}}; height: 100%; background: {{sel.hpColor}}"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl" style="letter-spacing: .06em">Energia {{sel.mpText}}</span><div style="height: 8px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden"><div style="width: {{sel.mpPct}}; height: 100%; background: #5aa9ff"></div></div></div>
+</div>
+<span class="lbl" style="position: absolute; left: 270px; top: 760px; letter-spacing: .08em; color: #6f7ea6">arraste ou use o analógico direito para girar</span>
+
+<div class="panel">
+<sc-if value="{{tab.gear}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; flex: 1; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="lbl">Módulos · 5 espaços</span>
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="5">
+<button type="button" class="{{s.cls}}" onClick="{{s.pick}}">
+<div class="mbox" style="background: {{s.bg}}; border: {{s.border}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{s.stroke}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span class="lbl" style="color: {{s.labelColor}}">{{s.label}} {{s.tier}}</span><span style="font: 700 15px Barlow, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.name}}</span><span style="font: 600 13px Barlow, sans-serif; color: #c7d2ec">{{s.main}}</span></div>
+</button>
+</sc-for>
+<div style="margin-top: 6px; padding: 14px; border-radius: 16px; background: rgba(255,207,74,.06); border: 1px solid rgba(255,207,74,.3); display: flex; flex-direction: column; gap: 8px">
+<span class="lbl" style="color: #ffcf4a">{{setTitle}}</span>
+<sc-for list="{{setRows}}" as="r" hint-placeholder-count="2"><div style="display: flex; gap: 10px; font: 600 13px Barlow, sans-serif; color: {{r.color}}"><span style="font: 700 11px 'JetBrains Mono', monospace; min-width: 58px; padding-top: 1px">{{r.pieces}}</span><span>{{r.text}}</span></div></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="padding: 18px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid {{mod.border}}; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{mod.has}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 14px; align-items: center">
+<div class="mbox" style="width: 62px; height: 62px; background: {{mod.bg}}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{mod.icon}}"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><span style="font: 700 20px Barlow, sans-serif">{{mod.name}}</span><span class="lbl" style="color: {{mod.color}}">{{mod.meta}}</span></div>
+</div>
+<div style="font: 600 32px Teko, sans-serif; line-height: 1">{{mod.main}}</div>
+<sc-for list="{{mod.subs}}" as="x" hint-placeholder-count="3"><div class="sub"><span style="color: #c7d2ec">{{x.k}}</span><span style="color: #6be08f">{{x.v}}</span></div></sc-for>
+</sc-if>
+<sc-if value="{{mod.empty}}" hint-placeholder-val="{{ false }}">
+<div style="font: 700 20px Barlow, sans-serif">{{mod.title}}</div>
+<div style="color: #c7d2ec; font-size: 15px; line-height: 1.5">Módulos caem nas masmorras e dos chefes. Este espaço aceita peças com o atributo principal de {{mod.what}}.</div>
+</sc-if>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between"><span class="lbl">Na mochila · para {{slotName}}</span><span class="lbl" style="letter-spacing: .06em">ordem: raridade</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{cands}}" as="c" hint-placeholder-count="5">
+<button type="button" class="{{c.cls}}" onClick="{{c.pick}}" aria-label="{{c.name}}" style="background: {{c.bg}}; border-color: {{c.border}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.icon}}"></path></svg><span class="t">{{c.tier}}</span><span class="dot" style="background: {{c.setColor}}"></span></button>
+</sc-for>
+</div>
+<div style="padding: 14px 16px; border-radius: 16px; background: rgba(78,227,255,.06); border: 1px solid rgba(78,227,255,.25); display: flex; flex-direction: column; gap: 6px; min-height: 92px; box-sizing: border-box">
+<span class="lbl" style="color: #4ee3ff">{{cmp.title}}</span>
+<span style="font: 700 16px Barlow, sans-serif">{{cmp.name}}</span>
+<sc-for list="{{cmp.rows}}" as="r" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; font: 600 14px Barlow, sans-serif"><span style="color: #c7d2ec">{{r.k}}</span><span style="color: {{r.c}}">{{r.v}}</span></div></sc-for>
+</div>
+<div style="display: flex; gap: 10px; margin-top: auto"><button type="button" class="btn main" style="opacity: {{cmp.op}}"><span class="key" style="background: #1d1500; color: #ffcf4a; border-radius: 50%">A</span>Equipar</button><button type="button" class="btn"><span class="key" style="background: #4ea4ff; border-radius: 50%">X</span>Remover</button><a class="btn" href="BagFull.dc.html">Mochila</a></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{tab.stats}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="lbl">Atributos</span><div style="display: flex; gap: 14px; align-items: center"><span class="lbl">Base</span><span style="width: 26px; height: 8px; border-radius: 4px; background: {{sel.ring}}"></span><span class="lbl">Módulos</span><span style="width: 26px; height: 8px; border-radius: 4px; background: #6be08f"></span></div></div>
+<sc-for list="{{sel.stats}}" as="s" hint-placeholder-count="6">
+<div class="st"><span style="color: #c7d2ec">{{s.label}}</span><div class="stb"><i style="width: {{s.base}}; background: {{s.color}}"></i><i style="width: {{s.plus}}; background: #6be08f"></i></div><span style="font: 700 14px 'JetBrains Mono', monospace; text-align: right">{{s.val}} <span style="color: #6be08f">{{s.bonus}}</span></span></div>
+</sc-for>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px">
+<sc-for list="{{sel.info}}" as="x" hint-placeholder-count="6"><div class="info"><span style="color: #93a3c7">{{x.k}}</span><span>{{x.v}}</span></div></sc-for>
+</div>
+<div style="color: #93a3c7; font-size: 14px; margin-top: auto">O poder vem do nível do treinador, da espécie, do potencial e dos módulos. A criatura não tem nível próprio.</div>
+</sc-if>
+
+<sc-if value="{{tab.moves}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="lbl">Golpes · troque e melhore aqui mesmo</span><span class="lbl" style="color: #ffcf4a">{{mv.points}} pontos de melhoria</span></div>
+<div style="display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; flex: 1; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="lbl" style="letter-spacing: .06em">Na barra · teclas 1 a 6</span>
+<sc-for list="{{mv.bar}}" as="b" hint-placeholder-count="6"><button type="button" class="{{b.cls}}" onClick="{{b.pick}}" style="display: grid; grid-template-columns: 26px 8px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 10px"><span class="key">{{b.k}}</span><b style="width: 8px; height: 26px; border-radius: 4px; background: {{b.color}}"></b><span style="font: 700 14px Barlow, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{b.name}}</span><span><sc-for list="{{b.pips}}" as="p" hint-placeholder-count="5"><i class="pip" style="width: 9px; height: 9px; background: {{p.c}}"></i></sc-for></span></button></sc-for>
+<span class="lbl" style="letter-spacing: .06em; margin-top: 8px">Aprendidos fora da barra</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{mv.pool}}" as="p" hint-placeholder-count="4"><button type="button" class="{{p.cls}}" onClick="{{p.pick}}" style="opacity: {{p.op}}; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font: 600 13px Barlow, sans-serif"><b style="width: 8px; height: 8px; border-radius: 50%; background: {{p.color}}"></b>{{p.name}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; gap: 14px; align-items: center"><span style="width: 58px; height: 58px; border-radius: 16px; flex: none; background: {{mv.bg}}; box-shadow: 0 0 22px {{mv.glow}}"></span><div style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><span style="font: 700 36px Teko, sans-serif; text-transform: uppercase; line-height: .85">{{mv.name}}</span><span class="lbl" style="color: {{mv.sc}}">{{mv.type}} · {{mv.cat}} · {{mv.state}}</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{mv.facts}}" as="f" hint-placeholder-count="3"><div class="info" style="flex-direction: column; gap: 2px"><span class="lbl" style="letter-spacing: .06em">{{f.k}}</span><span style="font: 600 24px Teko, sans-serif; line-height: 1">{{f.v}} <span style="font: 700 11px 'JetBrains Mono', monospace; color: #6be08f">{{f.up}}</span></span></div></sc-for></div>
+<span class="lbl" style="color: #ffcf4a">Melhorias · {{mv.rank}} de 5 · na 3ª e na 5ª você escolhe</span>
+<div style="position: relative; display: flex; justify-content: space-between">
+<div style="position: absolute; left: 22px; right: 22px; top: 21px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.1)"><div style="width: {{mv.track}}; height: 100%; background: #ffcf4a"></div></div>
+<sc-for list="{{mv.ranks}}" as="r" hint-placeholder-count="5"><div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 84px"><span style="width: 44px; height: 44px; border-radius: 13px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 700 20px Teko, sans-serif; background: {{r.bg}}; border: 2px solid {{r.bd}}; color: {{r.fg}}; box-shadow: {{r.sh}}">{{r.n}}</span><span style="font: 600 11px Barlow, sans-serif; text-align: center; color: {{r.tc}}">{{r.t}}</span></div></sc-for>
+</div>
+<sc-if value="{{mv.hasChoice}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{mv.choice}}" as="c" hint-placeholder-count="2"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="padding: 10px; justify-content: center; text-align: center; font: 600 13px Barlow, sans-serif">{{c.label}}</button></sc-for></div></sc-if>
+<div style="display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap">
+<button type="button" class="btn main" onClick="{{mv.up}}" style="opacity: {{mv.upOp}}"><span class="key" style="background: #1d1500; color: #ffcf4a; border-radius: 50%">A</span>{{mv.upLabel}}</button>
+<button type="button" class="btn" onClick="{{mv.equip}}" style="display: {{mv.equipShow}}"><span class="key" style="background: #4ea4ff; border-radius: 50%">X</span>{{mv.equipLabel}}</button>
+<button type="button" class="btn" onClick="{{mv.reset}}">Devolver pontos</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{tab.look}}" hint-placeholder-val="{{ false }}">
+<span class="lbl">Pelagem</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{skins}}" as="k" hint-placeholder-count="4">
+<button type="button" class="{{k.cls}}" onClick="{{k.pick}}">
+<div style="width: 92px; height: 92px"><svg width="92" height="92" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></div>
+<span>{{k.label}}</span><span class="lbl" style="letter-spacing: .06em; color: {{k.subColor}}">{{k.sub}}</span>
+<sc-if value="{{k.locked}}" hint-placeholder-val="{{ false }}"><div class="lk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c7d2ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg></div></sc-if>
+</button>
+</sc-for>
+</div>
+<span class="lbl" style="margin-top: 6px">Acessório</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{accs}}" as="k" hint-placeholder-count="4">
+<button type="button" class="{{k.cls}}" onClick="{{k.pick}}" style="padding: 16px 8px">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="{{k.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.icon}}"></path></svg>
+<span>{{k.label}}</span><span class="lbl" style="letter-spacing: .06em; color: {{k.subColor}}">{{k.sub}}</span>
+<sc-if value="{{k.locked}}" hint-placeholder-val="{{ false }}"><div class="lk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7d2ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg></div></sc-if>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: auto; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.04); color: #c7d2ec; font-size: 14px; line-height: 1.5">A aparência não muda atributos. Brilhante vem da captura; as outras chegam por evento, passe ou loja. A criatura gigante ao lado mostra a escolha na hora.</div>
+</sc-if>
+
+<sc-if value="{{tab.evo}}" hint-placeholder-val="{{ false }}">
+<span class="lbl">Linha de evolução</span>
+<div style="display: flex; align-items: center; gap: 8px">
+<sc-for list="{{evo}}" as="e" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0">
+<div class="{{e.cls}}" style="flex: 1; min-width: 0">
+<div style="width: 140px; height: 140px; filter: {{e.filter}}"><svg width="140" height="140" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ph-g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a72"/><stop offset="1" stop-color="#151d33"/></radialGradient></defs><ellipse cx="150" cy="268" rx="78" ry="14" fill="rgba(0,0,0,.35)"/><path d="M150 44c-58 0-96 52-96 118 0 58 40 98 96 98s96-40 96-98c0-66-38-118-96-118z" fill="url(#ph-g)" stroke="#4ee3ff" stroke-opacity=".55" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-family="Teko, sans-serif" font-weight="700" font-size="120" fill="#4ee3ff" fill-opacity=".85">?</text></svg></div>
+<span style="font: 700 26px Teko, sans-serif; text-transform: uppercase; line-height: .9">{{e.name}}</span>
+<span class="lbl" style="letter-spacing: .06em; color: {{e.subColor}}">{{e.sub}}</span>
+</div>
+<span style="display: {{e.arrow}}; flex-direction: column; align-items: center; gap: 4px; width: 92px; text-align: center"><svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="#ffcf4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h34M28 4l8 8-8 8"></path></svg><span style="font: 600 12px Barlow, sans-serif; color: #c7d2ec">{{e.req}}</span></span>
+</div>
+</sc-for>
+</div>
+<div style="padding: 16px 18px; border-radius: 16px; background: rgba(255,207,74,.06); border: 1px solid rgba(255,207,74,.3); display: flex; flex-direction: column; gap: 10px">
+<span class="lbl" style="color: #ffcf4a">Próxima evolução</span>
+<sc-for list="{{evoReq}}" as="r" hint-placeholder-count="2"><div style="display: flex; gap: 10px; align-items: center; font: 600 15px Barlow, sans-serif"><span style="width: 20px; height: 20px; border-radius: 6px; background: {{r.bg}}; border: 2px solid {{r.c}}; box-sizing: border-box"></span><span style="color: {{r.tc}}">{{r.text}}</span></div></sc-for>
+</div>
+<div style="color: #c7d2ec; font-size: 15px; line-height: 1.5">Ao evoluir, a criatura continua a mesma: mantém módulos, melhorias e golpes, e ganha os golpes novos da forma seguinte.</div>
+<div style="display: flex; gap: 10px; margin-top: auto"><button type="button" class="btn main" style="opacity: {{evoOp}}">Evoluir</button><span style="align-self: center; color: #93a3c7; font-size: 14px">{{evoNote}}</span></div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startOpen":{"editor":"boolean","default":false,"section":"Prévia"},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { det: null, sel: 0, tab: 1, slot: 1, cand: -1, skin: {}, acc: {}, mb: 1, mp: -1, rk: {}, ch: {}, eqm: {}, spent: {} }; }
+  renderVals() {
+    var self = this, st = this.state;
+
+    var PARTS = ['biped', 'quad', 'bird', 'flame', 'curl', 'zig', 'shell', 'ears', 'cheeks', 'bulb', 'bigEars', 'ratTail', 'teeth', 'spots', 'scarfB', 'scarfQ'];
+    function cr(body, parts, pal, scarf) {
+      var on = {}; on[body] = 1; parts.forEach(function (p) { on[p] = 1; });
+      if (scarf) on[body === 'quad' ? 'scarfQ' : 'scarfB'] = 1;
+      var d = {}; PARTS.forEach(function (p) { d[p] = on[p] ? 'inline' : 'none'; });
+      return { d: d, main: pal[0], dark: pal[1], belly: pal[2], accent: pal[3] || pal[1] };
+    }
+
+    var IC = { heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z', claw: 'M6 18 14 6M10 20l8-12M14 21l6-9', shield: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', gem: 'M12 2l5 6-5 14-5-14zM7 8h10', star: 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z' };
+    var TY = { fire: ['Fogo', '#ff8a3d'], grass: ['Planta', '#6be08f'], poison: ['Venenoso', '#c98bff'], water: ['Água', '#5aa9ff'], electric: ['Elétrico', '#ffd23f'], normal: ['Normal', '#d6c8a8'], flying: ['Voador', '#b9c8ff'], dragon: ['Dragão', '#a99bff'] };
+    var RAR = { c: ['Comum', '#c9d1e0'], i: ['Incomum', '#6be08f'], r: ['Raro', '#5aa9ff'], e: ['Épico', '#b58cff'], l: ['Lendário', '#ffb547'] };
+    var RBG = { c: 'linear-gradient(160deg,#8e97ab,#4b5368)', i: 'linear-gradient(160deg,#8fe0a6,#2f8a4f)', r: 'linear-gradient(160deg,#8fc0ff,#2f5fd6)', e: 'linear-gradient(160deg,#cdb2ff,#7442d6)', l: 'linear-gradient(160deg,#ffd68a,#d7841a)' };
+    var SLOT = [{ label: 'Núcleo', what: 'Vida', icon: IC.heart }, { label: 'Garra', what: 'Ataque', icon: IC.claw }, { label: 'Escama', what: 'Defesa', icon: IC.shield }, { label: 'Cristal', what: 'Energia, recarga ou precisão', icon: IC.gem }, { label: 'Emblema', what: 'dano de um tipo, crítico ou esquiva', icon: IC.star }];
+    var SETC = { 'Brasa Antiga': '#ff8a3d', 'Maré Profunda': '#5aa9ff', 'Trovão Rúnico': '#ffd23f', 'Raiz Viva': '#6be08f', '': 'transparent' };
+    var SETS = { 'Brasa Antiga': ['+15% de dano de Fogo', 'Brasa deixa o alvo queimado por mais 2 s'], 'Maré Profunda': ['+15% de dano de Água', 'Golpes de Água curam 5% do dano causado'], 'Trovão Rúnico': ['+15% de dano Elétrico', 'Críticos elétricos paralisam por 1 s'] };
+    function M(n, r, t, main, subs, set) { return { name: n, r: r, tier: t, main: main, subs: subs.map(function (x) { return { k: x[0], v: x[1] }; }), set: set || '' }; }
+    function mv(n, t, cat, mp, cd, rk, lock) { return { name: n, t: t, cat: cat, mp: mp, cd: cd, rk: rk, lock: lock || '' }; }
+    var CANDS = [
+      [M('Núcleo de Brasa', 'e', 'T3', '+72 Vida', [['Ataque', '+10']], 'Brasa Antiga'), M('Núcleo Rubro', 'r', 'T2', '+60 Vida', []), M('Núcleo Estático', 'r', 'T2', '+48 Vida', [], 'Trovão Rúnico'), M('Núcleo de Musgo', 'i', 'T1', '+40 Vida', [], 'Raiz Viva'), M('Núcleo Simples', 'c', 'T1', '+24 Vida', [])],
+      [M('Garra do Trovão Rúnico', 'l', 'T4', '+52 Ataque', [['Crítico', '+6%']], 'Trovão Rúnico'), M('Garra da Brasa Antiga', 'e', 'T3', '+38 Ataque', [], 'Brasa Antiga'), M('Garra Faísca', 'i', 'T1', '+20 Ataque', []), M('Garra da Maré', 'r', 'T2', '+28 Ataque', [], 'Maré Profunda'), M('Garra Roída', 'c', 'T1', '+8 Ataque', [])],
+      [M('Escama da Brasa Antiga', 'e', 'T3', '+30 Defesa', [], 'Brasa Antiga'), M('Escama da Maré Profunda', 'e', 'T3', '+30 Defesa', [], 'Maré Profunda'), M('Escama de Casca', 'r', 'T2', '+22 Defesa', []), M('Escama de Raiz', 'i', 'T1', '+14 Defesa', [], 'Raiz Viva'), M('Escama Simples', 'c', 'T1', '+8 Defesa', [])],
+      [M('Cristal Voltaico', 'l', 'T4', '+30 Energia', [], 'Trovão Rúnico'), M('Cristal da Maré Profunda', 'r', 'T2', '+18 Energia', [], 'Maré Profunda'), M('Cristal de Brasa', 'r', 'T2', '+18 Energia', [], 'Brasa Antiga'), M('Cristal de Energia', 'i', 'T1', '+12 Energia', []), M('Cristal Opaco', 'c', 'T1', '+6 Energia', [])],
+      [M('Emblema da Brasa Antiga', 'e', 'T3', '+12% dano de Fogo', [], 'Brasa Antiga'), M('Emblema Voltaico', 'e', 'T3', '+14% dano Elétrico', [], 'Trovão Rúnico'), M('Emblema da Maré', 'r', 'T2', '+9% dano de Água', [], 'Maré Profunda'), M('Emblema da Sorte', 'r', 'T2', '+5% crítico', []), M('Emblema Simples', 'c', 'T1', '+2% esquiva', [])]
+    ];
+    var R = [
+      { name: 'Criatura 004', types: ['fire'], hp: [118, 160], mp: [46, 70], pot: 'Ótimo', body: 'biped', parts: ['flame', 'curl'], pal: ['#ff8a3d', '#c9531f', '#ffd59a', '#ffcf4a'], shiny: ['#ffc94a', '#d6941a', '#fff0b3', '#ff6b3d'], night: ['#5b5f8a', '#33365a', '#a9aed6', '#8fd0ff'],
+        evo: [['Criatura 004', ''], ['Criatura 005', 'Treinador nível 16'], ['Criatura 006', 'Treinador nível 36']], stage: 0, tl: 14,
+        gear: [M('Núcleo Rubro', 'r', 'T2', '+60 Vida', [['Regeneração de vida', '+2/s'], ['Defesa', '+6']]), M('Garra da Brasa Antiga', 'e', 'T3', '+38 Ataque', [['Chance de crítico', '+4%'], ['Vida', '+24'], ['Precisão', '+3%']], 'Brasa Antiga'), null, M('Cristal de Energia', 'i', 'T1', '+12 Energia', [['Regeneração de energia', '+1/s']]), M('Emblema da Brasa Antiga', 'e', 'T3', '+12% dano de Fogo', [['Ataque', '+8'], ['Esquiva', '+2%']], 'Brasa Antiga')],
+        stats: [['Vida', 150, 102], ['Ataque', 74, 46], ['Defesa', 58, 6], ['At. especial', 80, 0], ['Def. especial', 66, 0], ['Velocidade', 82, 0]],
+        moves: [mv('Arranhão', 'normal', 'Físico', 0, '1 s', 2), mv('Brasa', 'fire', 'Especial', 8, '3 s', 3), mv('Cortina de Fumaça', 'normal', 'Estado', 6, '12 s', 0), mv('Presa de Fogo', 'fire', 'Físico', 12, '6 s', 1), mv('Sopro do Dragão', 'dragon', 'Especial', 15, '8 s', 0), mv('Lança-Chamas', 'fire', 'Especial', 24, '14 s', 1)], points: 3, caught: 'Laboratório · presente inicial', id: 4 },
+      { name: 'Criatura 001', types: ['grass', 'poison'], hp: [216, 216], mp: [70, 70], pot: 'Bom', body: 'quad', parts: ['bulb', 'spots'], pal: ['#6fd1b0', '#3a9a80', '#b5f0dc', '#4caf50'], shiny: ['#a8e06f', '#6aa83a', '#e6f7c8', '#e8a83a'], night: ['#5b5f8a', '#33365a', '#a9aed6', '#8a6bd6'],
+        evo: [['Criatura 001', ''], ['Criatura 002', 'Treinador nível 16'], ['Criatura 003', 'Treinador nível 32']], stage: 0, tl: 14,
+        gear: [M('Núcleo de Musgo', 'i', 'T1', '+40 Vida', [['Regeneração de vida', '+1/s']], 'Raiz Viva'), null, M('Escama de Casca', 'r', 'T2', '+22 Defesa', [['Def. especial', '+10'], ['Vida', '+16']]), null, null],
+        stats: [['Vida', 160, 56], ['Ataque', 66, 0], ['Defesa', 70, 22], ['At. especial', 84, 0], ['Def. especial', 84, 10], ['Velocidade', 60, 0]],
+        moves: [mv('Investida', 'normal', 'Físico', 0, '1 s', 1), mv('Chicote de Vinha', 'grass', 'Físico', 8, '3 s', 2), mv('Pó do Sono', 'poison', 'Estado', 10, '16 s', 0), mv('Folha Navalha', 'grass', 'Físico', 14, '6 s', 0), mv('Semente Sanguessuga', 'grass', 'Estado', 10, '12 s', 0), mv('Raio Solar', 'grass', 'Especial', 28, '18 s', 0)], points: 3, caught: 'Rota 1 · Floresta Verde', id: 1 },
+      { name: 'Criatura 007', types: ['water'], hp: [71, 185], mp: [52, 62], pot: 'Perfeito', body: 'biped', parts: ['shell', 'curl'], pal: ['#7cc6ff', '#a0673a', '#ffe2a8', '#5aa9ff'], shiny: ['#8fe0e8', '#5f8f6a', '#fff3c8', '#3ac0c8'], night: ['#5b5f8a', '#33365a', '#a9aed6', '#8fd0ff'],
+        evo: [['Criatura 007', ''], ['Criatura 008', 'Treinador nível 16'], ['Criatura 009', 'Treinador nível 36']], stage: 0, tl: 14,
+        gear: [null, null, M('Escama da Maré Profunda', 'e', 'T3', '+30 Defesa', [['Vida', '+30'], ['Def. especial', '+8']], 'Maré Profunda'), M('Cristal da Maré Profunda', 'r', 'T2', '+18 Energia', [['Recarga dos golpes', '−3%']], 'Maré Profunda'), null],
+        stats: [['Vida', 155, 30], ['Ataque', 64, 0], ['Defesa', 86, 30], ['At. especial', 68, 0], ['Def. especial', 84, 8], ['Velocidade', 58, 0]],
+        moves: [mv('Investida', 'normal', 'Físico', 0, '1 s', 0), mv('Revólver d’Água', 'water', 'Especial', 8, '3 s', 2), mv('Recolher', 'water', 'Estado', 6, '14 s', 1), mv('Bolhas', 'water', 'Especial', 10, '5 s', 0), mv('Mordida', 'normal', 'Físico', 12, '6 s', 0), mv('Hidro Bomba', 'water', 'Especial', 28, '18 s', 0)], points: 3, caught: 'Lago Azul', id: 7 },
+      { name: 'Criatura 025', types: ['electric'], hp: [182, 208], mp: [60, 80], pot: 'Bom', body: 'biped', parts: ['ears', 'cheeks', 'zig'], pal: ['#ffd84a', '#c99a00', '#ffe98a', '#ff5c5c'], shiny: ['#ffb84a', '#c97a00', '#ffe0a0', '#ff5c5c'], night: ['#5b5f8a', '#33365a', '#a9aed6', '#ff5c5c'],
+        evo: [['Criatura 172', ''], ['Criatura 025', 'Vínculo alto'], ['Criatura 026', 'Pedra do Trovão']], stage: 1, tl: 14,
+        gear: [M('Núcleo Estático', 'r', 'T2', '+48 Vida', [['Esquiva', '+3%']], 'Trovão Rúnico'), M('Garra Faísca', 'i', 'T1', '+20 Ataque', [['Precisão', '+2%']]), null, M('Cristal Voltaico', 'l', 'T4', '+30 Energia', [['Regeneração de energia', '+3/s'], ['Recarga dos golpes', '−5%']], 'Trovão Rúnico'), M('Emblema Voltaico', 'e', 'T3', '+14% dano Elétrico', [['Chance de crítico', '+5%']], 'Trovão Rúnico')],
+        stats: [['Vida', 140, 68], ['Ataque', 72, 20], ['Defesa', 54, 0], ['At. especial', 70, 0], ['Def. especial', 66, 0], ['Velocidade', 118, 0]],
+        moves: [mv('Ataque Rápido', 'normal', 'Físico', 0, '1 s', 3), mv('Choque do Trovão', 'electric', 'Especial', 8, '3 s', 4), mv('Onda de Trovão', 'electric', 'Estado', 10, '14 s', 1), mv('Faísca', 'electric', 'Físico', 12, '6 s', 2), mv('Cauda de Ferro', 'normal', 'Físico', 16, '8 s', 0), mv('Trovão', 'electric', 'Especial', 28, '18 s', 1)], points: 3, caught: 'Floresta Verde', id: 25 },
+      { name: 'Criatura 016', types: ['normal', 'flying'], hp: [26, 130], mp: [30, 50], pot: 'Regular', body: 'bird', parts: [], pal: ['#c9a27a', '#8a6440', '#f3e2c4', '#e07a5a'], shiny: ['#e0c870', '#a88a30', '#fff3c8', '#7ab0e0'], night: ['#5b5f8a', '#33365a', '#a9aed6', '#8fd0ff'],
+        evo: [['Criatura 016', ''], ['Criatura 017', 'Treinador nível 18'], ['Criatura 018', 'Treinador nível 36']], stage: 0, tl: 14,
+        gear: [null, null, null, null, null],
+        stats: [['Vida', 130, 0], ['Ataque', 60, 0], ['Defesa', 54, 0], ['At. especial', 48, 0], ['Def. especial', 48, 0], ['Velocidade', 76, 0]],
+        moves: [mv('Investida', 'normal', 'Físico', 0, '1 s', 0), mv('Rajada', 'flying', 'Especial', 8, '3 s', 0), mv('Ataque de Areia', 'normal', 'Estado', 6, '10 s', 0), mv('Ataque Rápido', 'normal', 'Físico', 6, '4 s', 0), mv('Asa de Ar', 'flying', 'Físico', 12, '6 s', 0), mv('Furacão', 'flying', 'Especial', 26, '18 s', 0)], points: 3, caught: 'Rota 1', id: 16 },
+      { name: 'Criatura 019', types: ['normal'], hp: [0, 120], mp: [0, 40], pot: 'Regular', body: 'quad', parts: ['bigEars', 'ratTail', 'teeth'], pal: ['#a37ad6', '#6a4a9a', '#efe2c8', '#ffb3c7'], shiny: ['#d6c27a', '#9a8640', '#fff3d8', '#ffb3c7'], night: ['#5b5f8a', '#33365a', '#a9aed6', '#8fd0ff'], fainted: true,
+        evo: [['Criatura 019', ''], ['Criatura 020', 'Treinador nível 20']], stage: 0, tl: 14,
+        gear: [null, M('Garra Roída', 'c', 'T1', '+8 Ataque', []), null, null, null],
+        stats: [['Vida', 120, 0], ['Ataque', 72, 8], ['Defesa', 48, 0], ['At. especial', 36, 0], ['Def. especial', 48, 0], ['Velocidade', 94, 0]],
+        moves: [mv('Investida', 'normal', 'Físico', 0, '1 s', 0), mv('Rabo Chicote', 'normal', 'Estado', 6, '10 s', 0), mv('Ataque Rápido', 'normal', 'Físico', 6, '4 s', 1), mv('Mordida', 'normal', 'Físico', 10, '6 s', 0), mv('Hiper Presa', 'normal', 'Físico', 18, '10 s', 0), mv('Super Presa', 'normal', 'Físico', 22, '16 s', 0)], points: 3, caught: 'Rota 1', id: 19 }
+    ];
+    var SK = [['Normal', 'pal', 'Original', false], ['Brilhante', 'shiny', 'Capturada assim', true], ['Noturna', 'night', 'Evento de inverno', true], ['Dourada', 'gold', 'Passe · nível 40', true]];
+    var GOLD = ['#ffd36b', '#b8860b', '#fff2c0', '#fff'];
+    var owned = { 0: { shiny: 0 }, 3: { shiny: 1 } };
+    function pal(r, i) { var k = st.skin[i] || 'pal'; return k === 'gold' ? GOLD : r[k]; }
+    function hpc(p) { return p > 50 ? '#6be08f' : p > 20 ? '#ffcf4a' : '#ff6b6b'; }
+    var det = st.det === null ? (this.props.startOpen ?? false) : st.det;
+    var si = st.sel, s = R[si], c = TY[s.types[0]][1];
+    function open(i) { return function () { self.setState({ det: true, sel: i, cand: -1, mp: -1, mb: 1 }); }; }
+    var TABS = ['Resumo', 'Equipamento', 'Golpes', 'Aparência', 'Evolução'];
+    var k = st.slot, g = s.gear[k];
+    var counts = {}, best = '';
+    s.gear.forEach(function (p) { if (p && p.set) { counts[p.set] = (counts[p.set] || 0) + 1; if (!best || counts[p.set] > counts[best]) best = p.set; } });
+    var setRows = best ? [{ pieces: '2 peças', text: SETS[best][0], color: counts[best] >= 2 ? '#6be08f' : '#93a3c7' }, { pieces: '4 peças', text: SETS[best][1] + (counts[best] >= 4 ? '' : ' · faltam ' + (4 - counts[best])), color: counts[best] >= 4 ? '#6be08f' : '#93a3c7' }]
+      : [{ pieces: '—', text: 'Junte 2 ou 4 peças do mesmo conjunto para ganhar bônus.', color: '#93a3c7' }];
+    var cl = CANDS[k], ci = st.cand, cp = ci >= 0 ? cl[ci] : null;
+    function num(x) { var m = /([+−-]?)(\d+)/.exec(x || ''); return m ? parseInt(m[2], 10) : 0; }
+    var cmp = cp ? { title: 'Comparar com o equipado', name: cp.name, op: 1, rows: [{ k: 'Atributo principal', v: cp.main + (g ? '  (agora ' + g.main + ')' : ''), c: !g || num(cp.main) >= num(g.main) ? '#6be08f' : '#ff8f8f' }, { k: 'Conjunto', v: cp.set || 'nenhum', c: SETC[cp.set] === 'transparent' ? '#93a3c7' : SETC[cp.set] }] }
+      : { title: 'Comparar', name: 'Escolha uma peça acima', op: .4, rows: [{ k: 'Clique numa peça da mochila para ver a diferença.', v: '', c: '#93a3c7' }] };
+    var accOn = st.acc[si] || 0;
+    var crSel = cr(s.body, s.parts, pal(s, si), accOn === 1);
+    var evoList = s.evo.map(function (e, j) {
+      var seen = j <= s.stage + 1, cur = j === s.stage;
+      return { name: seen ? e[0] : '???', cls: cur ? 'evo on' : 'evo', sub: cur ? 'Forma atual' : j < s.stage ? 'Forma anterior' : seen ? 'Próxima' : 'Ainda não vista', subColor: cur ? '#ffcf4a' : '#93a3c7',
+        filter: seen ? (cur ? 'none' : 'saturate(.6) brightness(.85)') : 'brightness(0) opacity(.5)', arrow: j < s.evo.length - 1 ? 'flex' : 'none', req: j < s.evo.length - 1 ? s.evo[j + 1][1] : '',
+        cr: cr(s.body, s.parts, pal(s, si), false) };
+    });
+    var nx = s.evo[s.stage + 1];
+    var lvl = nx && /nível (\d+)/.exec(nx[1]); var ok = lvl ? s.tl >= parseInt(lvl[1], 10) : false;
+    var evoReq = nx ? [{ text: nx[1] + (lvl ? ' · você está no ' + s.tl : ''), c: ok ? '#6be08f' : '#93a3c7', bg: ok ? '#6be08f' : 'transparent', tc: ok ? '#f1f3f8' : '#c7d2ec' }, { text: 'Criatura fora de combate e com vida', c: s.fainted ? '#93a3c7' : '#6be08f', bg: s.fainted ? 'transparent' : '#6be08f', tc: '#f1f3f8' }]
+      : [{ text: 'Forma final', c: '#6be08f', bg: '#6be08f', tc: '#f1f3f8' }];
+    var ACC = [['Nenhum', 'M6 6l12 12M18 6 6 18', '#93a3c7', '', false], ['Lenço vermelho', 'M4 8c5 4 11 4 16 0l-1 4c-4 3-10 3-14 0zM14 13l2 7-4-3', '#ff4d6d', 'Missão do Rota 1', false], ['Coroa de flores', 'M4 14c2-6 14-6 16 0M7 10a2 2 0 1 0 0-.1M12 8a2 2 0 1 0 0-.1M17 10a2 2 0 1 0 0-.1', '#ff9ac9', 'Evento de primavera', true], ['Óculos de mergulho', 'M3 10h18v5a3 3 0 0 1-3 3h-2l-2-3-2 3H8a3 3 0 0 1-3-3z', '#4ee3ff', 'Loja', true]];
+
+    var EXTRA = { 0: [mv('Rosnado', 'normal', 'Estado', 4, '10 s', 0), mv('Giro de Fogo', 'fire', 'Especial', 10, '9 s', 0), mv('Garra de Dragão', 'dragon', 'Físico', 18, '9 s', 0, 'Criatura 005')], 1: [mv('Rosnado', 'normal', 'Estado', 4, '10 s', 0), mv('Pó Venenoso', 'poison', 'Estado', 8, '12 s', 0)], 2: [mv('Rabo Chicote', 'normal', 'Estado', 4, '10 s', 0), mv('Aqua Cauda', 'water', 'Físico', 20, '10 s', 0, 'Criatura 008')], 3: [mv('Bola Elétrica', 'electric', 'Especial', 14, '7 s', 0), mv('Desvio', 'normal', 'Estado', 6, '12 s', 0)], 4: [mv('Redemoinho', 'flying', 'Especial', 10, '8 s', 0)], 5: [mv('Foco de Energia', 'normal', 'Estado', 8, '14 s', 0)] };
+    var all = s.moves.concat(EXTRA[si] || []);
+    var eqIdx = st.eqm[si] || [0, 1, 2, 3, 4, 5];
+    var pts = s.points - (st.spent[si] || 0);
+    function rkOf(j) { var key = si + ':' + j; return st.rk[key] !== undefined ? st.rk[key] : (all[j].rk || 0); }
+    var mi = st.mp >= 0 ? st.mp : eqIdx[st.mb], M2 = all[mi], rk = rkOf(mi), lockM = !!M2.lock, onBar = eqIdx.indexOf(mi) >= 0;
+    var CH = { 2: ['Mais forte · +15% poder', 'Mais rápido · −20% recarga'], 4: ['Efeito · +20% chance', 'Área · +30% alcance'] };
+    var chosen = st.ch[si + ':' + mi] || {};
+    var nextCh = (rk === 2 || rk === 4) ? rk : -1;
+    var cdN = parseFloat(M2.cd), pw0 = 40 + M2.mp * 3;
+    var pwN = Math.round(pw0 * (1 + .1 * Math.min(rk, 1) + .1 * (rk >= 4 ? 1 : 0) + (rk >= 3 && (chosen[2] || 0) === 0 ? .15 : 0)));
+    var mpN = Math.max(0, M2.mp - (rk >= 2 ? 1 : 0)), cdV = rk >= 3 && chosen[2] === 1 ? Math.round(cdN * 8) / 10 : cdN;
+    var RT = ['+10% poder', '−1 energia', 'escolha', '+10% poder', 'escolha'];
+    function pipsOf(r) { var a = []; for (var q = 0; q < 5; q++) a.push({ c: q < r ? '#ffcf4a' : 'rgba(255,255,255,.12)' }); return a; }
+    var mvView = { points: String(pts), name: M2.name, type: TY[M2.t][0], cat: M2.cat, bg: 'linear-gradient(160deg,' + TY[M2.t][1] + ',#1a2442)', glow: TY[M2.t][1] + '55',
+      state: lockM ? 'libera ao evoluir para ' + M2.lock : onBar ? 'na tecla ' + (eqIdx.indexOf(mi) + 1) : 'fora da barra', sc: lockM ? '#ff8f8f' : onBar ? '#ffcf4a' : '#6be08f',
+      facts: [{ k: 'Poder', v: M2.cat === 'Estado' ? '—' : String(pwN), up: M2.cat !== 'Estado' && pwN > pw0 ? '+' + (pwN - pw0) : '' }, { k: 'Energia', v: String(mpN), up: mpN < M2.mp ? '−1' : '' }, { k: 'Recarga', v: cdV + ' s', up: cdV < cdN ? '−' + Math.round((cdN - cdV) * 10) / 10 + ' s' : '' }],
+      rank: String(rk), track: Math.min(100, rk * 25) + '%',
+      ranks: [0, 1, 2, 3, 4].map(function (q) { var done = q < rk, nx = q === rk && !lockM; return { n: String(q + 1), t: (q === 2 || q === 4) && chosen[q] !== undefined ? CH[q][chosen[q]].split(' · ')[0] : RT[q], bg: done ? '#ffcf4a' : nx ? 'rgba(255,207,74,.12)' : 'rgba(255,255,255,.04)', bd: done || nx ? '#ffcf4a' : 'rgba(255,255,255,.14)', fg: done ? '#1d1500' : nx ? '#ffcf4a' : '#6f7ea6', tc: done ? '#f1f3f8' : '#93a3c7', sh: nx ? '0 0 18px rgba(255,207,74,.4)' : 'none' }; }),
+      hasChoice: nextCh >= 0 && !lockM,
+      choice: nextCh >= 0 ? CH[nextCh].map(function (l, oi) { var on = (chosen[nextCh] || 0) === oi; return { label: l, cls: on ? 'srow on' : 'srow', pick: function () { var all2 = Object.assign({}, st.ch), mine = Object.assign({}, all2[si + ':' + mi] || {}); mine[nextCh] = oi; all2[si + ':' + mi] = mine; self.setState({ ch: all2 }); } }; }) : [],
+      up: function () { if (lockM || rk >= 5 || pts <= 0) return; var o = Object.assign({}, st.rk); o[si + ':' + mi] = rk + 1; var sp = Object.assign({}, st.spent); sp[si] = (sp[si] || 0) + 1; self.setState({ rk: o, spent: sp }); },
+      upOp: lockM || rk >= 5 || pts <= 0 ? .4 : 1, upLabel: lockM ? 'Bloqueado' : rk >= 5 ? 'No máximo' : pts <= 0 ? 'Sem pontos' : 'Melhorar · 1 ponto',
+      equipShow: st.mp >= 0 && !lockM && !onBar ? 'inline-flex' : 'none', equipLabel: 'Pôr na tecla ' + (st.mb + 1),
+      equip: function () { var a = eqIdx.slice(); a[st.mb] = mi; var o = Object.assign({}, st.eqm); o[si] = a; self.setState({ eqm: o, mp: -1 }); },
+      reset: function () { var sp = Object.assign({}, st.spent); sp[si] = 0; var o = {}; for (var kk in st.rk) if (kk.indexOf(si + ':') !== 0) o[kk] = st.rk[kk]; self.setState({ rk: o, spent: sp }); },
+      bar: eqIdx.map(function (j, i) { var x = all[j]; return { k: String(i + 1), name: x.name, color: TY[x.t][1], pips: pipsOf(rkOf(j)), cls: st.mp < 0 && i === st.mb ? 'srow on' : 'srow', pick: function () { self.setState({ mb: i, mp: -1 }); } }; }),
+      pool: all.map(function (x, j) { return { x: x, j: j }; }).filter(function (o) { return eqIdx.indexOf(o.j) < 0; }).map(function (o) { return { name: o.x.name + (o.x.lock ? ' · ao evoluir' : ''), color: TY[o.x.t][1], op: o.x.lock ? .55 : 1, cls: st.mp === o.j ? 'srow on' : 'srow', pick: function () { self.setState({ mp: o.j }); } }; })
+    };
+    return {
+      isList: !det, isDetail: det, mv: mvView,
+      team: R.map(function (r, i) {
+        var n = r.gear.filter(function (p) { return !!p; }).length, hp = Math.round(r.hp[0] / r.hp[1] * 100);
+        return { name: r.name, aria: 'Abrir ' + r.name, open: open(i), opacity: r.fainted ? .7 : 1, glow: TY[r.types[0]][1] + '40',
+          tag: i === 0 ? 'Ativa' : r.fainted ? 'Desmaiada' : 'Na equipe', tagColor: i === 0 ? '#ffcf4a' : r.fainted ? '#ff8f8f' : '#93a3c7',
+          types: r.types.map(function (t) { return { label: TY[t][0], color: TY[t][1] }; }),
+          hpText: r.hp[0] + '/' + r.hp[1], hpPct: hp + '%', hpColor: hpc(hp),
+          gear: r.gear.map(function (p) { return { c: p ? RAR[p.r][1] : 'rgba(255,255,255,.12)' }; }), gearText: n + '/5 módulos',
+          cr: cr(r.body, r.parts, pal(r, i), (st.acc[i] || 0) === 1) };
+      }),
+      back: function () { self.setState({ det: false }); },
+      tabs: TABS.map(function (l, i) { return { label: l, cls: i === st.tab ? 'tab on' : 'tab', pick: function () { self.setState({ tab: i }); } }; }),
+      tab: { stats: st.tab === 0, gear: st.tab === 1, moves: st.tab === 2, look: st.tab === 3, evo: st.tab === 4 },
+      dots: R.map(function (r, i) { return { name: r.name, c: TY[r.types[0]][1], op: r.fainted ? .45 : 1, ring: i === si ? '0 0 0 3px #0b0f1a, 0 0 0 5px #ffcf4a' : '0 0 0 3px #0b0f1a', pick: function () { self.setState({ sel: i, cand: -1, mp: -1, mb: 1 }); } }; }),
+      sel: { name: s.name, pot: s.pot, ring: c, ringSoft: c + '66', glow: c + '38', tag: si === 0 ? 'Ativa · nº ' + s.id : s.fainted ? 'Desmaiada · nº ' + s.id : 'Na equipe · nº ' + s.id, tagColor: si === 0 ? '#ffcf4a' : s.fainted ? '#ff8f8f' : '#93a3c7',
+        types: s.types.map(function (t) { return { label: TY[t][0], color: TY[t][1] }; }),
+        hpText: s.hp[0] + '/' + s.hp[1], hpPct: Math.round(s.hp[0] / s.hp[1] * 100) + '%', hpColor: hpc(Math.round(s.hp[0] / s.hp[1] * 100)),
+        mpText: s.mp[0] + '/' + s.mp[1], mpPct: Math.round(s.mp[0] / s.mp[1] * 100) + '%', points: s.points,
+        stats: s.stats.map(function (x) { return { label: x[0], val: String(x[1] + x[2]), bonus: x[2] ? '+' + x[2] : '', base: Math.round(x[1] / 2.6) + '%', plus: Math.round(x[2] / 2.6) + '%', color: c }; }),
+        info: [{ k: 'Capturada em', v: s.caught }, { k: 'Treinador original', v: 'Você' }, { k: 'Vínculo', v: '62 / 100' }, { k: 'Brilhante', v: owned[si] && owned[si].shiny ? 'Sim' : 'Não' }, { k: 'Sexo', v: '♂' }, { k: 'Tamanho', v: 'Médio' }],
+        moves: s.moves.map(function (m, j) { var pips = []; for (var q = 0; q < 5; q++) pips.push({ c: q < m.rk ? '#ffcf4a' : 'rgba(255,255,255,.12)' }); return { k: String(j + 1), name: m.name, color: TY[m.t][1], cat: TY[m.t][0] + ' · ' + m.cat, mp: m.mp + ' MP', cd: m.cd, pips: pips }; }),
+        cr: crSel },
+      slots: SLOT.map(function (sl, i) { var p = s.gear[i], on = i === k;
+        return { label: sl.label, icon: sl.icon, cls: on ? 'srow on' : 'srow', tier: p ? '· ' + p.tier : '', name: p ? p.name : 'Vazio', main: p ? p.main : 'Escolha uma peça', labelColor: p ? RAR[p.r][1] : '#6f7ea6',
+          bg: p ? RBG[p.r] : 'rgba(255,255,255,.03)', border: p ? '0' : '2px dashed rgba(255,255,255,.18)', stroke: p ? '#fff' : '#56648a', pick: function () { self.setState({ slot: i, cand: -1 }); } }; }),
+      slotName: SLOT[k].label,
+      mod: g ? { has: true, empty: false, name: g.name, meta: RAR[g.r][0] + ' · ' + g.tier + ' · ' + SLOT[k].label + (g.set ? ' · ' + g.set : ''), color: RAR[g.r][1], border: RAR[g.r][1] + '88', bg: RBG[g.r], icon: SLOT[k].icon, main: g.main, subs: g.subs, title: '', what: '' }
+        : { has: false, empty: true, name: '', meta: '', color: '', border: 'rgba(255,255,255,.12)', bg: '', icon: SLOT[k].icon, main: '', subs: [], title: SLOT[k].label + ' vazio', what: SLOT[k].what },
+      cands: cl.map(function (p, j) { return { name: p.name, cls: j === ci ? 'cand on' : 'cand', bg: RBG[p.r], border: RAR[p.r][1], icon: SLOT[k].icon, tier: p.tier, setColor: SETC[p.set], pick: function () { self.setState({ cand: j }); } }; }),
+      cmp: cmp,
+      setTitle: best ? 'Conjunto · ' + best + ' · ' + counts[best] + '/4' : 'Conjunto',
+      setRows: setRows,
+      skins: SK.map(function (x) { var cur = (st.skin[si] || 'pal') === x[1], have = x[1] === 'pal' || (owned[si] && owned[si][x[1]]);
+        var src = x[1] === 'gold' ? GOLD : s[x[1]];
+        return { label: x[0], sub: have ? (cur ? 'Em uso' : 'Liberada') : x[2], subColor: cur ? '#ffcf4a' : have ? '#6be08f' : '#93a3c7', locked: !have, cls: cur ? 'look on' : 'look',
+          cr: cr(s.body, s.parts, src, false), pick: function () { if (!have) return; var o = Object.assign({}, st.skin); o[si] = x[1]; self.setState({ skin: o }); } }; }),
+      accs: ACC.map(function (a, j) { var cur = accOn === j; return { label: a[0], icon: a[1], color: a[2], sub: a[4] ? a[3] : cur ? 'Em uso' : (a[3] || 'Sem acessório'), subColor: cur ? '#ffcf4a' : '#93a3c7', locked: a[4], cls: cur ? 'look on' : 'look',
+        pick: function () { if (a[4]) return; var o = Object.assign({}, st.acc); o[si] = j; self.setState({ acc: o }); } }; }),
+      evo: evoList, evoReq: evoReq, evoOp: (nx && ok && !s.fainted) ? 1 : .4, evoNote: !nx ? 'Esta é a forma final.' : ok && !s.fainted ? 'Pronta para evoluir.' : 'Ainda faltam requisitos.'
+    };
+  }
+}
+</script>
+</body>
+</html>

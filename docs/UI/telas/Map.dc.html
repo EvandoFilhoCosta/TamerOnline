@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa expandido</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#c9d3ea;color:#08101f;font:700 11px 'JetBrains Mono',monospace}
+.glass{background:linear-gradient(180deg,rgba(14,20,40,.9),rgba(8,12,26,.92));border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.f{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:10px;border:0;background:transparent;color:#c7d2ec;font:600 14px Barlow,sans-serif;cursor:pointer;text-align:left}
+.f:hover{background:rgba(255,255,255,.05)}
+.f .sw{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.f .tg{margin-left:auto;width:30px;height:16px;border-radius:8px;position:relative}
+.f .tg i{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.pin{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;padding:0;border:0;background:transparent;cursor:pointer}
+.pin .b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px #0b0f1a,0 6px 12px rgba(0,0,0,.5)}
+.pin .b svg{display:block}
+.pin.on .b{box-shadow:0 0 0 2.5px #fff,0 0 0 7px rgba(255,255,255,.22),0 8px 16px rgba(0,0,0,.5)}
+.pin .nm{position:absolute;left:50%;top:44px;transform:translateX(-50%);white-space:nowrap;font:700 15px Teko,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;text-shadow:0 0 4px #0b0f1a,0 0 4px #0b0f1a,0 2px 0 #0b0f1a}
+.pulse{position:absolute;inset:-10px;border-radius:50%;animation:pl 2s ease-out infinite}
+@keyframes pl{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.zb{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(9,14,30,.9);color:#fff;font:600 24px Teko,sans-serif;cursor:pointer;line-height:1}
+.btn{padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f1f3f8;font:600 15px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07);font:600 14px Barlow,sans-serif}
+.wild{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(255,255,255,.06);font:600 13px Barlow,sans-serif}
+.wild b{width:20px;height:20px;border-radius:50%}
+.srv{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06);font:600 13px Barlow,sans-serif}
+.me{position:absolute;width:0;height:0}
+.me .cone{position:absolute;left:-60px;top:-110px;width:120px;height:110px;background:radial-gradient(ellipse at 50% 100%,rgba(78,227,255,.35),transparent 70%);clip-path:polygon(50% 100%,0 0,100% 0)}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #0d2a48">
+<div style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform: scale({{zoom}}); transform-origin: 650px 640px; transition: transform .3s">
+<svg width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0">
+<defs>
+<radialGradient id="mSea" cx="42%" cy="50%" r="75%"><stop offset="0" stop-color="#2a7cb4"></stop><stop offset=".6" stop-color="#174d7e"></stop><stop offset="1" stop-color="#0d2a48"></stop></radialGradient>
+<pattern id="mWave" width="60" height="26" patternUnits="userSpaceOnUse"><path d="M0 13 q15 -8 30 0 t30 0" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.6"></path></pattern>
+<pattern id="mGrass" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M4 8l2-4 2 4M14 18l2-4 2 4" fill="none" stroke="rgba(30,90,40,.35)" stroke-width="1.4"></path></pattern>
+<pattern id="mTrees" width="30" height="28" patternUnits="userSpaceOnUse"><circle cx="8" cy="10" r="8" fill="#256b35"></circle><circle cx="7" cy="8" r="5" fill="#3d9a4e"></circle><circle cx="23" cy="22" r="7.5" fill="#256b35"></circle><circle cx="22" cy="20" r="4.6" fill="#3d9a4e"></circle></pattern>
+<pattern id="mSnow" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M6 6l3 3M9 6 6 9M18 17l3 3M21 17l-3 3" stroke="rgba(120,160,200,.45)" stroke-width="1.4"></path></pattern>
+<pattern id="mAsh" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="1.4" fill="rgba(255,140,90,.25)"></circle><circle cx="15" cy="15" r="1" fill="rgba(0,0,0,.3)"></circle></pattern>
+<pattern id="mFog" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="rgba(10,14,26,.78)"></rect><line x1="0" y1="0" x2="0" y2="16" stroke="rgba(255,255,255,.07)" stroke-width="6"></line></pattern>
+<linearGradient id="mLake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0f6"></stop><stop offset="1" stop-color="#2f84c6"></stop></linearGradient>
+<radialGradient id="mLava" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".5" stop-color="#ff6b3d"></stop><stop offset="1" stop-color="#8a1f12"></stop></radialGradient>
+<clipPath id="mLand"><path d="M170 520 C110 400 170 240 300 190 C400 150 470 90 600 100 C720 108 800 70 920 110 C1040 150 1140 220 1160 340 C1180 450 1120 520 1150 610 C1170 700 1070 800 940 810 C820 820 760 860 640 840 C520 820 420 850 320 790 C220 730 220 620 170 520 Z"></path></clipPath>
+</defs>
+<rect width="1600" height="900" fill="url(#mSea)"></rect>
+<rect width="1600" height="900" fill="url(#mWave)"></rect>
+<path d="M170 520 C110 400 170 240 300 190 C400 150 470 90 600 100 C720 108 800 70 920 110 C1040 150 1140 220 1160 340 C1180 450 1120 520 1150 610 C1170 700 1070 800 940 810 C820 820 760 860 640 840 C520 820 420 850 320 790 C220 730 220 620 170 520 Z" fill="none" stroke="rgba(140,210,255,.25)" stroke-width="60" stroke-linejoin="round"></path>
+<path d="M170 520 C110 400 170 240 300 190 C400 150 470 90 600 100 C720 108 800 70 920 110 C1040 150 1140 220 1160 340 C1180 450 1120 520 1150 610 C1170 700 1070 800 940 810 C820 820 760 860 640 840 C520 820 420 850 320 790 C220 730 220 620 170 520 Z" fill="none" stroke="#ead7a0" stroke-width="26" stroke-linejoin="round"></path>
+<g clip-path="url(#mLand)">
+<rect width="1600" height="900" fill="#7cc46f"></rect>
+<rect width="1600" height="900" fill="url(#mGrass)"></rect>
+<path d="M520 520 C600 480 720 500 760 560 C800 620 720 690 640 690 C560 690 480 640 470 590 C465 560 490 535 520 520Z" fill="#8fd27e" opacity=".7"></path>
+<path d="M190 330 C250 250 410 240 470 320 C530 400 500 530 410 570 C320 610 210 570 185 480 C172 430 175 370 190 330Z" fill="#2f7f3f"></path>
+<path d="M190 330 C250 250 410 240 470 320 C530 400 500 530 410 570 C320 610 210 570 185 480 C172 430 175 370 190 330Z" fill="url(#mTrees)"></path>
+<path d="M420 210 C480 130 620 108 760 128 C860 144 900 200 860 252 C800 302 640 292 520 282 C450 276 400 250 420 210Z" fill="#9c9888"></path>
+<g><polygon points="450,250 495,170 540,250" fill="#7d7a6e"></polygon><polygon points="495,170 510,196 480,196" fill="#f2f4fa"></polygon><polygon points="530,240 590,140 650,240" fill="#8b887b"></polygon><polygon points="590,140 609,172 571,172" fill="#f2f4fa"></polygon><polygon points="630,250 690,150 750,250" fill="#7d7a6e"></polygon><polygon points="690,150 708,180 672,180" fill="#f2f4fa"></polygon><polygon points="730,245 780,170 830,245" fill="#8b887b"></polygon><polygon points="780,170 795,192 765,192" fill="#f2f4fa"></polygon></g>
+<path d="M880 120 C1000 118 1130 190 1160 300 C1172 362 1090 384 1020 352 C950 322 880 262 868 202 C862 160 858 130 880 120Z" fill="#e3eef9"></path>
+<path d="M880 120 C1000 118 1130 190 1160 300 C1172 362 1090 384 1020 352 C950 322 880 262 868 202 C862 160 858 130 880 120Z" fill="url(#mSnow)"></path>
+<g><polygon points="960,250 1000,180 1040,250" fill="#b9cde2"></polygon><polygon points="1000,180 1014,204 986,204" fill="#fff"></polygon><polygon points="1050,260 1090,200 1130,260" fill="#c6d8ea"></polygon></g>
+<path d="M930 560 C1000 520 1110 540 1140 620 C1160 700 1080 790 980 790 C900 790 860 720 880 650 C890 610 900 580 930 560Z" fill="#4a2420"></path>
+<path d="M930 560 C1000 520 1110 540 1140 620 C1160 700 1080 790 980 790 C900 790 860 720 880 650 C890 610 900 580 930 560Z" fill="url(#mAsh)"></path>
+<circle cx="1010" cy="670" r="46" fill="#2a1210"></circle><circle cx="1010" cy="670" r="30" fill="url(#mLava)"></circle>
+<path d="M1040 700 C1060 730 1050 760 1080 780 M980 705 C970 735 940 750 930 780" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-linecap="round"></path>
+<path d="M700 270 C690 310 720 340 735 380" fill="none" stroke="#4aa3e0" stroke-width="9" stroke-linecap="round"></path>
+<path d="M855 445 C920 440 990 450 1060 440 C1110 432 1140 430 1200 428" fill="none" stroke="#4aa3e0" stroke-width="10" stroke-linecap="round"></path>
+<path d="M700 380 C760 350 850 370 860 430 C870 490 800 520 740 505 C680 490 650 420 700 380Z" fill="url(#mLake)" stroke="#e9f6ff" stroke-width="3"></path>
+<path d="M210 560 C240 600 230 650 270 690" fill="none" stroke="#4aa3e0" stroke-width="6" stroke-linecap="round"></path>
+</g>
+<g fill="none" stroke="#f1dfae" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0">
+<path d="M640 720 C630 670 640 640 660 610 C690 570 720 540 740 515"></path>
+<path d="M640 720 C560 700 480 640 420 560 C390 520 360 480 330 440"></path>
+<path d="M740 515 C800 520 860 500 920 480 C990 465 1040 470 1090 470"></path>
+<path d="M330 440 C380 380 450 320 520 260"></path>
+<path d="M1090 470 C1080 400 1050 320 1010 230"></path>
+</g>
+<g fill="none" stroke="#c9b27a" stroke-width="2" stroke-dasharray="6 6" opacity=".7">
+<path d="M640 720 C630 670 640 640 660 610 C690 570 720 540 740 515"></path>
+</g>
+<path d="M650 650 C700 640 745 632 790 620" fill="none" stroke="#ffcf4a" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"></path>
+<g style="font: 600 22px Teko, sans-serif; letter-spacing: .12em; text-transform: uppercase" fill="#f6f1e2" stroke="#1a2a1a" stroke-width="4" paint-order="stroke" text-anchor="middle">
+<text x="330" y="330">Floresta Verde</text>
+<text x="640" y="125" fill="#eef1f8">Montes Cinzentos</text>
+<text x="780" y="450" fill="#eaf7ff" stroke="#123a5a">Lago Azul</text>
+<text x="690" y="585" style="font-size: 18px">Rota 1</text>
+<text x="1010" y="610" fill="#ffd2b3" stroke="#2a0e0a">Cratera Rubra</text>
+<text x="300" y="640" style="font-size: 18px">Campos do Vale</text>
+</g>
+<g style="font: 700 46px Teko, sans-serif; letter-spacing: .4em" fill="rgba(255,255,255,.12)" text-anchor="middle"><text x="1360" y="200">MAR DO LESTE</text><text x="240" y="880">BAÍA SUL</text></g>
+<g display="{{fogShow}}">
+<path d="M880 120 C1000 118 1130 190 1160 300 C1172 362 1090 384 1020 352 C950 322 880 262 868 202 C862 160 858 130 880 120Z" fill="url(#mFog)" stroke="rgba(255,255,255,.15)" stroke-width="2" stroke-dasharray="8 8"></path>
+<path d="M1050 560 C1100 570 1140 620 1145 680 C1150 740 1090 790 1030 790 C1060 720 1070 640 1050 560Z" fill="url(#mFog)"></path>
+<text x="1015" y="250" text-anchor="middle" style="font: 600 24px Teko, sans-serif; letter-spacing: .2em" fill="#c7d2ec">INEXPLORADO</text>
+<text x="1015" y="276" text-anchor="middle" style="font: 600 13px Barlow, sans-serif" fill="#93a3c7">Treinador nível 15</text>
+</g>
+</svg>
+
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="14">
+<button type="button" class="{{p.cls}}" onClick="{{p.pick}}" aria-label="{{p.aria}}" style="left: {{p.x}}; top: {{p.y}}; display: {{p.show}}">
+<span class="pulse" style="display: {{p.pulse}}; background: {{p.c}}"></span>
+<span class="b" style="background: {{p.c}}; border-radius: {{p.radius}}; transform: rotate({{p.rot}})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{p.ink}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate({{p.unrot}})"><path d="{{p.icon}}"></path></svg></span>
+<span class="nm" style="display: {{p.labelShow}}">{{p.name}}</span>
+</button>
+</sc-for>
+<div class="me" style="left: 650px; top: 650px">
+<div class="cone" style="transform: rotate(62deg); transform-origin: 60px 110px"></div>
+<svg width="40" height="40" viewBox="0 0 40 40" style="position: absolute; left: -20px; top: -20px; transform: rotate(62deg)"><circle cx="20" cy="20" r="17" fill="rgba(78,227,255,.25)"></circle><path d="M20 4 L31 32 L20 25 L9 32Z" fill="#4ee3ff" stroke="#0b0f1a" stroke-width="2.5" stroke-linejoin="round"></path></svg>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(180deg, rgba(6,10,20,.85), transparent)"></div>
+<div style="position: absolute; left: 40px; top: 28px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font: 700 56px Teko, sans-serif; text-transform: uppercase; line-height: .8; letter-spacing: .02em">Vale Esmeralda</span><span class="lbl">Região 1 · canal 2</span></div>
+<div style="display: flex; align-items: center; gap: 10px"><div style="width: 200px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden"><div style="width: 64%; height: 100%; background: #4ee3ff"></div></div><span style="font: 600 13px Barlow, sans-serif; color: #c7d2ec">64% explorado · 4 de 6 áreas</span></div>
+</div>
+<div style="position: absolute; left: 50%; top: 30px; transform: translateX(-50%); display: flex; gap: 6px; align-items: center">
+<span class="key">LB</span>
+<span style="padding: 9px 16px; border-radius: 12px; background: rgba(78,227,255,.16); box-shadow: inset 0 -3px 0 #4ee3ff; font: 600 15px Barlow, sans-serif">Região 1</span>
+<span style="padding: 9px 16px; border-radius: 12px; color: #6f7ea6; font: 600 15px Barlow, sans-serif; display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6f7ea6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg>Região 2</span>
+<span style="padding: 9px 16px; border-radius: 12px; color: #6f7ea6; font: 600 15px Barlow, sans-serif">Masmorras</span>
+<span class="key">RB</span>
+</div>
+<a href="Main.dc.html" style="position: absolute; right: 40px; top: 36px; text-decoration: none; color: #c7d2ec; font: 600 15px Barlow, sans-serif; display: flex; gap: 8px; align-items: center"><span class="key">M</span><span class="key" style="background: #ff6b6b; border-radius: 50%">B</span>Fechar</a>
+
+<div class="glass" style="position: absolute; left: 40px; top: 150px; width: 230px; padding: 12px; border-radius: 18px; display: flex; flex-direction: column; gap: 2px">
+<span class="lbl" style="padding: 4px 10px 8px">Mostrar no mapa</span>
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="7">
+<button type="button" class="f" onClick="{{f.pick}}" style="opacity: {{f.op}}"><span class="sw" style="background: {{f.c}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#08101f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{f.icon}}"></path></svg></span>{{f.label}}<span class="tg" style="background: {{f.tg}}"><i style="left: {{f.knob}}"></i></span></button>
+</sc-for>
+</div>
+
+<div class="glass" style="position: absolute; right: 40px; top: 120px; width: 380px; padding: 22px; box-sizing: border-box; border-radius: 22px; border-color: {{sel.border}}; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 14px; align-items: center">
+<span style="width: 52px; height: 52px; border-radius: 16px; flex: none; display: flex; align-items: center; justify-content: center; background: {{sel.c}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#08101f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{sel.icon}}"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="lbl" style="color: {{sel.c}}">{{sel.kind}}</span><span style="font: 700 32px Teko, sans-serif; text-transform: uppercase; line-height: .85">{{sel.name}}</span></div>
+</div>
+<div style="font-size: 15px; line-height: 1.5; color: #dbe1ee">{{sel.desc}}</div>
+<div>
+<sc-for list="{{sel.rows}}" as="r" hint-placeholder-count="3"><div class="row"><span style="color: #93a3c7">{{r.k}}</span><span style="color: {{r.c}}">{{r.v}}</span></div></sc-for>
+</div>
+<sc-if value="{{sel.hasWild}}" hint-placeholder-val="{{ true }}">
+<span class="lbl">Selvagens na área</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{sel.wild}}" as="w" hint-placeholder-count="4"><span class="wild"><b style="background: {{w.c}}"></b>{{w.n}}</span></sc-for></div>
+</sc-if>
+<sc-if value="{{sel.hasServices}}" hint-placeholder-val="{{ false }}">
+<span class="lbl">Serviços</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{sel.services}}" as="s" hint-placeholder-count="5"><span class="srv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{s.c}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg>{{s.n}}</span></sc-for></div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px">
+<button type="button" class="btn main" onClick="{{mark}}"><span class="key" style="background: #1d1500; color: #ffcf4a; border-radius: 50%">A</span>{{markLabel}}</button>
+<button type="button" class="btn" style="opacity: {{sel.tpOp}}"><span class="key" style="background: #ffcf4a; border-radius: 50%">Y</span>Viajar</button>
+</div>
+<span style="font-size: 12px; color: #93a3c7">{{sel.tpNote}}</span>
+</div>
+
+<div style="position: absolute; left: 40px; bottom: 74px; display: flex; flex-direction: column; gap: 8px">
+<button type="button" class="zb" onClick="{{zin}}" aria-label="Aproximar">+</button>
+<button type="button" class="zb" onClick="{{zout}}" aria-label="Afastar">−</button>
+</div>
+<div style="position: absolute; left: 100px; bottom: 76px; width: 86px; height: 86px">
+<svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="40" fill="rgba(9,14,30,.85)" stroke="rgba(255,255,255,.2)"></circle><path d="M43 10 L50 43 L43 38 L36 43Z" fill="#ff6b6b"></path><path d="M43 76 L36 43 L43 48 L50 43Z" fill="#c7d2ec"></path><text x="43" y="24" text-anchor="middle" style="font: 700 11px 'JetBrains Mono', monospace" fill="#fff">N</text></svg>
+</div>
+<div style="position: absolute; left: 200px; bottom: 96px; display: flex; flex-direction: column; gap: 4px"><div style="width: 100px; height: 6px; border: 2px solid #f1f3f8; border-top: 0; box-sizing: border-box"></div><span class="lbl" style="letter-spacing: .06em">200 m · zoom {{zoomText}}</span></div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; justify-content: center; gap: 26px; background: linear-gradient(0deg, rgba(6,10,20,.9), transparent); font: 600 14px Barlow, sans-serif; color: #c7d2ec">
+<span style="display: flex; gap: 8px; align-items: center"><span class="key">LS</span>Mover o cursor</span>
+<span style="display: flex; gap: 8px; align-items: center"><span class="key">RS</span>Zoom</span>
+<span style="display: flex; gap: 8px; align-items: center"><span class="key" style="background: #6be08f; border-radius: 50%">A</span>Marcar caminho</span>
+<span style="display: flex; gap: 8px; align-items: center"><span class="key" style="background: #4ea4ff; border-radius: 50%">X</span>Pôr marcador</span>
+<span style="display: flex; gap: 8px; align-items: center"><span class="key" style="background: #ffcf4a; border-radius: 50%">Y</span>Viajar</span>
+<span style="display: flex; gap: 8px; align-items: center"><span class="key">R3</span>Voltar para você</span>
+<span style="display: flex; gap: 8px; align-items: center; color: #93a3c7">· mouse: arrastar, roda para zoom, clique nos ícones</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fog":{"editor":"boolean","default":true,"section":"Mapa"},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 5, z: 0, off: {}, marked: 5 }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var I = { town: 'M3 11l9-7 9 7v9H3zM9 20v-6h6v6', center: 'M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z', tp: 'M12 2l5 7-5 13-5-13zM7 9h10', dungeon: 'M4 20V10a8 8 0 0 1 16 0v10zM9 20v-6h6v6', boss: 'M12 3l3 5 6-2-2 7 2 5H3l2-5-2-7 6 2z', main: 'M3 8l4 4 5-7 5 7 4-4-2 11H5z', side: 'M12 6v8M12 18h.01', daily: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', party: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7', fog: 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .8-1 1.5V14M12 18h.01' };
+    var K = {
+      town: { label: 'Cidades', kind: 'Cidade', c: '#f1f3f8', ink: '#08101f', f: 'town', radius: '12px' },
+      center: { label: 'Centros', kind: 'Centro de cura', c: '#ff5c7a', ink: '#fff', f: 'town', radius: '50%' },
+      tp: { label: 'Viagem rápida', kind: 'Pedra de viagem', c: '#4ee3ff', ink: '#08101f', f: 'tp', radius: '50%' },
+      dungeon: { label: 'Masmorras', kind: 'Masmorra', c: '#b58cff', ink: '#fff', f: 'dungeon', radius: '12px' },
+      boss: { label: 'Chefes', kind: 'Chefe do mundo', c: '#ff6b3d', ink: '#fff', f: 'boss', radius: '12px' },
+      main: { label: 'Missão principal', kind: 'Missão principal', c: '#ffcf4a', ink: '#1d1500', f: 'main', radius: '8px', rot: 1 },
+      side: { label: 'Secundárias', kind: 'Missão secundária', c: '#5aa9ff', ink: '#fff', f: 'side', radius: '8px', rot: 1 },
+      daily: { label: 'Diárias', kind: 'Missão diária', c: '#6be08f', ink: '#08101f', f: 'side', radius: '8px', rot: 1 },
+      party: { label: 'Grupo', kind: 'Membro do grupo', c: '#ff9ac9', ink: '#08101f', f: 'party', radius: '50%' },
+      fog: { label: '', kind: 'Lugar não descoberto', c: '#56648a', ink: '#c7d2ec', f: 'town', radius: '12px' }
+    };
+    var FL = [['town', 'Cidades e Centros', '#f1f3f8', I.town], ['main', 'Missão principal', '#ffcf4a', I.main], ['side', 'Secundárias e diárias', '#5aa9ff', I.side], ['tp', 'Viagem rápida', '#4ee3ff', I.tp], ['dungeon', 'Masmorras', '#b58cff', I.dungeon], ['boss', 'Chefes', '#ff6b3d', I.boss], ['party', 'Grupo', '#ff9ac9', I.party]];
+    function w(n, c) { return { n: n, c: c }; }
+    var P = [
+      { k: 'town', x: 640, y: 728, name: 'Cidade Inicial', desc: 'Onde tudo começa. Laboratório, loja e o primeiro Centro.', rows: [['Nível sugerido', '1–5'], ['Distância', '80 m']], services: [['Centro', 'center', '#ff5c7a'], ['Loja', 'town', '#ffcf4a'], ['Depósito', 'dungeon', '#4ee3ff'], ['Correio', 'side', '#c7d2ec'], ['Ginásio', 'gym', '#b58cff']], tp: true },
+      { k: 'town', x: 330, y: 448, name: 'Vila Musgo', desc: 'Vila no meio da Floresta Verde. O guarda-florestal fica aqui.', rows: [['Nível sugerido', '4–8'], ['Distância', '420 m']], services: [['Centro', 'center', '#ff5c7a'], ['Loja', 'town', '#ffcf4a'], ['Quadro de avisos', 'side', '#6be08f']], tp: true },
+      { k: 'town', x: 1090, y: 478, name: 'Porto Coral', desc: 'Porto da costa leste. Barco para a Região 2 (fechado no teste).', rows: [['Nível sugerido', '8–14'], ['Distância', '510 m']], services: [['Centro', 'center', '#ff5c7a'], ['Loja', 'town', '#ffcf4a'], ['Sede de guildas', 'dungeon', '#c8a8ff'], ['Barco', 'tp', '#4ee3ff']], tp: false },
+      { k: 'tp', x: 760, y: 548, name: 'Pedra do Lago', desc: 'Toque uma vez para liberar. Depois, viaje de qualquer lugar do mapa.', rows: [['Estado', 'Liberada', '#6be08f'], ['Custo', 'grátis']], tp: true },
+      { k: 'tp', x: 560, y: 300, name: 'Pedra dos Montes', desc: 'Ainda não tocada. Vá até ela para liberar a viagem.', rows: [['Estado', 'Bloqueada', '#ff8f8f']], tp: false },
+      { k: 'main', x: 790, y: 620, name: 'Entrega na Rota 1', desc: 'Leve o pacote do lojista até o acampamento no fim da Rota 1.', rows: [['Objetivo', 'Atravessar a Rota 1'], ['Progresso', '1 de 3'], ['Distância', '150 m', '#ffcf4a']], wild: [w('Criatura 016', '#c9a27a'), w('Criatura 019', '#a37ad6'), w('Criatura 010', '#8fe08a')], quest: true },
+      { k: 'side', x: 380, y: 372, name: 'Selvagens agitados', desc: 'Derrote selvagens agressivos na Floresta Verde.', rows: [['Progresso', '3 de 5'], ['Distância', '380 m']], wild: [w('Criatura 010', '#8fe08a'), w('Criatura 013', '#d9b06b'), w('Criatura 025', '#ffd84a')], quest: true },
+      { k: 'side', x: 852, y: 396, name: 'A vara perdida', desc: 'Procure a vara do pescador perto da cachoeira do Lago Azul.', rows: [['Progresso', '0 de 2'], ['Distância', '300 m']], wild: [w('Criatura 129', '#ff8a5c'), w('Criatura 908', '#ffd84a')], quest: true },
+      { k: 'daily', x: 690, y: 482, name: 'Colheita de bagas', desc: 'Colha bagas nos arbustos perto do lago. Renova às 6h.', rows: [['Progresso', '2 de 10'], ['Renova em', '9 h']], quest: true },
+      { k: 'dungeon', x: 520, y: 258, name: 'Caverna Cinzenta', desc: 'Masmorra para 1 a 4 jogadores. Chefe: Criatura 095 ancião.', rows: [['Nível sugerido', '8'], ['Melhor tempo', '6:42'], ['Tentativas hoje', '3 de 3']], wild: [w('Criatura 074', '#9c9888'), w('Criatura 041', '#8a6bd6')] },
+      { k: 'dungeon', x: 960, y: 700, name: 'Ruínas da Cratera', desc: 'Masmorra de fogo. Dá peças do conjunto Brasa Antiga.', rows: [['Nível sugerido', '18', '#ff8f8f'], ['Grupo', '2 a 4']], wild: [w('Criatura 990', '#ff6b3d'), w('Criatura 1007', '#ffb36b')] },
+      { k: 'boss', x: 1080, y: 740, name: 'Ninho do Dragão', desc: 'Chefe do mundo. Aparece todo dia às 20h e qualquer um pode lutar.', rows: [['Próxima aparição', 'em 2 h 14 min', '#ff9a4d'], ['Nível sugerido', '20']] },
+      { k: 'party', x: 300, y: 488, name: 'Rafa', desc: 'Do seu grupo. Está na Vila Musgo.', rows: [['Vida', '82%', '#6be08f'], ['Distância', '440 m']] },
+      { k: 'party', x: 664, y: 690, name: 'Ana', desc: 'Do seu grupo. Está perto de você.', rows: [['Vida', '100%', '#6be08f'], ['Distância', '45 m']] },
+      { k: 'fog', x: 1010, y: 214, name: '???', desc: 'Uma cidade escondida na neve. Explore a área para revelar.', rows: [['Libera com', 'Treinador nível 15']], fogOnly: true }
+    ];
+    var fogOn = this.props.fog ?? true;
+    var ZS = [1, 1.25, 1.5], z = ZS[st.z];
+    var s = P[st.sel], kk = K[s.k];
+    var SV = { gym: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', center: I.center, town: I.town, dungeon: I.town, side: I.side, tp: I.tp };
+    return {
+      zoom: String(z), zoomText: z + '×', fogShow: fogOn ? 'inline' : 'none',
+      zin: function () { self.setState({ z: Math.min(2, st.z + 1) }); }, zout: function () { self.setState({ z: Math.max(0, st.z - 1) }); },
+      pins: P.map(function (p, i) { var k = K[p.k], on = i === st.sel;
+        var hide = st.off[k.f] || (p.fogOnly && !fogOn);
+        return { name: p.name, aria: k.kind + ': ' + p.name, x: p.x + 'px', y: p.y + 'px', c: k.c, ink: k.ink, icon: I[p.k], radius: k.radius, rot: k.rot ? '45deg' : '0deg', unrot: k.rot ? '-45deg' : '0deg',
+          show: hide ? 'none' : 'block', cls: on ? 'pin on' : 'pin', pulse: p.k === 'main' || (on && p.quest) ? 'block' : 'none', labelShow: p.k === 'town' || p.k === 'dungeon' || p.k === 'boss' || on ? 'block' : 'none',
+          pick: function () { self.setState({ sel: i }); } }; }),
+      filters: FL.map(function (f) { var off = !!st.off[f[0]]; return { label: f[1], c: f[2], icon: f[3], op: off ? .5 : 1, tg: off ? 'rgba(255,255,255,.18)' : '#4ee3ff', knob: off ? '2px' : '16px',
+        pick: function () { var o = Object.assign({}, st.off); o[f[0]] = !off; self.setState({ off: o }); } }; }),
+      sel: { name: s.name, kind: kk.kind, c: kk.c, icon: I[s.k], border: kk.c + '77', desc: s.desc,
+        rows: s.rows.map(function (r) { return { k: r[0], v: r[1], c: r[2] || '#f1f3f8' }; }),
+        hasWild: !!s.wild, wild: s.wild || [], hasServices: !!s.services,
+        services: (s.services || []).map(function (x) { return { n: x[0], icon: SV[x[1]], c: x[2] }; }),
+        tpOp: s.tp ? 1 : .4, tpNote: s.tp ? 'Viagem grátis entre Pedras e Centros que você já tocou.' : 'Só dá para viajar até Pedras e Centros já tocados.' },
+      markLabel: st.marked === st.sel ? 'Tirar caminho' : 'Marcar caminho',
+      mark: function () { self.setState({ marked: st.marked === st.sel ? -1 : st.sel }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

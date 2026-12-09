@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Avisos e notificações</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.scene{position:absolute;inset:0;background:radial-gradient(ellipse 230px 140px at 1230px 690px,#3f8fd0 0 58%,#2c6aa8 59% 64%,#d9c48c 65% 69%,transparent 70%),linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5fc46a 0 22%,#2f8a3f 55%,#236b31 100%);box-shadow:18px 22px 0 rgba(10,40,20,.35)}
+.glass{background:linear-gradient(180deg,rgba(16,24,46,.88),rgba(8,12,26,.9));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.4)}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.seg{border:0;background:transparent;color:#c7d2ec;font:600 12px Barlow,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg.on{background:#ffcf4a;color:#1d1500}
+.ribbon{position:absolute;left:50%;top:64px;width:860px;margin-left:-430px;height:46px;border-radius:14px;overflow:hidden;display:flex;align-items:center}
+.ribbon .tag{flex:none;height:100%;display:flex;align-items:center;gap:8px;padding:0 16px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#08101f;z-index:1}
+.ribbon .track{position:relative;flex:1;height:100%;overflow:hidden}
+.ribbon .msg{position:absolute;top:50%;left:0;white-space:nowrap;font:700 18px Barlow,sans-serif;transform:translateY(-50%)}
+.run .ribbon{animation:ribbon 14s ease-in-out infinite}
+.run .ribbon .msg{animation:marquee 14s linear infinite}
+@keyframes ribbon{0%{opacity:0;transform:translateY(-70px)}5%{opacity:1;transform:translateY(0)}70%{opacity:1;transform:translateY(0)}76%,100%{opacity:0;transform:translateY(-70px)}}
+@keyframes marquee{0%,5%{transform:translate(720px,-50%)}70%{transform:translate(-100%,-50%)}100%{transform:translate(-100%,-50%)}}
+.toast{position:relative;display:flex;gap:12px;align-items:flex-start;width:320px;box-sizing:border-box;padding:12px 14px 14px;border-radius:14px;overflow:hidden}
+.toast .ic{width:34px;height:34px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center}
+.toast .tm{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%}
+.run .toast .tm{animation:timer 6s linear infinite}
+@keyframes timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.req{display:flex;flex-direction:column;gap:12px;width:400px;box-sizing:border-box;padding:16px 18px;border-radius:18px}
+.btn{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f1f3f8;font:600 14px Barlow,sans-serif;cursor:pointer}
+.btn.main{background:#6be08f;border-color:#6be08f;color:#08301a}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:50%;font:700 10px 'JetBrains Mono',monospace;color:#08101f}
+.day{display:flex;flex-direction:column;align-items:center;gap:8px;width:110px;box-sizing:border-box;padding:14px 8px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.zone{position:absolute;left:0;right:0;top:300px;text-align:center;pointer-events:none}
+.run .zone{animation:zone 14s ease-in-out 3s infinite}
+.zone{opacity:0}
+@keyframes zone{0%{opacity:0;letter-spacing:.3em}6%{opacity:1;letter-spacing:.08em}22%{opacity:1}30%,100%{opacity:0}}
+</style>
+</helmet>
+<div class="{{runCls}}" style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div class="tree" style="width: 150px; height: 150px; left: 300px; top: 30px"></div>
+<div class="tree" style="width: 170px; height: 170px; left: 1310px; top: 330px"></div>
+<div class="tree" style="width: 140px; height: 140px; left: 560px; top: 620px"></div>
+<div style="position: absolute; left: 760px; top: 440px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55)"></div>
+<div style="position: absolute; left: 820px; top: 402px; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb36b, #f26a1b)"></div>
+<div class="glass" style="position: absolute; left: 50%; bottom: 74px; width: 640px; height: 92px; transform: translateX(-50%); border-radius: 28px; opacity: .8"></div>
+<div style="position: absolute; right: 26px; top: 22px; width: 168px; height: 168px; border-radius: 50%; border: 2px solid rgba(78,227,255,.5); background: #4b9f50; box-shadow: 0 0 0 4px rgba(9,14,30,.7)"></div>
+
+<div style="position: absolute; left: 22px; top: 14px; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(9,14,30,.78); border: 1px solid rgba(255,255,255,.12)">
+<span class="lbl" style="padding: 0 6px 0 10px">Prévia do aviso</span>
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="4"><button type="button" class="{{k.cls}}" onClick="{{k.pick}}">{{k.label}}</button></sc-for>
+<button type="button" class="{{dailyCls}}" onClick="{{toggleDaily}}">Recompensa do dia</button>
+</div>
+
+<div class="ribbon glass" style="border-color: {{ann.color}}">
+<span class="tag" style="background: {{ann.color}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#08101f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{ann.icon}}"></path></svg>{{ann.tag}}</span>
+<div class="track"><span class="msg" style="color: {{ann.text}}">{{ann.msg}}</span></div>
+</div>
+
+<div class="zone"><div style="font: 700 64px Teko, sans-serif; text-transform: uppercase; line-height: .9; text-shadow: 0 3px 0 rgba(0,0,0,.45), 0 0 30px rgba(0,0,0,.35)">Floresta Verde</div><div class="lbl" style="color: #e7ecf6; font-size: 12px; text-shadow: 0 1px 3px #000">Rota 1 · nível 8 a 14</div></div>
+
+<div style="position: absolute; right: 22px; top: 212px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{toasts}}" as="t" hint-placeholder-count="4">
+<div class="toast glass">
+<div class="ic" style="background: {{t.bg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.icon}}"></path></svg></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font: 700 14px Barlow, sans-serif">{{t.title}}</span><span style="font-size: 13px; color: #c7d2ec">{{t.sub}}</span><sc-if value="{{t.hasAction}}" hint-placeholder-val="{{ false }}"><a href="{{t.href}}" style="font: 700 12.5px Barlow, sans-serif; text-decoration: none">{{t.action}} →</a></sc-if></div>
+<button type="button" aria-label="Fechar aviso" style="border: 0; background: transparent; color: #93a3c7; cursor: pointer; padding: 2px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+<span class="tm" style="background: {{t.bg}}"></span>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 22px; top: 280px; display: flex; flex-direction: column; gap: 12px">
+<div class="req glass" style="border-color: rgba(107,224,143,.45)">
+<div style="display: flex; gap: 12px; align-items: center">
+<div style="position: relative; width: 44px; height: 44px; flex: none">
+<svg width="44" height="44" viewBox="0 0 44 44" style="position: absolute; inset: 0"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"></circle><circle cx="22" cy="22" r="19" fill="none" stroke="#6be08f" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="64 100" transform="rotate(-90 22 22)"></circle></svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono', monospace">10</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 3px"><span style="font: 700 16px Barlow, sans-serif">Ana convidou você para o grupo</span><span style="font-size: 13px; color: #c7d2ec">Loot compartilhado · 2 de 4 no grupo</span></div>
+</div>
+<div style="display: flex; gap: 8px"><button type="button" class="btn main"><span class="pad" style="background: #08301a; color: #6be08f">A</span>Aceitar</button><button type="button" class="btn"><span class="pad" style="background: #ff6b6b">B</span>Recusar</button></div>
+</div>
+<div class="req glass" style="border-color: rgba(255,207,74,.45)">
+<div style="display: flex; flex-direction: column; gap: 3px"><span style="font: 700 16px Barlow, sans-serif">Leo quer trocar com você</span><span style="font-size: 13px; color: #c7d2ec">Vocês precisam estar perto um do outro.</span></div>
+<div style="display: flex; gap: 8px"><a href="Trade.dc.html" class="btn main" style="text-decoration: none; background: #ffcf4a; border-color: #ffcf4a; color: #1d1500"><span class="pad" style="background: #1d1500; color: #ffcf4a">A</span>Abrir a troca</a><button type="button" class="btn"><span class="pad" style="background: #ff6b6b">B</span>Recusar</button></div>
+</div>
+</div>
+
+<sc-if value="{{daily}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(6,10,22,.6)"></div>
+<div class="glass" style="position: absolute; left: 50%; top: 50%; width: 900px; transform: translate(-50%, -50%); box-sizing: border-box; padding: 28px; border-radius: 26px; border-color: rgba(255,207,74,.45); display: flex; flex-direction: column; gap: 20px; align-items: center">
+<span class="lbl" style="color: #ffcf4a">Bem-vindo de volta</span>
+<span style="font: 700 52px Teko, sans-serif; text-transform: uppercase; line-height: .8">Recompensa do dia</span>
+<span style="font-size: 15px; color: #c7d2ec">Entre todos os dias para pegar as 7 recompensas da semana.</span>
+<div style="display: flex; gap: 10px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+<div class="day" style="border-color: {{d.border}}; box-shadow: {{d.glow}}; opacity: {{d.op}}">
+<span class="lbl">Dia {{d.n}}</span>
+<div style="width: 48px; height: 48px; border-radius: 14px; background: {{d.bg}}; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{d.icon}}"></path></svg></div>
+<span style="font: 600 13px Barlow, sans-serif; text-align: center">{{d.what}}</span>
+<span class="lbl" style="color: {{d.stateColor}}">{{d.state}}</span>
+</div>
+</sc-for>
+</div>
+<button type="button" onClick="{{toggleDaily}}" style="padding: 14px 40px; border-radius: 14px; border: 0; background: #ffcf4a; color: #1d1500; font: 700 18px Barlow, sans-serif; cursor: pointer">Pegar a recompensa do dia 3</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"animate":{"editor":"boolean","default":true,"section":"Prévia"},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { kind: 0, daily: false }; }
+  renderVals() {
+    var self = this;
+    var K = [
+      { label: 'Servidor', tag: 'Servidor', color: '#ffcf4a', text: '#fff3c8', icon: 'M4 6h16v5H4zM4 13h16v5H4zM8 8.5h.01M8 15.5h.01', msg: 'O servidor reinicia hoje às 06:00. Termine a sua masmorra antes desse horário.' },
+      { label: 'Evento', tag: 'Evento', color: '#4ee3ff', text: '#d6f8ff', icon: 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z', msg: 'Hordas na Floresta Verde às 20:00. Junte o seu grupo e ganhe bênçãos a cada onda!' },
+      { label: 'Manutenção', tag: 'Manutenção', color: '#ff8f8f', text: '#ffe0e0', icon: 'M14 6a4 4 0 0 0-5 5l-6 6 2 2 6-6a4 4 0 0 0 5-5l-2 2-2-2z', msg: 'Manutenção amanhã das 02:00 às 04:00. O jogo fica fora do ar nesse período.' },
+      { label: 'Equipe do jogo', tag: 'GM', color: '#b58cff', text: '#efe6ff', icon: 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', msg: 'Bem-vindos ao teste fechado! Contem para a equipe o que acharam do jogo.' }
+    ];
+    var a = K[this.state.kind];
+    var D = [
+      ['Poção ×5', 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3', 'linear-gradient(160deg,#c7a6ff,#7c4ce0)'], ['200 moedas', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5', 'linear-gradient(160deg,#ffe58a,#d7a21a)'],
+      ['Great Orb ×5', 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'linear-gradient(160deg,#8fb6ff,#2f5fd6)'], ['Reviver ×2', 'M12 3l2 5h5l-4 3.5 1.5 5.5L12 14l-4.5 3 1.5-5.5L5 8h5z', 'linear-gradient(160deg,#ffe58a,#d7a21a)'],
+      ['500 moedas', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5', 'linear-gradient(160deg,#ffe58a,#d7a21a)'], ['Ultra Orb ×3', 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'linear-gradient(160deg,#ffe78a,#3a3a48)'],
+      ['Emote Comemorar', 'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'linear-gradient(160deg,#ff9ac9,#d6489c)']
+    ];
+    return {
+      runCls: (this.props.animate ?? true) ? 'run' : '',
+      kinds: K.map(function (k, i) { return { label: k.label, cls: i === self.state.kind ? 'seg on' : 'seg', pick: function () { self.setState({ kind: i }); } }; }),
+      ann: { tag: a.tag, color: a.color, text: a.text, icon: a.icon, msg: a.msg },
+      dailyCls: this.state.daily ? 'seg on' : 'seg', daily: this.state.daily, toggleDaily: function () { self.setState({ daily: !self.state.daily }); },
+      toasts: [
+        { title: 'Novo correio', sub: '3 itens não couberam na bolsa e foram para o correio.', icon: 'M3 5h18v14H3zM3 7l9 6 9-6', bg: '#4e8dff', hasAction: true, action: 'Ir ao correio', href: 'Mail.dc.html' },
+        { title: 'Ana entrou no jogo', sub: 'Mundo Brasil · Cidade Inicial', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7', bg: '#2fb36b', hasAction: false, action: '', href: '' },
+        { title: 'Missão atualizada', sub: 'Selvagens agitados · 4 de 5', icon: 'M7 3h10v18l-5-3-5 3z', bg: '#d7a21a', hasAction: false, action: '', href: '' },
+        { title: 'Bestiário: Criatura 043 registrado', sub: '+50 XP do treinador', icon: 'M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 5v16', bg: '#e04c5c', hasAction: false, action: '', href: '' }
+      ],
+      days: D.map(function (d, i) {
+        var done = i < 2, today = i === 2;
+        return { n: String(i + 1), what: d[0], icon: d[1], bg: d[2], state: done ? 'Pego' : today ? 'Hoje' : i === 3 ? 'Amanhã' : 'Depois', stateColor: done ? '#6be08f' : today ? '#ffcf4a' : '#93a3c7',
+          border: today ? '#ffcf4a' : 'rgba(255,255,255,.1)', glow: today ? '0 0 0 3px rgba(255,207,74,.25), 0 0 30px rgba(255,207,74,.25)' : 'none', op: done ? .6 : 1 };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

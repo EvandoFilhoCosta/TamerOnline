@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Brasão da guilda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.lbl{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.opt{width:52px;height:56px;box-sizing:border-box;border-radius:12px;background:rgba(255,255,255,.04);color:#c7d2ec;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sw{width:30px;height:30px;border-radius:9px;border:0;padding:0;cursor:pointer}
+.mt{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;cursor:pointer;font:600 14px Barlow,sans-serif;color:#f1f3f8;background:rgba(255,255,255,.04)}
+.mt i{width:16px;height:16px;border-radius:50%}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#f1f3f8;font:700 15px Barlow,sans-serif;cursor:pointer}
+.btn.main{background:#ffcf4a;border-color:#ffcf4a;color:#1d1500}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:50%;font:700 11px 'JetBrains Mono',monospace;color:#08101f}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 1000px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: radial-gradient(ellipse at 25% 40%, rgba(255,207,74,.1), transparent 50%), #0b0f1a">
+<div style="position: absolute; left: 60px; top: 46px; display: flex; align-items: baseline; gap: 18px"><div style="font: 700 54px Teko, sans-serif; text-transform: uppercase; line-height: .8">Brasão da guilda</div><span class="lbl">só o líder e os oficiais editam</span></div>
+<a href="Social.dc.html" style="position: absolute; right: 60px; top: 52px; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #c7d2ec; font: 600 15px Barlow, sans-serif"><span class="pad" style="background: #ff6b6b">B</span>Voltar à guilda</a>
+
+<div style="position: absolute; left: 60px; top: 130px; width: 520px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div style="width: 520px; height: 560px; border-radius: 28px; background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.07), transparent 60%), #10172e; border: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 200 240" width="380" height="456" role="img" aria-label="Prévia do brasão">
+<defs>
+<linearGradient id="gcM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{m1}}"></stop><stop offset=".5" stop-color="{{m2}}"></stop><stop offset="1" stop-color="{{m3}}"></stop></linearGradient>
+<clipPath id="gcC"><path d="{{shape}}" transform="translate(100 118) scale(.86) translate(-100 -118)"></path></clipPath>
+</defs>
+<path d="{{shape}}" fill="#05070d" opacity=".55" transform="translate(0 6)"></path>
+<path d="{{shape}}" fill="url(#gcM)" stroke="{{m3}}" stroke-width="3"></path>
+<path d="{{shape}}" fill="{{field}}" transform="translate(100 118) scale(.86) translate(-100 -118)"></path>
+<g clip-path="url(#gcC)"><path d="{{pattern}}" fill="{{field2}}"></path><ellipse cx="70" cy="40" rx="90" ry="40" fill="#ffffff" opacity=".1" transform="rotate(-20 70 40)"></ellipse></g>
+<path d="{{shape}}" fill="none" stroke="{{m1}}" stroke-opacity=".6" stroke-width="2" transform="translate(100 118) scale(.86) translate(-100 -118)"></path>
+<path d="{{symbol}}" fill="{{symColor}}" fill-rule="evenodd" stroke="#05070d" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"></path>
+</svg>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; width: 100%"><span class="lbl">Nome da guilda</span><input type="text" value="Chamas do Norte" style="box-sizing: border-box; width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); color: #f1f3f8; font: 600 20px Barlow, sans-serif"></label>
+</div>
+
+<div style="position: absolute; left: 640px; top: 130px; width: 900px; display: flex; flex-direction: column; gap: 14px">
+<span class="lbl">Forma</span>
+<div style="display: flex; gap: 8px"><sc-for list="{{shapes}}" as="s" hint-placeholder-count="6"><button type="button" class="opt" onClick="{{s.pick}}" aria-label="{{s.name}}" style="border: {{s.border}}"><svg viewBox="0 0 200 240" width="30" height="36"><path d="{{s.d}}" fill="currentColor"></path></svg></button></sc-for></div>
+<span class="lbl">Divisão do campo</span>
+<div style="display: flex; gap: 8px"><sc-for list="{{patterns}}" as="s" hint-placeholder-count="6"><button type="button" class="opt" onClick="{{s.pick}}" aria-label="{{s.name}}" style="border: {{s.border}}"><svg viewBox="0 0 200 240" width="30" height="36"><defs><clipPath id="{{s.cid}}"><path d="M100 8 L188 34 V112 C188 170 148 206 100 228 C52 206 12 170 12 112 V34 Z"></path></clipPath></defs><path d="M100 8 L188 34 V112 C188 170 148 206 100 228 C52 206 12 170 12 112 V34 Z" fill="#3a4566"></path><path d="{{s.d}}" fill="currentColor" clip-path="url(#{{s.cid}})"></path></svg></button></sc-for></div>
+<span class="lbl">Símbolo</span>
+<div style="display: grid; grid-template-columns: repeat(12, 52px); gap: 8px"><sc-for list="{{symbols}}" as="s" hint-placeholder-count="12"><button type="button" class="opt" onClick="{{s.pick}}" aria-label="{{s.name}}" style="border: {{s.border}}"><svg viewBox="30 40 140 160" width="32" height="36"><path d="{{s.d}}" fill="currentColor" fill-rule="evenodd"></path></svg></button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl">Cor do campo</span><div style="display: grid; grid-template-columns: repeat(6, 30px); gap: 8px"><sc-for list="{{c1}}" as="c" hint-placeholder-count="12"><button type="button" class="sw" onClick="{{c.pick}}" aria-label="{{c.name}}" style="background: {{c.hex}}; box-shadow: {{c.ring}}"></button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl">Cor da divisão</span><div style="display: grid; grid-template-columns: repeat(6, 30px); gap: 8px"><sc-for list="{{c2}}" as="c" hint-placeholder-count="12"><button type="button" class="sw" onClick="{{c.pick}}" aria-label="{{c.name}}" style="background: {{c.hex}}; box-shadow: {{c.ring}}"></button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl">Cor do símbolo</span><div style="display: grid; grid-template-columns: repeat(6, 30px); gap: 8px"><sc-for list="{{c3}}" as="c" hint-placeholder-count="12"><button type="button" class="sw" onClick="{{c.pick}}" aria-label="{{c.name}}" style="background: {{c.hex}}; box-shadow: {{c.ring}}"></button></sc-for></div></div>
+</div>
+<span class="lbl">Borda</span>
+<div style="display: flex; gap: 8px"><sc-for list="{{metals}}" as="m" hint-placeholder-count="3"><button type="button" class="mt" onClick="{{m.pick}}" style="border: {{m.border}}"><i style="background: linear-gradient(135deg, {{m.a}}, {{m.b}} 50%, {{m.c}})"></i>{{m.name}}</button></sc-for></div>
+<div style="display: flex; gap: 12px; margin-top: 6px">
+<button type="button" class="btn main"><span class="pad" style="background: #1d1500; color: #ffcf4a">A</span>Salvar o brasão</button>
+<button type="button" class="btn" onClick="{{shuffle}}"><span class="pad" style="background: #ffd23f">Y</span>Sortear um</button>
+</div>
+</div>
+
+<div style="position: absolute; left: 60px; right: 60px; bottom: 36px; display: flex; flex-direction: column; gap: 12px">
+<span class="lbl">Brasões de outras guildas</span>
+<div style="display: flex; gap: 22px">
+<sc-for list="{{examples}}" as="e" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg viewBox="0 0 200 240" width="64" height="77" role="img" aria-label="{{e.name}}"><defs><clipPath id="{{e.cid}}"><path d="{{e.shape}}" transform="translate(100 118) scale(.86) translate(-100 -118)"></path></clipPath></defs><path d="{{e.shape}}" fill="{{e.m}}"></path><path d="{{e.shape}}" fill="{{e.field}}" transform="translate(100 118) scale(.86) translate(-100 -118)"></path><path d="{{e.pattern}}" fill="{{e.field2}}" clip-path="url(#{{e.cid}})"></path><path d="{{e.symbol}}" fill="{{e.sym}}" fill-rule="evenodd"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 3px"><span style="font: 700 15px Barlow, sans-serif">{{e.name}}</span><span class="lbl" style="letter-spacing: .06em">{{e.sub}}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { shape: 0, pattern: 0, symbol: 2, f1: 0, f2: 1, f3: 2, metal: 0, n: 0 }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var SH = [["Escudo","M100 8 L188 34 V112 C188 170 148 206 100 228 C52 206 12 170 12 112 V34 Z"],["Redondo","M100 24 A94 94 0 1 1 99.9 24 Z"],["Estandarte","M24 10 H176 V196 L100 232 L24 196 Z"],["Hexágono","M100 6 L190 56 V170 L100 228 L10 170 V56 Z"],["Losango","M100 4 L192 118 L100 232 L8 118 Z"],["Coroa","M14 52 L50 72 L100 18 L150 72 L186 52 V124 C186 176 148 210 100 230 C52 210 14 176 14 124 Z"]];
+    var PA = [["Liso",""],["Partido","M100 0 H200 V240 H100 Z"],["Faixa","M0 150 L150 0 H200 V30 L30 240 H0 Z"],["Divisa","M0 120 L100 60 L200 120 V160 L100 100 L0 160 Z"],["Chefe","M0 0 H200 V78 H0 Z"],["Quartos","M100 0 H200 V118 H100 Z M0 118 H100 V240 H0 Z"]];
+    var SY = [["Estrela","M100 56l15 32 35 4-26 24 7 35-31-18-31 18 7-35-26-24 35-4z"],["Coroa","M52 150 L44 84 L76 108 L100 70 L124 108 L156 84 L148 150 Z M52 160 H148 V176 H52 Z"],["Chama","M100 54c8 26 42 40 42 82a42 42 0 0 1-84 0c0-20 9-33 18-42 3 16 11 25 22 28-6-28-4-48 2-68z"],["Gota","M100 56c22 30 42 52 42 76a42 42 0 0 1-84 0c0-24 20-46 42-76z"],["Folha","M150 66c-58 0-96 30-96 82 0 6 1 11 2 16l-10 10 7 7 10-10c5 1 10 2 15 2 52 0 74-40 72-107z"],["Raio","M112 50 62 128h34l-10 60 54-82h-36z"],["Garra","M60 170 Q80 110 130 66 L140 76 Q96 118 74 176Z M86 178 Q104 124 150 88 L158 98 Q118 130 100 182Z M44 150 Q60 102 102 64 L110 74 Q74 106 58 156Z"],["Lua","M144 146a54 54 0 1 1-46-82 44 44 0 0 0 46 82z"],["Montanha","M40 172 L88 84 L112 124 L128 102 L164 172 Z"],["Asa","M46 150c20-46 58-76 116-84-6 26-22 44-46 52 12 2 20 6 26 8-20 20-54 28-96 24z"],["Olho","M100 86c-36 0-60 32-60 32s24 32 60 32 60-32 60-32-24-32-60-32zm0 14a18 18 0 1 1 0 36 18 18 0 0 1 0-36z"],["Orbe","M100 62a56 56 0 1 0 0 112 56 56 0 0 0 0-112zM60 150l72-72 8 8-72 72zM100 104a14 14 0 1 0 0 28 14 14 0 0 0 0-28z"]];
+    var CO = [["Vermelho","#c2302a"],["Laranja","#e9731f"],["Ouro","#e8b02a"],["Verde","#2f9a47"],["Ciano","#1fb6c9"],["Azul","#2a5bd6"],["Roxo","#6b3fc4"],["Rosa","#d6489c"],["Cinza","#7d869c"],["Noite","#141a2e"],["Branco","#f4f1ea"],["Marrom","#7a4a24"]];
+    var ME = [["Ouro","#fff0b0","#d7a22a","#7a5408"],["Prata","#ffffff","#b8c2d4","#5b6476"],["Bronze","#ffd2a6","#c07a3a","#6a3a14"]];
+    function set(k, v) { return function () { var o = {}; o[k] = v; self.setState(o); }; }
+    function swatches(key) { return CO.map(function (c, i) { return { name: c[0], hex: c[1], ring: st[key] === i ? '0 0 0 2px #0b0f1a, 0 0 0 4px #ffcf4a' : 'inset 0 0 0 1px rgba(255,255,255,.18)', pick: set(key, i) }; }); }
+    var ex = [['Maré Alta', '24 membros', 1, 2, 3, 5, 10, 4, 1], ['Raízes de Pedra', '31 membros', 3, 0, 8, 3, 2, 10, 2], ['Trovão Dourado', '12 membros', 0, 3, 5, 9, 2, 2, 0], ['Lua Negra', '40 membros', 4, 4, 7, 9, 6, 10, 1], ['Asas do Sul', '18 membros', 5, 1, 9, 4, 10, 10, 0], ['Garra Rubra', '9 membros', 2, 5, 6, 0, 9, 10, 2]];
+    var m = ME[st.metal];
+    return {
+      shape: SH[st.shape][1], pattern: PA[st.pattern][1], symbol: SY[st.symbol][1],
+      field: CO[st.f1][1], field2: CO[st.f2][1], symColor: CO[st.f3][1], m1: m[1], m2: m[2], m3: m[3],
+      shapes: SH.map(function (s, i) { return { name: s[0], d: s[1], border: st.shape === i ? '2px solid #ffcf4a' : '1px solid rgba(255,255,255,.1)', pick: set('shape', i) }; }),
+      patterns: PA.map(function (s, i) { return { name: s[0], d: s[1], cid: 'gp' + i, border: st.pattern === i ? '2px solid #ffcf4a' : '1px solid rgba(255,255,255,.1)', pick: set('pattern', i) }; }),
+      symbols: SY.map(function (s, i) { return { name: s[0], d: s[1], border: st.symbol === i ? '2px solid #ffcf4a' : '1px solid rgba(255,255,255,.1)', pick: set('symbol', i) }; }),
+      c1: swatches('f1'), c2: swatches('f2'), c3: swatches('f3'),
+      metals: ME.map(function (x, i) { return { name: x[0], a: x[1], b: x[2], c: x[3], border: st.metal === i ? '2px solid #ffcf4a' : '1px solid rgba(255,255,255,.12)', pick: set('metal', i) }; }),
+      shuffle: function () { var n = st.n + 1, r = function (k, max) { return (n * k * 7 + k * 3) % max; }; self.setState({ n: n, shape: r(1, SH.length), pattern: r(2, PA.length), symbol: r(3, SY.length), f1: r(4, CO.length), f2: r(5, CO.length), f3: 10, metal: r(6, ME.length) }); },
+      examples: ex.map(function (e, i) { return { name: e[0], sub: e[1], cid: 'ge' + i, shape: SH[e[2]][1], pattern: PA[e[3]][1], symbol: SY[e[4]][1], field: CO[e[5]][1], field2: CO[e[8] === 0 ? 2 : e[8] === 1 ? 9 : 11][1], sym: CO[e[7]][1], m: ME[e[8]][2] }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

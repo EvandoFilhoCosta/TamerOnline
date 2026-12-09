@@ -1,0 +1,9 @@
+Barlow: downloaded from Google Fonts (fonts.gstatic.com) for TamerOnline.
+What follows is what the font files themselves state (their name table).
+
+Copyright: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+Licence URL: http://scripts.sil.org/OFL
+
+The licence is the SIL Open Font License 1.1. Its text is in ../OFL-1.1.txt: the standard text, kept with
+the files as the licence asks (Google Fonts serves only the URL above, so it was not downloaded).

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Social e chat modelo B</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.scene{position:absolute;inset:0;background:linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,transparent 46.5%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.glass{background:linear-gradient(180deg,rgba(14,20,40,.92),rgba(8,12,26,.94));border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.ch{position:relative;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;border:0;background:transparent;cursor:pointer}
+.ch.on{background:rgba(255,255,255,.08);box-shadow:inset 3px 0 0 currentColor}
+.ch b{position:absolute;right:4px;top:4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#ff5c7a;color:#fff;font:700 9px 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center}
+.msg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:6px 8px;border-radius:10px}
+.msg.me{background:rgba(255,207,74,.07)}
+.av{width:34px;height:34px;border-radius:50%}
+.il{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 3px;border-radius:7px;border:1px solid;font:700 12px Barlow,sans-serif;vertical-align:1px;cursor:pointer}
+.il i{width:14px;height:14px;border-radius:4px}
+.fr{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:8px;border-radius:12px;border:0;background:transparent;color:#f1f3f8;cursor:pointer;text-align:left;font-family:Barlow,sans-serif}
+.fr:hover,.fr.on{background:rgba(255,255,255,.06)}
+.st{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #0b0f1a}
+.mn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:10px;border:0;background:transparent;color:#f1f3f8;font:600 14px Barlow,sans-serif;cursor:pointer;text-align:left}
+.mn:hover{background:rgba(255,255,255,.07)}
+.qr{padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#c7d2ec;font:600 12px Barlow,sans-serif;cursor:pointer}
+@keyframes in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.pop{animation:in .2s ease-out both}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div style="position: absolute; left: 760px; top: 430px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55)"></div>
+
+<div class="glass" style="position: absolute; left: 22px; bottom: 22px; width: 620px; height: 520px; border-radius: 20px; display: grid; grid-template-columns: 62px minmax(0, 1fr); overflow: hidden">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; border-right: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.2)">
+<sc-for list="{{chans}}" as="c" hint-placeholder-count="6"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="color: {{c.c}}" aria-label="{{c.label}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.icon}}"></path></svg><b style="display: {{c.unreadShow}}">{{c.unread}}</b></button></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.08)"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{cur.c}}"></span><span style="font: 700 22px Teko, sans-serif; text-transform: uppercase; line-height: 1">{{cur.label}}</span><span class="lbl" style="letter-spacing: .06em">{{cur.sub}}</span><span style="margin-left: auto; font: 600 12px Barlow, sans-serif; color: #93a3c7">Enter: falar · Tab: trocar canal</span></div>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 8px">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="8"><div class="{{m.cls}}"><div class="av" style="background: {{m.av}}"></div><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="display: flex; gap: 8px; align-items: baseline"><span style="font: 700 14px Barlow, sans-serif; color: {{m.nc}}">{{m.who}}</span><span style="font: 700 9px 'JetBrains Mono', monospace; color: {{m.tagC}}">{{m.tag}}</span><span style="font: 600 10px 'JetBrains Mono', monospace; color: #6f7ea6">{{m.time}}</span></span><span style="font-size: 14px; line-height: 1.4; color: #e7ecf6">{{m.t1}}<span class="il" style="display: {{m.itShow}}; border-color: {{m.itC}}; color: {{m.itC}}"><i style="background: {{m.itC}}"></i>{{m.it}}</span>{{m.t2}}</span></div></div></sc-for>
+</div>
+<div style="display: flex; gap: 6px; padding: 0 12px 8px"><sc-for list="{{quick}}" as="q" hint-placeholder-count="4"><button type="button" class="qr" onClick="{{q.pick}}">{{q.t}}</button></sc-for></div>
+<div style="display: flex; gap: 8px; align-items: center; margin: 0 12px 12px; padding: 6px 6px 6px 12px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid {{cur.c}}"><span style="font: 700 11px 'JetBrains Mono', monospace; color: {{cur.c}}">{{cur.short}}</span><span style="flex: 1; font-size: 14px; color: #93a3c7">Escreva… (arraste um item da mochila para mostrar)</span><span style="padding: 7px 12px; border-radius: 9px; background: {{cur.c}}; color: #08101f; font: 700 13px Barlow, sans-serif">Enviar</span></div>
+</div>
+</div>
+
+<div class="glass" style="position: absolute; right: 22px; top: 22px; width: 330px; padding: 14px; border-radius: 20px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font: 700 24px Teko, sans-serif; text-transform: uppercase; line-height: 1">Amigos</span><span class="lbl" style="color: #6be08f">{{online}} online</span></div>
+<sc-for list="{{friends}}" as="f" hint-placeholder-count="6"><button type="button" class="{{f.cls}}" onClick="{{f.pick}}" style="opacity: {{f.op}}"><span style="position: relative"><span class="av" style="display: block; width: 38px; height: 38px; background: {{f.av}}"></span><span class="st" style="position: absolute; right: -1px; bottom: -1px; background: {{f.sc}}"></span></span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font: 700 14px Barlow, sans-serif">{{f.name}}</span><span style="font-size: 12px; color: #93a3c7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.where}}</span></span><span style="font: 700 10px 'JetBrains Mono', monospace; color: #ffcf4a">{{f.lvl}}</span></button></sc-for>
+<sc-if value="{{hasMenu}}" hint-placeholder-val="{{ true }}">
+<div class="pop" style="margin-top: 6px; padding: 6px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1)">
+<span class="lbl" style="display: block; padding: 6px 12px">{{menuName}}</span>
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="6"><button type="button" class="mn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{m.c}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.icon}}"></path></svg>{{m.t}}</button></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ch: 0, fr: 1, sent: [] }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var C = [['all', 'Tudo', 'todos os canais', '#f1f3f8', 'M4 6h16M4 12h16M4 18h10', 0, 'TUDO'], ['world', 'Mundo', 'região inteira', '#8fd0ff', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', 4, 'MUNDO'], ['party', 'Grupo', '3 pessoas', '#6be08f', 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6', 0, 'GRUPO'], ['guild', 'Guilda', 'Chamas do Norte', '#c8a8ff', 'M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z', 2, 'GUILDA'], ['pm', 'Privado', 'conversas 1 a 1', '#ff9ac9', 'M4 5h16v11H8l-4 4z', 1, 'PARA ANA'], ['sys', 'Sistema', 'drops, trocas e avisos', '#ffcf4a', 'M12 3l9 16H3zM12 10v4M12 17h.01', 0, 'SIST.']];
+    var M = [
+      ['world', 'Rafa', 'NV 22', '#8fd0ff', 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', '10:41', 'alguém pra Caverna Cinzenta? falta 1', '', '', ''],
+      ['guild', 'Leo', 'LÍDER', '#c8a8ff', 'linear-gradient(160deg,#ffb36b,#e9531a)', '10:42', 'quem tem ', 'Garra da Brasa Antiga', '#b58cff', ' sobrando? pago bem'],
+      ['sys', 'Sistema', '', '#ffcf4a', 'linear-gradient(160deg,#ffe58a,#d7a21a)', '10:42', 'Você recebeu ', 'Escama brilhante ×2', '#5aa9ff', ' de Criatura 019.'],
+      ['party', 'Bia', 'GRUPO', '#6be08f', 'linear-gradient(160deg,#8fe08a,#2f9a47)', '10:43', 'vou na frente, segura o chefe', '', '', ''],
+      ['pm', 'Ana', 'AMIGA', '#ff9ac9', 'linear-gradient(160deg,#ffb0d0,#e04c8c)', '10:43', '@Evando bora trocar? te dou ', 'Pedra do Trovão', '#ffd23f', ''],
+      ['world', 'Duda', 'NV 9', '#8fd0ff', 'linear-gradient(160deg,#c8d6ff,#6f86d6)', '10:44', 'vi um Criatura 016 brilhante na Rota 1!!', '', '', ''],
+      ['guild', 'Você', 'OFICIAL', '#ffcf4a', 'linear-gradient(160deg,#3a4566,#141b2e)', '10:44', 'tenho uma, chama no privado', '', '', '']
+    ];
+    var key = C[st.ch][0];
+    var all = M.concat(st.sent.map(function (t) { return [key === 'all' ? 'world' : key, 'Você', '', '#ffcf4a', 'linear-gradient(160deg,#3a4566,#141b2e)', 'agora', t, '', '', '']; }));
+    var shown = all.filter(function (m) { return key === 'all' || m[0] === key; }).slice(-8);
+    var F = [['Ana', 'Rota 1 · em batalha', 'NV 18', '#6be08f', 'linear-gradient(160deg,#ffb0d0,#e04c8c)'], ['Rafa', 'Caverna Cinzenta · grupo cheio', 'NV 22', '#6be08f', 'linear-gradient(160deg,#8fd0ff,#2f7fd6)'], ['Bia', 'No seu grupo', 'NV 17', '#6be08f', 'linear-gradient(160deg,#8fe08a,#2f9a47)'], ['Leo', 'Ausente · 12 min', 'NV 31', '#ffcf4a', 'linear-gradient(160deg,#ffb36b,#e9531a)'], ['Duda', 'Offline · ontem', 'NV 9', '#56648a', 'linear-gradient(160deg,#c8d6ff,#6f86d6)'], ['Caio', 'Offline · 3 dias', 'NV 12', '#56648a', 'linear-gradient(160deg,#9aa6c4,#4b5674)']];
+    var MN = [['Sussurrar', 'M4 5h16v11H8l-4 4z', '#ff9ac9'], ['Chamar para o grupo', 'M12 5v14M5 12h14', '#6be08f'], ['Pedir troca', 'M7 7h13l-3-3M17 17H4l3 3', '#ffcf4a'], ['Ver perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7', '#4ee3ff'], ['Ir até ele (mapa)', 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z', '#c7d2ec'], ['Bloquear', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12', '#ff8f8f']];
+    function nameColor(m) { return m[1] === 'Você' ? '#ffcf4a' : m[3]; }
+    return {
+      chans: C.map(function (c, i) { return { label: c[1], c: c[3], icon: c[4], unread: String(c[5]), unreadShow: c[5] && i !== st.ch ? 'flex' : 'none', cls: i === st.ch ? 'ch on' : 'ch', pick: function () { self.setState({ ch: i }); } }; }),
+      cur: { label: C[st.ch][1], sub: C[st.ch][2], c: C[st.ch][3], short: C[st.ch][6] },
+      msgs: shown.map(function (m) { var ch = C.filter(function (c) { return c[0] === m[0]; })[0]; return { who: m[1], tag: key === 'all' ? '[' + ch[1].toUpperCase() + '] ' + m[2] : m[2], tagC: ch[3], nc: nameColor(m), av: m[4], time: m[5], t1: m[6], it: m[7], itC: m[8] || '#fff', itShow: m[7] ? 'inline-flex' : 'none', t2: m[9], cls: m[1] === 'Você' ? 'msg me' : 'msg' }; }),
+      quick: ['boa!', 'valeu', 'bora?', 'espera aí'].map(function (t) { return { t: t, pick: function () { self.setState({ sent: st.sent.concat([t]) }); } }; }),
+      online: '3',
+      friends: F.map(function (f, i) { return { name: f[0], where: f[1], lvl: f[2], sc: f[3], av: f[4], op: f[3] === '#56648a' ? .55 : 1, cls: i === st.fr ? 'fr on' : 'fr', pick: function () { self.setState({ fr: st.fr === i ? -1 : i }); } }; }),
+      hasMenu: st.fr >= 0, menuName: st.fr >= 0 ? F[st.fr][0] : '',
+      menu: MN.map(function (m) { return { t: m[0], icon: m[1], c: m[2] }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

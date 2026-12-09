@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>HUD em jogo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4ee3ff}a:hover{color:#9ff4ff}
+.scene{position:absolute;inset:0;background:radial-gradient(ellipse 230px 140px at 1230px 640px,#3f8fd0 0 58%,#2c6aa8 59% 64%,#d9c48c 65% 69%,transparent 70%),linear-gradient(118deg,transparent 0 40%,#d2ab72 40% 46.5%,#b48d58 46.5% 47.3%,transparent 47.3%),radial-gradient(circle,#62bf5c 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(170deg,#57b65a,#3f9a49)}
+.tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5fc46a 0 22%,#2f8a3f 55%,#236b31 100%);box-shadow:18px 22px 0 rgba(10,40,20,.35)}
+.rock{position:absolute;border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 35% 30%,#d6dbe4,#8e96a6);box-shadow:8px 9px 0 rgba(10,40,20,.3)}
+.flower{position:absolute;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.glass{background:linear-gradient(180deg,rgba(16,24,46,.82),rgba(8,12,26,.86));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.35)}
+.lbl{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3c7}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:6px;background:#0b1224;border:1px solid #3c4b74;border-bottom-width:2px;font:700 10px 'JetBrains Mono',monospace;color:#e8eefc;white-space:nowrap;line-height:1}
+.pad{border-radius:50%;min-width:20px;border:0;color:#08101f}
+.pA{background:#6be08f}.pB{background:#ff6b6b}.pX{background:#5aa9ff}.pY{background:#ffd23f}
+.pS{background:#c9d3ea;border-radius:6px;border:0;color:#08101f}
+.tch{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.nokey{display:none}
+.pill{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px 0 4px;border-radius:999px;cursor:pointer;color:#f1f3f8;text-align:left;font-family:Barlow,sans-serif;backdrop-filter:blur(6px)}
+.face{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 10px rgba(0,0,0,.3),inset 0 2px 4px rgba(255,255,255,.25)}
+.thin{height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.thin i{display:block;height:100%;border-radius:2px}
+.sk{position:relative;width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#1a2442,#0d1428);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -3px 0 var(--t),0 0 0 1px rgba(255,255,255,.08)}
+.sk .key{position:absolute;top:-7px;left:-7px}
+.sk .mp{position:absolute;right:5px;bottom:5px;font:700 9px 'JetBrains Mono',monospace;color:#9cc8ff}
+.ut{position:relative;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(9,14,30,.8);border:1px solid rgba(255,255,255,.12)}
+.ut .key{position:absolute;top:-8px;left:-8px}
+.ut .q{position:absolute;right:-4px;bottom:-5px;font:700 9px 'JetBrains Mono',monospace;background:#0b1224;border-radius:5px;padding:1px 4px;color:#e8eefc}
+.seg{border:0;background:transparent;color:#c7d2ec;font:600 12px Barlow,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg.on{background:#ffcf4a;color:#1d1500}
+.sys{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:14px;text-decoration:none;color:#f1f3f8;font:600 13px Barlow,sans-serif}
+.buff{display:flex;align-items:center;gap:6px;height:24px;padding:0 9px 0 4px;border-radius:999px;font:700 10px 'JetBrains Mono',monospace;background:rgba(9,14,30,.8);border:1px solid rgba(255,255,255,.12)}
+.buff b{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: Barlow, 'Segoe UI', sans-serif; color: #f1f3f8; background: #3f9a49">
+<div class="scene"></div>
+<div class="tree" style="width: 150px; height: 150px; left: 300px; top: 30px"></div>
+<div class="tree" style="width: 120px; height: 120px; left: 470px; top: 150px"></div>
+<div class="tree" style="width: 170px; height: 170px; left: 1310px; top: 230px"></div>
+<div class="tree" style="width: 110px; height: 110px; left: 1450px; top: 450px"></div>
+<div class="tree" style="width: 140px; height: 140px; left: 560px; top: 600px"></div>
+<div class="tree" style="width: 120px; height: 120px; left: 980px; top: 60px"></div>
+<div class="rock" style="width: 54px; height: 44px; left: 720px; top: 230px"></div>
+<div class="rock" style="width: 40px; height: 32px; left: 1080px; top: 540px"></div>
+<div class="flower" style="left: 460px; top: 380px; background: #ffd34d"></div>
+<div class="flower" style="left: 490px; top: 400px; background: #ff86b6"></div>
+<div class="flower" style="left: 870px; top: 600px; background: #ffffff"></div>
+<div class="flower" style="left: 1160px; top: 330px; background: #b9a2ff"></div>
+
+<div style="position: absolute; left: 700px; top: 440px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4566, #141b2e); box-shadow: 0 0 0 3px rgba(78,227,255,.55), 10px 12px 0 rgba(10,40,20,.35)"></div>
+<div style="position: absolute; left: 760px; top: 402px; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb36b, #f26a1b); box-shadow: 9px 10px 0 rgba(10,40,20,.35)"></div>
+<div style="position: absolute; left: 782px; top: 390px; width: 12px; height: 16px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #ffd23f; box-shadow: 0 0 14px 4px rgba(255,160,60,.8)"></div>
+
+<div style="position: absolute; left: 940px; top: 320px; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #d9b07a, #9a6b3c); box-shadow: 0 0 0 3px #ffcf4a, 0 0 18px 4px rgba(255,207,74,.55), 9px 10px 0 rgba(10,40,20,.35)"></div>
+<div style="position: absolute; left: 897px; top: 252px; width: 124px; display: flex; flex-direction: column; align-items: center; gap: 5px">
+<div style="display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 4px; border-radius: 999px; background: rgba(9,14,30,.78); border: 1px solid rgba(255,207,74,.6)"><span class="{{interactCls}}">{{interactKey}}</span><span style="font: 600 11px Barlow, sans-serif">Selecionar</span></div>
+<div style="font: 700 13px Barlow, sans-serif; text-shadow: 0 1px 3px #000">Criatura 016 <span style="color: #ff9a9a; font-weight: 600">· selvagem</span></div>
+<div class="thin" style="width: 84px; height: 4px"><i style="width: 64%; background: #6be08f"></i></div>
+</div>
+
+<div style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(9,14,30,.7); border: 1px solid rgba(255,255,255,.12)">
+<span class="lbl" style="padding: 0 6px 0 10px">Prévia de controles</span>
+<button type="button" class="{{segKbm}}" onClick="{{toKbm}}">Teclado e mouse</button>
+<button type="button" class="{{segPad}}" onClick="{{toPad}}">Controle</button>
+<button type="button" class="{{segTouch}}" onClick="{{toTouch}}">Toque</button>
+</div>
+
+<sc-if value="{{showMinimap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; right: 26px; top: 22px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="position: relative; width: 168px; height: 168px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(78,227,255,.5); box-shadow: 0 0 0 4px rgba(9,14,30,.7), 0 12px 30px rgba(0,0,0,.45); background: radial-gradient(ellipse 34px 22px at 114px 118px, #3f8fd0 0 60%, transparent 62%), linear-gradient(118deg, transparent 0 42%, #d2ab72 42% 50%, transparent 50%), #4b9f50">
+<div style="position: absolute; left: 24px; top: 22px; width: 30px; height: 26px; border-radius: 6px; background: #e9e2d2; box-shadow: 0 0 0 2px #9aa3b5"></div>
+<div style="position: absolute; left: 28px; top: 62px; width: 14px; height: 14px; border-radius: 50%; background: #ff6b6b; box-shadow: 0 0 0 2px #fff"></div>
+<div style="position: absolute; left: 124px; top: 46px; width: 12px; height: 12px; border-radius: 50%; background: #ffcf4a; box-shadow: 0 0 0 2px #1d1500"></div>
+<div style="position: absolute; left: 76px; top: 72px; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 20px solid #4ee3ff; filter: drop-shadow(0 0 6px #4ee3ff)"></div>
+<div style="position: absolute; left: 78px; top: 4px; font: 700 11px 'JetBrains Mono', monospace; color: #fff">N</div>
+</div>
+<div class="glass" style="padding: 4px 12px; border-radius: 999px; font: 600 12px Barlow, sans-serif">Rota 1 · Floresta Verde</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showQuest}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 26px; top: 236px; width: 280px; display: flex; flex-direction: column; gap: 8px">
+<div class="glass" style="padding: 10px 14px; border-radius: 14px; border-left: 4px solid #ffcf4a; display: flex; flex-direction: column; gap: 5px">
+<span class="lbl" style="color: #ffcf4a">Principal</span>
+<div style="font: 700 15px Barlow, sans-serif">Entrega na Rota 1</div>
+<div style="font-size: 13px; color: #c7d2ec">Atravesse a Rota 1 · 320 m</div>
+<div class="thin"><i style="width: 50%; background: #ffcf4a"></i></div>
+</div>
+<div class="glass" style="padding: 10px 14px; border-radius: 14px; border-left: 4px solid #5aa9ff; display: flex; flex-direction: column; gap: 5px">
+<span class="lbl" style="color: #5aa9ff">Secundária</span>
+<div style="font: 700 15px Barlow, sans-serif">Selvagens agitados</div>
+<div style="font-size: 13px; color: #c7d2ec">Derrote selvagens · 3/5</div>
+<div class="thin"><i style="width: 60%; background: #5aa9ff"></i></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{inParty}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 22px; top: 22px; display: flex; flex-direction: column; gap: 6px">
+<span class="lbl" style="padding-left: 4px">Grupo · loot compartilhado</span>
+<sc-for list="{{party}}" as="p" hint-placeholder-count="3">
+<div class="glass" style="width: 232px; padding: 8px 10px; border-radius: 12px; display: flex; gap: 10px; align-items: center; border-color: {{p.border}}">
+<div style="width: 32px; height: 32px; border-radius: 50%; flex: none; background: {{p.grad}}; opacity: {{p.op}}"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; font: 600 12.5px Barlow, sans-serif"><span>{{p.name}}</span><span style="font: 700 9px 'JetBrains Mono', monospace; color: {{p.tagColor}}">{{p.tag}}</span></div>
+<div class="thin" style="height: 2px"><i style="width: {{p.th}}; background: #ff9a5a"></i></div>
+<div class="thin" style="height: 4px"><i style="width: {{p.hp}}; background: {{p.hpColor}}"></i></div>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="6">
+<button type="button" class="pill" onClick="{{m.pick}}" style="width: {{m.w}}; background: {{m.bg}}; border: 1px solid {{m.border}}; box-shadow: {{m.shadow}}; opacity: {{m.opacity}}">
+<div class="face" style="background: {{m.grad}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.icon}}"></path></svg>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px">
+<span style="font: 600 13.5px Barlow, sans-serif">{{m.name}}</span>
+<span style="font: 700 9px 'JetBrains Mono', monospace; color: {{m.tagColor}}">{{m.tag}}</span>
+</div>
+<div class="thin"><i style="width: {{m.hpPct}}; background: {{m.hpColor}}"></i></div>
+</div>
+</button>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 6px; padding: 2px 0 0 10px; font-size: 11px; color: #d4dbea; text-shadow: 0 1px 2px #000"><span class="{{wheelCls}}">{{wheelKey}}</span>{{teamHint}}</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(6,9,18,.75)"><div style="width: 62%; height: 100%; background: linear-gradient(90deg, #4ee3ff, #ffcf4a); box-shadow: 0 0 8px rgba(255,207,74,.6)"></div></div>
+<div style="position: absolute; left: 22px; bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 3px 10px 3px 3px; border-radius: 999px; background: rgba(9,14,30,.8); border: 1px solid rgba(255,207,74,.35); font: 700 11px 'JetBrains Mono', monospace; color: #c7d2ec"><span style="min-width: 24px; height: 24px; padding: 0 5px; box-sizing: border-box; border-radius: 50%; background: linear-gradient(160deg, #ffe58a, #d7a21a); color: #1d1500; display: flex; align-items: center; justify-content: center; font: 700 15px Teko, sans-serif">14</span>Treinador · 6.240 / 10.000 XP · 62%</div>
+<div style="position: absolute; left: 50%; bottom: 18px; width: 640px; height: 268px; transform: translateX(-50%)">
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; gap: 8px">
+<div class="buff"><b style="background: #ff8a3d"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.4 2.9C11 8.3 11 5.8 12 3z"></path></svg></b>Chama +10% · 12s</div>
+<div class="buff"><b style="background: #5aa9ff"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z"></path></svg></b>Defesa +5%</div>
+</div>
+
+<div class="glass" style="position: absolute; left: 0; right: 0; bottom: 56px; height: 92px; border-radius: 28px; border-color: rgba(78,227,255,.22)">
+<div style="position: absolute; left: 40px; right: 40px; top: -1px; height: 2px; background: linear-gradient(90deg, transparent, #4ee3ff, transparent); opacity: .8"></div>
+</div>
+
+<div style="position: absolute; left: 22px; bottom: 72px; display: flex; gap: 10px">
+<sc-for list="{{leftSkills}}" as="s" hint-placeholder-count="3">
+<div class="sk" style="--t: {{s.color}}; margin-top: {{s.drop}}; opacity: {{s.op}}; outline: {{s.ol}}; outline-offset: -3px" aria-label="{{s.name}}">
+<span class="{{s.keyCls}}">{{s.key}}</span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{s.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg>
+<sc-if value="{{s.cd}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; border-radius: 16px; background: conic-gradient(rgba(5,8,18,.75) 0 62%, transparent 62% 100%); display: flex; align-items: center; justify-content: center; font: 600 20px Teko, sans-serif">{{s.cdText}}</div></sc-if>
+<span class="mp">{{s.mp}}</span><span style="display: {{s.lock}}; position: absolute; right: -5px; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #0b1224; border: 1px solid #3c4b74; align-items: center; justify-content: center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#ffcf4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg></span>
+</div>
+</sc-for>
+</div>
+<div style="position: absolute; right: 22px; bottom: 72px; display: flex; gap: 10px">
+<sc-for list="{{rightSkills}}" as="s" hint-placeholder-count="3">
+<div class="sk" style="--t: {{s.color}}; margin-top: {{s.drop}}; opacity: {{s.op}}; outline: {{s.ol}}; outline-offset: -3px" aria-label="{{s.name}}">
+<span class="{{s.keyCls}}">{{s.key}}</span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{s.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg>
+<span class="mp">{{s.mp}}</span><span style="display: {{s.lock}}; position: absolute; right: -5px; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #0b1224; border: 1px solid #3c4b74; align-items: center; justify-content: center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#ffcf4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg></span>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 50%; bottom: 62px; width: 150px; height: 176px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center">
+<div style="position: relative; width: 150px; height: 150px">
+<svg width="150" height="150" viewBox="0 0 200 200" style="position: absolute; inset: 0">
+<circle cx="100" cy="100" r="90" fill="rgba(8,12,26,.92)"></circle>
+<path d="M100 186 A86 86 0 0 1 100 14" fill="none" stroke="rgba(107,224,143,.16)" stroke-width="9" stroke-linecap="round" pathLength="100"></path>
+<path d="M100 186 A86 86 0 0 1 100 14" fill="none" stroke="#6be08f" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="{{hpDash}}" style="filter: drop-shadow(0 0 5px rgba(107,224,143,.7))"></path>
+<path d="M100 186 A86 86 0 0 0 100 14" fill="none" stroke="rgba(90,169,255,.16)" stroke-width="9" stroke-linecap="round" pathLength="100"></path>
+<path d="M100 186 A86 86 0 0 0 100 14" fill="none" stroke="#5aa9ff" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="{{mpDash}}" style="filter: drop-shadow(0 0 5px rgba(90,169,255,.7))"></path>
+</svg>
+<div style="position: absolute; left: 25px; top: 25px; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #c9ffdc 0 7%, #5fe08a 28%, #1f8a4c 70%, #0f5a30 100%); box-shadow: inset 0 -12px 20px rgba(0,0,0,.35), inset 0 8px 14px rgba(255,255,255,.3), 0 0 26px rgba(95,224,138,.4); display: flex; align-items: center; justify-content: center">
+<div style="width: 70px; height: 70px; border-radius: 50%; background: {{orbGrad}}; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -6px 12px rgba(0,0,0,.3)">
+<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{orbIcon}}"></path></svg>
+</div>
+</div>
+<button type="button" onClick="{{toggleOrb}}" aria-label="Trocar o retrato do orbe" style="position: absolute; left: -6px; bottom: 4px; width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: transparent">
+<svg width="44" height="44" viewBox="0 0 44 44" style="position: absolute; inset: 0">
+<circle cx="22" cy="22" r="19" fill="#141b2e" stroke="rgba(255,154,90,.22)" stroke-width="3.5"></circle>
+<circle cx="22" cy="22" r="19" fill="none" stroke="#ff9a5a" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="{{trainerDash}}" transform="rotate(90 22 22)"></circle>
+</svg>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{subColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 12px; top: 12px"><path d="{{subIcon}}"></path></svg>
+</button>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1px; margin-top: -10px">
+<div style="font: 600 19px Teko, sans-serif; letter-spacing: .05em; text-transform: uppercase; line-height: 1">{{orbName}}</div>
+<div style="display: flex; gap: 8px; font: 700 9px 'JetBrains Mono', monospace"><span style="color: #6be08f">{{hpText}}</span><span style="color: #5aa9ff">{{mpText}}</span></div>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 12px">
+<sc-for list="{{utils}}" as="u" hint-placeholder-count="4">
+<div class="ut" aria-label="{{u.name}}" style="border-color: {{u.border}}">
+<span class="{{u.keyCls}}">{{u.key}}</span>
+<sc-if value="{{u.has}}" hint-placeholder-val="{{ true }}"><div style="width: 22px; height: 22px; border-radius: 50%; background: {{u.bg}}; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{u.icon}}"></path></svg></div><span class="q">{{u.qty}}</span></sc-if>
+<sc-if value="{{u.empty}}" hint-placeholder-val="{{ false }}"><span style="font: 600 18px Teko, sans-serif; color: #6b7a9e">+</span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; right: 26px; bottom: 28px; display: flex; gap: 10px">
+<sc-if value="{{showBag}}" hint-placeholder-val="{{ true }}">
+<a href="Inventory.dc.html" class="sys glass" aria-label="Mochila">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+<span class="{{bagCls}}">{{bagKey}}</span>
+</a>
+</sc-if>
+<a href="Map.dc.html" class="sys glass" aria-label="Mapa">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>
+<span class="{{mapCls}}">{{mapKey}}</span>
+</a>
+<a href="Start.dc.html" class="sys glass" aria-label="Menu">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+<span class="{{menuCls}}">{{menuKey}}</span>
+</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showMinimap":{"editor":"boolean","default":true,"section":"HUD"},"showQuest":{"editor":"boolean","default":false,"section":"HUD"},"party":{"editor":"enum","options":["Sozinho","Grupo de 2","Grupo de 3","Grupo de 4"],"default":"Sozinho","section":"HUD"},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { device: 'kbm', active: 0, orbTrainer: false }; }
+  renderVals() {
+    var dev = this.state.device, self = this;
+    var ICON = {
+      fire: 'M12 3c1 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.4 2.9C11 8.3 11 5.8 12 3z',
+      leaf: 'M5 19C5 10 11 5 20 4c-1 9-6 15-15 15zM5 19l8-8',
+      drop: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
+      bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
+      wing: 'M3 14c4-1 7-4 9-9 1 5 4 8 9 9-5 1-8 3-9 6-1-3-4-5-9-6z',
+      claw: 'M6 18 14 6M10 20l8-12M14 21l6-9',
+      smoke: 'M4 15a4 4 0 0 1 4-4 5 5 0 0 1 9 1 3 3 0 0 1 3 3 3 3 0 0 1-3 3H8a4 4 0 0 1-4-3z',
+      fang: 'M5 6c2 4 2 8 1 13M19 6c-2 4-2 8-1 13M5 6h14',
+      wave: 'M3 12c3-4 6-4 9 0s6 4 9 0',
+      trainer: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7',
+      ball: 'M3 12h6M15 12h6M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+      potion: 'M10 3h4M11 3v4l-4 6a5 5 0 1 0 10 0l-4-6V3',
+      berry: 'M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 9c0-3 2-5 5-5'
+    };
+    var GR = { fire: 'linear-gradient(160deg,#ffb36b,#e9531a)', grass: 'linear-gradient(160deg,#8fe08a,#2f9a47)', water: 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', electric: 'linear-gradient(160deg,#ffe78a,#e0a800)', normal: 'linear-gradient(160deg,#ddd0b3,#9c8c6c)', flying: 'linear-gradient(160deg,#c8d6ff,#6f86d6)' };
+    var TC = { fire: '#ff9a4d', grass: '#6be08f', water: '#6fb8ff', electric: '#ffd84a', normal: '#d9cbaa', flying: '#b9c8ff', dragon: '#b3a6ff' };
+    var roster = [
+      { name: 'Criatura 004', type: 'fire', icon: ICON.fire, hp: 74, mp: 62, hpText: 'HP 111/150', mpText: 'MP 37/60' },
+      { name: 'Criatura 001', type: 'grass', icon: ICON.leaf, hp: 100, mp: 90, hpText: 'HP 160/160', mpText: 'MP 54/60' },
+      { name: 'Criatura 007', type: 'water', icon: ICON.drop, hp: 46, mp: 40, hpText: 'HP 71/155', mpText: 'MP 24/60' },
+      { name: 'Criatura 025', type: 'electric', icon: ICON.bolt, hp: 88, mp: 100, hpText: 'HP 122/140', mpText: 'MP 60/60' },
+      { name: 'Criatura 016', type: 'flying', icon: ICON.wing, hp: 20, mp: 70, hpText: 'HP 26/130', mpText: 'MP 42/60' },
+      { name: 'Criatura 019', type: 'normal', icon: ICON.claw, hp: 0, mp: 0, hpText: 'HP 0/120', mpText: 'MP 0/60', fainted: true }
+    ];
+    var act = roster[this.state.active];
+    var team = roster.map(function (r, i) {
+      var on = i === self.state.active;
+      return { name: r.name, icon: r.icon, grad: r.fainted ? 'linear-gradient(160deg,#6b7285,#3a4052)' : GR[r.type],
+        hpPct: r.hp + '%', hpColor: r.hp > 50 ? '#6be08f' : r.hp > 20 ? '#ffcf4a' : '#ff6b6b',
+        tag: on ? 'ATIVO' : r.fainted ? 'DESMAIADO' : '', tagColor: on ? '#ffcf4a' : '#ff9a9a',
+        w: on ? '212px' : '196px', bg: on ? 'linear-gradient(90deg, rgba(255,207,74,.16), rgba(9,14,30,.82) 55%)' : 'rgba(9,14,30,.62)',
+        border: on ? 'rgba(255,207,74,.75)' : 'rgba(255,255,255,.1)', shadow: on ? '0 0 18px rgba(255,207,74,.25)' : 'none',
+        opacity: r.fainted ? .6 : 1, pick: function () { if (!r.fainted) self.setState({ active: i }); } };
+    });
+    var keysKbm = ['1', '2', '3', '4', '5', '6'], keysPad = ['A', 'B', 'X', 'Y', 'LB', 'RT'], padCls = ['pA', 'pB', 'pX', 'pY', 'pS', 'pS'];
+    function keyCls(i) { return dev === 'pad' ? 'key pad ' + padCls[i] : dev === 'touch' ? 'nokey' : 'key'; }
+    function keyTxt(i) { return dev === 'pad' ? keysPad[i] : dev === 'touch' ? '·' : keysKbm[i]; }
+    var drops = ['14px', '6px', '0px'];
+    var moves = [
+      { name: 'Ataque básico (fixo)', type: 'normal', icon: ICON.claw, mp: 'fixo', fixed: true },
+      { name: 'Brasa', type: 'fire', icon: ICON.fire, mp: '8', cd: true, cdText: '3s' },
+      { name: 'Cortina de Fumaça', type: 'normal', icon: ICON.smoke, mp: '6' },
+      { name: 'Presa de Fogo', type: 'fire', icon: ICON.fang, mp: '12' },
+      { name: 'Espaço livre', type: 'empty', icon: 'M12 6v12M6 12h12', mp: '', empty: true },
+      { name: 'Espaço livre', type: 'empty', icon: 'M12 6v12M6 12h12', mp: '', empty: true }
+    ].map(function (m, i) { return { name: m.name, icon: m.icon, mp: m.mp, color: m.empty ? '#56648a' : TC[m.type], op: m.empty ? .6 : 1, ol: m.empty ? '2px dashed rgba(255,255,255,.22)' : 'none', lock: m.fixed ? 'flex' : 'none', cd: !!m.cd, cdText: m.cdText || '', key: keyTxt(i), keyCls: keyCls(i), drop: drops[i % 3] }; });
+    function sys(kbm, pad, touch) { var k = dev === 'pad' ? pad : dev === 'touch' ? touch : kbm; return { k: k, c: !k ? 'nokey' : dev === 'pad' ? 'key pS' : 'key' }; }
+    var ball = sys('Q', 'LT', ''), item = sys('R', '◀', ''), berry = sys('F', '', ''), bag = sys('I', '', ''), map = sys('M', 'View', ''), menu = sys('Esc', 'Start', ''), inter = sys('E', 'A', ''), wheel = sys('Tab', '↕', '');
+    var utils = [
+      { name: 'Capture Orb', has: true, icon: ICON.ball, bg: 'linear-gradient(160deg,#ff8a8a,#d42c36)', qty: '×12', key: ball.k, keyCls: ball.c, border: 'rgba(255,255,255,.14)' },
+      { name: 'Poção', has: true, icon: ICON.potion, bg: 'linear-gradient(160deg,#c7a6ff,#7c4ce0)', qty: '×5', key: item.k, keyCls: item.c, border: 'rgba(255,255,255,.14)' },
+      { name: 'Baga Oran', has: true, icon: ICON.berry, bg: 'linear-gradient(160deg,#8fe08a,#2f9a47)', qty: '×8', key: berry.k, keyCls: berry.c, border: 'rgba(255,255,255,.14)' },
+      { name: 'Espaço livre', has: false, key: '', keyCls: 'nokey', border: 'rgba(255,255,255,.1)' }
+    ].map(function (u) { u.empty = !u.has; return u; });
+    var trainerFront = this.state.orbTrainer;
+    var size = { 'Sozinho': 1, 'Grupo de 2': 2, 'Grupo de 3': 3, 'Grupo de 4': 4 }[this.props.party ?? 'Sozinho'] || 1;
+    var party = [
+      { name: 'Ana', tag: 'LÍDER · NV 18', tagColor: '#ffcf4a', grad: 'linear-gradient(160deg,#8fd0ff,#2f7fd6)', hp: 82, th: 100 },
+      { name: 'Leo', tag: 'SEM CRIATURA', tagColor: '#ff8f8f', grad: 'linear-gradient(160deg,#6b7285,#3a4052)', hp: 0, th: 64, warn: true },
+      { name: 'Bia', tag: 'NV 17', tagColor: '#93a3c7', grad: 'linear-gradient(160deg,#8fe08a,#2f9a47)', hp: 35, th: 100 }
+    ].slice(0, size - 1).map(function (p) { return { name: p.name, tag: p.tag, tagColor: p.tagColor, grad: p.grad, op: p.hp ? 1 : .5, hp: p.hp + '%', th: p.th + '%', hpColor: p.hp > 50 ? '#6be08f' : p.hp > 20 ? '#ffcf4a' : '#ff6b6b', border: p.warn ? 'rgba(255,92,122,.6)' : 'rgba(255,255,255,.1)' }; });
+    return {
+      showMinimap: this.props.showMinimap ?? true, showQuest: this.props.showQuest ?? false, inParty: size > 1, party: party,
+      segKbm: dev === 'kbm' ? 'seg on' : 'seg', segPad: dev === 'pad' ? 'seg on' : 'seg', segTouch: dev === 'touch' ? 'seg on' : 'seg',
+      toKbm: function () { self.setState({ device: 'kbm' }); }, toPad: function () { self.setState({ device: 'pad' }); }, toTouch: function () { self.setState({ device: 'touch' }); },
+      team: team, leftSkills: moves.slice(0, 3), rightSkills: moves.slice(3).map(function (m, i) { m.drop = ['0px', '6px', '14px'][i]; return m; }), utils: utils,
+      teamHint: dev === 'pad' ? '↑ ↓ no direcional troca a criatura' : dev === 'touch' ? 'toque para trocar' : 'clique ou Tab para trocar',
+      wheelKey: wheel.k, wheelCls: wheel.c,
+      hpDash: act.hp + ' 100', mpDash: act.mp + ' 100', trainerDash: '80 100',
+      orbGrad: trainerFront ? 'linear-gradient(160deg,#5a6890,#232c48)' : GR[act.type], orbIcon: trainerFront ? ICON.trainer : act.icon,
+      subIcon: trainerFront ? act.icon : ICON.trainer, subColor: trainerFront ? '#ffcf4a' : '#ffd2b3',
+      orbName: trainerFront ? 'Treinador' : act.name, hpText: trainerFront ? 'HP 96/120' : act.hpText, mpText: trainerFront ? 'NÍVEL 12' : act.mpText,
+      toggleOrb: function () { self.setState({ orbTrainer: !self.state.orbTrainer }); },
+      showBag: dev !== 'pad', bagKey: bag.k, bagCls: bag.c, mapKey: map.k, mapCls: map.c, menuKey: menu.k, menuCls: menu.c,
+      interactKey: inter.k, interactCls: inter.c
+    };
+  }
+}
+</script>
+</body>
+</html>
